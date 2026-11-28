@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">European Opera Performances</string>
+    <string name="cd_search_open">Gösteri ara</string>
+    <string name="cd_search_close">Aramayı kapat</string>
+    <string name="cd_about">Uygulama hakkında</string>
+    <string name="no_performances">Gösteri yok.</string>
+    <string name="retry">Tekrar dene</string>
+    <string name="city_placeholder">Şehir</string>
+    <string name="cd_all_cities">Tüm şehirler</string>
+    <string name="from_today">Bugünden itibaren</string>
+    <string name="from_date">%1$s tarihinden itibaren</string>
+    <string name="date_show">Göster</string>
+    <string name="date_title">Gösterileri şu tarihten itibaren göster</string>
+    <string name="search_placeholder">Gösteri veya opera binası ara</string>
+    <string name="cd_clear_search">Aramayı temizle</string>
+    <string name="all_houses">Tüm opera binaları</string>
+    <string name="nothing_matches">Eşleşen gösteri yok.</string>
+    <string name="show_all">Tümünü göster</string>
+    <string name="today">Bugün</string>
+    <string name="tomorrow">Yarın</string>
+    <string name="status_sold_out">Tükendi</string>
+    <string name="status_cancelled">İptal edildi</string>
+    <string name="status_few_left">Az bilet kaldı</string>
+    <string name="footer">Güncellendi: %1$s. Gösteriler günde bir kez opera binalarının web sitelerinden alınır – bilet almadan önce saati ve yeri her zaman opera binasından teyit edin.</string>
+    <string name="unknown">bilinmiyor</string>
+    <string name="choose_houses">Opera binalarını seç</string>
+    <string name="none_selected_hint">Seçim yok = tüm opera binaları gösterilir.</string>
+    <string name="season_summer">yaz festivali</string>
+    <string name="season_project">bağımsız opera topluluğu</string>
+    <string name="season_district">bölgesel opera</string>
+    <string name="none_right_now">şu an yok</string>
+    <string name="close">Kapat</string>
+    <string name="about_title">European Opera Performances hakkında</string>
+    <string name="about_text">Türkiye ve Rusya Federasyonu dahil tüm Avrupa\'daki opera binalarının ve festivallerin gösterileri, bugünden itibaren tek bir yerde. Bir gösteriye dokunduğunuzda opera binasının kendi sayfasında daha fazla bilgi bulabilirsiniz.</string>
+    <string name="updated">Güncellendi: %1$s</string>
+    <string name="error_no_data">Gösteriler alınamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="error_offline">Bağlantı yok – en son alınan gösteriler gösteriliyor.</string>
+    <string name="note_premiere">Prömiyer</string>
+    <string name="note_period">Sahnede: %1$s</string>
+    <string name="note_other_organizer">Başka düzenleyici</string>
+    <string name="genre_opera">Opera</string>
+    <string name="genre_operetta">Operet</string>
+    <string name="genre_dance">Bale/dans</string>
+    <string name="genre_musical">Müzikal</string>
+    <string name="genre_concert">Konser</string>
+    <string name="genre_children">Çocuk ve gençlik</string>
+    <string name="genre_other">Diğer</string>
+    <string name="tap_for_info">Daha fazla bilgi için dokunun</string>
+    <string name="tickets">Biletler</string>
+    <string name="country_ru">Rusya Federasyonu</string>
+    <string name="coverage_note">Büyük opera binalarını ve festivalleri kapsar – Avrupa\'daki tüm sahneleri değil. Zamanla yenileri eklenecek.</string>
+    <string name="fmt_day">d MMMM EEEE</string>
+    <string name="fmt_day_year">d MMMM yyyy EEEE</string>
+    <string name="fmt_short">d MMM</string>
+    <string name="fmt_short_year">d MMM yyyy</string>
+    <plurals name="n_houses">
+        <item quantity="one">%d opera binası</item>
+        <item quantity="other">%d opera binası</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="one">%d seçili</item>
+        <item quantity="other">%d seçili</item>
+    </plurals>
+    <plurals name="n_performances">
+        <item quantity="one">%d gösteri</item>
+        <item quantity="other">%d gösteri</item>
+    </plurals>
+    <plurals name="n_countries">
+        <item quantity="one">%d ülke</item>
+        <item quantity="other">%d ülke</item>
+    </plurals>
+</resources>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">European Opera Performances</string>
+    <string name="cd_search_open">Vorstellungen suchen</string>
+    <string name="cd_search_close">Suche schließen</string>
+    <string name="cd_about">Über die App</string>
+    <string name="no_performances">Keine Vorstellungen.</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="city_placeholder">Stadt</string>
+    <string name="cd_all_cities">Alle Städte</string>
+    <string name="from_today">Ab heute</string>
+    <string name="from_date">Ab %1$s</string>
+    <string name="date_show">Anzeigen</string>
+    <string name="date_title">Vorstellungen anzeigen ab</string>
+    <string name="search_placeholder">Vorstellung oder Opernhaus suchen</string>
+    <string name="cd_clear_search">Suche löschen</string>
+    <string name="all_houses">Alle Opernhäuser</string>
+    <string name="nothing_matches">Keine passenden Vorstellungen.</string>
+    <string name="show_all">Alle anzeigen</string>
+    <string name="today">Heute</string>
+    <string name="tomorrow">Morgen</string>
+    <string name="status_sold_out">Ausverkauft</string>
+    <string name="status_cancelled">Abgesagt</string>
+    <string name="status_few_left">Wenige Karten</string>
+    <string name="footer">Aktualisiert %1$s. Die Vorstellungen werden einmal täglich von den Websites der Opernhäuser abgerufen – prüfen Sie Zeit und Ort immer beim Opernhaus, bevor Sie Karten kaufen.</string>
+    <string name="unknown">unbekannt</string>
+    <string name="choose_houses">Opernhäuser auswählen</string>
+    <string name="none_selected_hint">Keine Auswahl = alle Opernhäuser werden angezeigt.</string>
+    <string name="season_summer">Sommerfestival</string>
+    <string name="season_project">freie Operncompagnie</string>
+    <string name="season_district">Regionaloper</string>
+    <string name="none_right_now">derzeit keine</string>
+    <string name="close">Schließen</string>
+    <string name="about_title">Über European Opera Performances</string>
+    <string name="about_text">Vorstellungen der Opernhäuser und Opernfestivals in ganz Europa – einschließlich der Türkei und der Russischen Föderation – ab heute an einem Ort gesammelt. Tippen Sie auf eine Vorstellung, um auf der Seite des Opernhauses mehr zu erfahren.</string>
+    <string name="updated">Aktualisiert %1$s</string>
+    <string name="error_no_data">Die Vorstellungen konnten nicht geladen werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</string>
+    <string name="error_offline">Keine Verbindung – die zuletzt geladenen Vorstellungen werden angezeigt.</string>
+    <string name="note_premiere">Premiere</string>
+    <string name="note_period">Gespielt %1$s</string>
+    <string name="note_other_organizer">Anderer Veranstalter</string>
+    <string name="genre_opera">Oper</string>
+    <string name="genre_operetta">Operette</string>
+    <string name="genre_dance">Ballett/Tanz</string>
+    <string name="genre_musical">Musical</string>
+    <string name="genre_concert">Konzert</string>
+    <string name="genre_children">Kinder &amp; Jugend</string>
+    <string name="genre_other">Sonstiges</string>
+    <string name="tap_for_info">Tippen für mehr Informationen</string>
+    <string name="tickets">Karten</string>
+    <string name="country_ru">Russische Föderation</string>
+    <string name="coverage_note">Enthält die größeren Opernhäuser und Festivals – nicht jede Bühne Europas. Weitere kommen nach und nach hinzu.</string>
+    <string name="fmt_day">EEEE, d. MMMM</string>
+    <string name="fmt_day_year">EEEE, d. MMMM yyyy</string>
+    <string name="fmt_short">d. MMM</string>
+    <string name="fmt_short_year">d. MMM yyyy</string>
+    <plurals name="n_houses">
+        <item quantity="one">%d Opernhaus</item>
+        <item quantity="other">%d Opernhäuser</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="one">%d ausgewählt</item>
+        <item quantity="other">%d ausgewählt</item>
+    </plurals>
+    <plurals name="n_performances">
+        <item quantity="one">%d Vorstellung</item>
+        <item quantity="other">%d Vorstellungen</item>
+    </plurals>
+    <plurals name="n_countries">
+        <item quantity="one">%d Land</item>
+        <item quantity="other">%d Länder</item>
+    </plurals>
+</resources>

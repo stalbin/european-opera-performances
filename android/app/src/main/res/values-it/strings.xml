@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">European Opera Performances</string>
+    <string name="cd_search_open">Cerca spettacoli</string>
+    <string name="cd_search_close">Chiudi ricerca</string>
+    <string name="cd_about">Informazioni sull\'app</string>
+    <string name="no_performances">Nessuno spettacolo.</string>
+    <string name="retry">Riprova</string>
+    <string name="city_placeholder">Città</string>
+    <string name="cd_all_cities">Tutte le città</string>
+    <string name="from_today">Da oggi</string>
+    <string name="from_date">Dal %1$s</string>
+    <string name="date_show">Mostra</string>
+    <string name="date_title">Mostra spettacoli dal</string>
+    <string name="search_placeholder">Cerca spettacolo o teatro d\'opera</string>
+    <string name="cd_clear_search">Cancella ricerca</string>
+    <string name="all_houses">Tutti i teatri d\'opera</string>
+    <string name="nothing_matches">Nessuno spettacolo corrispondente.</string>
+    <string name="show_all">Mostra tutto</string>
+    <string name="today">Oggi</string>
+    <string name="tomorrow">Domani</string>
+    <string name="status_sold_out">Esaurito</string>
+    <string name="status_cancelled">Annullato</string>
+    <string name="status_few_left">Ultimi biglietti</string>
+    <string name="footer">Aggiornato %1$s. Gli spettacoli vengono raccolti una volta al giorno dai siti dei teatri – verifica sempre orario e luogo con il teatro prima di acquistare i biglietti.</string>
+    <string name="unknown">sconosciuto</string>
+    <string name="choose_houses">Scegli i teatri d\'opera</string>
+    <string name="none_selected_hint">Nessuna selezione = vengono mostrati tutti i teatri.</string>
+    <string name="season_summer">festival estivo</string>
+    <string name="season_project">compagnia indipendente</string>
+    <string name="season_district">opera regionale</string>
+    <string name="none_right_now">nessuno al momento</string>
+    <string name="close">Chiudi</string>
+    <string name="about_title">Informazioni su European Opera Performances</string>
+    <string name="about_text">Gli spettacoli dei teatri d\'opera e dei festival di tutta Europa – compresi la Turchia e la Federazione Russa – riuniti in un unico posto, da oggi in poi. Tocca uno spettacolo per saperne di più sul sito del teatro.</string>
+    <string name="updated">Aggiornato %1$s</string>
+    <string name="error_no_data">Impossibile caricare gli spettacoli. Controlla la connessione a Internet e riprova.</string>
+    <string name="error_offline">Nessuna connessione – vengono mostrati gli ultimi spettacoli scaricati.</string>
+    <string name="note_premiere">Prima</string>
+    <string name="note_period">In scena %1$s</string>
+    <string name="note_other_organizer">Altro organizzatore</string>
+    <string name="genre_opera">Opera</string>
+    <string name="genre_operetta">Operetta</string>
+    <string name="genre_dance">Balletto/danza</string>
+    <string name="genre_musical">Musical</string>
+    <string name="genre_concert">Concerto</string>
+    <string name="genre_children">Bambini e ragazzi</string>
+    <string name="genre_other">Altro</string>
+    <string name="tap_for_info">Tocca per maggiori informazioni</string>
+    <string name="tickets">Biglietti</string>
+    <string name="country_ru">Federazione Russa</string>
+    <string name="coverage_note">Comprende i principali teatri d\'opera e festival – non tutti i palcoscenici d\'Europa. Altri verranno aggiunti col tempo.</string>
+    <string name="fmt_day">EEEE d MMMM</string>
+    <string name="fmt_day_year">EEEE d MMMM yyyy</string>
+    <string name="fmt_short">d MMM</string>
+    <string name="fmt_short_year">d MMM yyyy</string>
+    <plurals name="n_houses">
+        <item quantity="one">%d teatro d\'opera</item>
+        <item quantity="other">%d teatri d\'opera</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="one">%d selezionato</item>
+        <item quantity="other">%d selezionati</item>
+    </plurals>
+    <plurals name="n_performances">
+        <item quantity="one">%d spettacolo</item>
+        <item quantity="other">%d spettacoli</item>
+    </plurals>
+    <plurals name="n_countries">
+        <item quantity="one">%d paese</item>
+        <item quantity="other">%d paesi</item>
+    </plurals>
+</resources>

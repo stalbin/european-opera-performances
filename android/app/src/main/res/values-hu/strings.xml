@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">European Opera Performances</string>
+    <string name="cd_search_open">Előadások keresése</string>
+    <string name="cd_search_close">Keresés bezárása</string>
+    <string name="cd_about">Az alkalmazásról</string>
+    <string name="no_performances">Nincs előadás.</string>
+    <string name="retry">Újra</string>
+    <string name="city_placeholder">Város</string>
+    <string name="cd_all_cities">Minden város</string>
+    <string name="from_today">Mától</string>
+    <string name="from_date">Ettől: %1$s</string>
+    <string name="date_show">Mutasd</string>
+    <string name="date_title">Előadások megjelenítése ettől a naptól</string>
+    <string name="search_placeholder">Előadás vagy operaház keresése</string>
+    <string name="cd_clear_search">Keresés törlése</string>
+    <string name="all_houses">Minden operaház</string>
+    <string name="nothing_matches">Nincs megfelelő előadás.</string>
+    <string name="show_all">Összes mutatása</string>
+    <string name="today">Ma</string>
+    <string name="tomorrow">Holnap</string>
+    <string name="status_sold_out">Telt ház</string>
+    <string name="status_cancelled">Elmarad</string>
+    <string name="status_few_left">Kevés jegy</string>
+    <string name="footer">Frissítve: %1$s. Az előadásokat naponta egyszer gyűjtjük az operaházak honlapjairól – jegyvásárlás előtt mindig ellenőrizze az időpontot és a helyszínt az operaháznál.</string>
+    <string name="unknown">ismeretlen</string>
+    <string name="choose_houses">Operaházak kiválasztása</string>
+    <string name="none_selected_hint">Nincs kiválasztás = minden operaház látható.</string>
+    <string name="season_summer">nyári fesztivál</string>
+    <string name="season_project">független operatársulat</string>
+    <string name="season_district">regionális opera</string>
+    <string name="none_right_now">jelenleg nincs</string>
+    <string name="close">Bezárás</string>
+    <string name="about_title">A European Opera Performances névjegye</string>
+    <string name="about_text">Egész Európa – Törökországot és az Oroszországi Föderációt is beleértve – operaházainak és fesztiváljainak előadásai egy helyen, mától kezdve. Koppintson egy előadásra, hogy többet megtudjon az operaház honlapján.</string>
+    <string name="updated">Frissítve: %1$s</string>
+    <string name="error_no_data">Nem sikerült betölteni az előadásokat. Ellenőrizze az internetkapcsolatot, és próbálja újra.</string>
+    <string name="error_offline">Nincs kapcsolat – a legutóbb letöltött előadások láthatók.</string>
+    <string name="note_premiere">Bemutató</string>
+    <string name="note_period">Műsoron: %1$s</string>
+    <string name="note_other_organizer">Más szervező</string>
+    <string name="genre_opera">Opera</string>
+    <string name="genre_operetta">Operett</string>
+    <string name="genre_dance">Balett/tánc</string>
+    <string name="genre_musical">Musical</string>
+    <string name="genre_concert">Koncert</string>
+    <string name="genre_children">Gyerekeknek és fiataloknak</string>
+    <string name="genre_other">Egyéb</string>
+    <string name="tap_for_info">Koppintson a részletekért</string>
+    <string name="tickets">Jegyek</string>
+    <string name="country_ru">Oroszországi Föderáció</string>
+    <string name="coverage_note">A nagyobb operaházakat és fesztiválokat tartalmazza – nem Európa összes színpadát. Továbbiak folyamatosan bekerülnek.</string>
+    <string name="fmt_day">MMMM d., EEEE</string>
+    <string name="fmt_day_year">yyyy. MMMM d., EEEE</string>
+    <string name="fmt_short">MMM d.</string>
+    <string name="fmt_short_year">yyyy. MMM d.</string>
+    <plurals name="n_houses">
+        <item quantity="one">%d operaház</item>
+        <item quantity="other">%d operaház</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="one">%d kiválasztva</item>
+        <item quantity="other">%d kiválasztva</item>
+    </plurals>
+    <plurals name="n_performances">
+        <item quantity="one">%d előadás</item>
+        <item quantity="other">%d előadás</item>
+    </plurals>
+    <plurals name="n_countries">
+        <item quantity="one">%d ország</item>
+        <item quantity="other">%d ország</item>
+    </plurals>
+</resources>

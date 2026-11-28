@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">European Opera Performances</string>
+    <string name="cd_search_open">Поиск спектаклей</string>
+    <string name="cd_search_close">Закрыть поиск</string>
+    <string name="cd_about">О приложении</string>
+    <string name="no_performances">Нет спектаклей.</string>
+    <string name="retry">Повторить</string>
+    <string name="city_placeholder">Город</string>
+    <string name="cd_all_cities">Все города</string>
+    <string name="from_today">С сегодняшнего дня</string>
+    <string name="from_date">С %1$s</string>
+    <string name="date_show">Показать</string>
+    <string name="date_title">Показать спектакли с</string>
+    <string name="search_placeholder">Поиск спектакля или театра</string>
+    <string name="cd_clear_search">Очистить поиск</string>
+    <string name="all_houses">Все оперные театры</string>
+    <string name="nothing_matches">Подходящих спектаклей нет.</string>
+    <string name="show_all">Показать все</string>
+    <string name="today">Сегодня</string>
+    <string name="tomorrow">Завтра</string>
+    <string name="status_sold_out">Билеты проданы</string>
+    <string name="status_cancelled">Отменён</string>
+    <string name="status_few_left">Мало билетов</string>
+    <string name="footer">Обновлено %1$s. Спектакли загружаются раз в день с сайтов театров – перед покупкой билетов всегда уточняйте время и место в театре.</string>
+    <string name="unknown">неизвестно</string>
+    <string name="choose_houses">Выбрать оперные театры</string>
+    <string name="none_selected_hint">Ничего не выбрано = показаны все театры.</string>
+    <string name="season_summer">летний фестиваль</string>
+    <string name="season_project">независимая оперная труппа</string>
+    <string name="season_district">региональная опера</string>
+    <string name="none_right_now">сейчас нет</string>
+    <string name="close">Закрыть</string>
+    <string name="about_title">О European Opera Performances</string>
+    <string name="about_text">Спектакли оперных театров и фестивалей всей Европы – включая Турцию и Российскую Федерацию – в одном месте, начиная с сегодняшнего дня. Нажмите на спектакль, чтобы узнать больше на сайте театра.</string>
+    <string name="updated">Обновлено %1$s</string>
+    <string name="error_no_data">Не удалось загрузить спектакли. Проверьте подключение к интернету и повторите попытку.</string>
+    <string name="error_offline">Нет подключения – показаны последние загруженные спектакли.</string>
+    <string name="note_premiere">Премьера</string>
+    <string name="note_period">Идёт %1$s</string>
+    <string name="note_other_organizer">Другой организатор</string>
+    <string name="genre_opera">Опера</string>
+    <string name="genre_operetta">Оперетта</string>
+    <string name="genre_dance">Балет/танец</string>
+    <string name="genre_musical">Мюзикл</string>
+    <string name="genre_concert">Концерт</string>
+    <string name="genre_children">Детям и юношеству</string>
+    <string name="genre_other">Другое</string>
+    <string name="tap_for_info">Нажмите, чтобы узнать больше</string>
+    <string name="tickets">Билеты</string>
+    <string name="country_ru">Российская Федерация</string>
+    <string name="coverage_note">Охватывает крупные оперные театры и фестивали – не все сцены Европы. Со временем будут добавляться новые.</string>
+    <string name="fmt_day">EEEE, d MMMM</string>
+    <string name="fmt_day_year">EEEE, d MMMM yyyy</string>
+    <string name="fmt_short">d MMM</string>
+    <string name="fmt_short_year">d MMM yyyy</string>
+    <plurals name="n_houses">
+        <item quantity="one">%d оперный театр</item>
+        <item quantity="few">%d оперных театра</item>
+        <item quantity="many">%d оперных театров</item>
+        <item quantity="other">%d оперного театра</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="one">%d выбран</item>
+        <item quantity="few">%d выбрано</item>
+        <item quantity="many">%d выбрано</item>
+        <item quantity="other">%d выбрано</item>
+    </plurals>
+    <plurals name="n_performances">
+        <item quantity="one">%d спектакль</item>
+        <item quantity="few">%d спектакля</item>
+        <item quantity="many">%d спектаклей</item>
+        <item quantity="other">%d спектакля</item>
+    </plurals>
+    <plurals name="n_countries">
+        <item quantity="one">%d страна</item>
+        <item quantity="few">%d страны</item>
+        <item quantity="many">%d стран</item>
+        <item quantity="other">%d страны</item>
+    </plurals>
+</resources>
