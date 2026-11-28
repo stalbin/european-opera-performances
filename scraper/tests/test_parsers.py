@@ -661,3 +661,45 @@ def test_narodni_divadlo_feed():
     </feed>'''
     ps = ec.parse_nd_feed(xml)
     assert [(p.title, p.date, p.time, p.venue, p.genre) for p in ps] == [("Idomeneo", "2099-11-28", "17:00", "Státní opera", "Opera")]
+
+
+def test_deutsche_oper_berlin():
+    from sources import europe_custom as ec
+    items = [{"Title": "Führung", "FormalCategory": "Guided Tour", "DateMonthYear": "November 2099", "DateDayNum": "28", "DateMonthNum": "11"},
+             {"Title": "Die Zauberflöte", "FormalCategory": "Opera", "ContentCategory": "Oper", "DateMonthYear": "November 2099",
+              "DateDayNum": "28", "DateMonthNum": "11", "DateTimeStart": "19:00 ", "Location": "Großes Haus",
+              "Slug": "/de_DE/production/die-zauberfloete.1385471?event_date=1", "IsSoldOut": True, "StatusIsPremiere": []}]
+    ps = ec.parse_dob(items)
+    assert [(p.title, p.date, p.time, p.genre, p.status) for p in ps] == [("Die Zauberflöte", "2099-11-28", "19:00", "Opera", "utsalt")]
+
+
+def test_hamburg():
+    from sources import europe_custom as ec
+    html = '''<div class="block block--event block--event--calendar" data-ticket-status="default"><div class="event__main">
+      <span class="event__date">Sa 28.11.99</span> <span class="event__datetime">19:00</span>
+      <div class="event__location"><span>Staatsoper, Großes Haus</span></div><div class="event__category"><span>Oper</span></div>
+      <div class="event__title"><a href="/de/programm/oper/1-ruslan">Ruslan und Ljudmila</a></div></div>
+      <a href="https://webshop.die-hamburgische-staatsoper.de/webshop/webticket/shop?event=1">Tickets</a></div>'''
+    ps = ec.parse_hamburg(html)
+    assert [(p.title, p.date, p.time, p.genre, p.venue) for p in ps] == [("Ruslan und Ljudmila", "2099-11-28", "19:00", "Opera", "Staatsoper, Großes Haus")]
+
+
+def test_frankfurt():
+    from sources import europe_custom as ec
+    html = '''<div class="repertoire-element"><a href="le-roi-arthus/?id_datum=4831" class="season-hover-text flex">
+      <div class="col col-date w-10">So<span>29</span></div><div class="col col-element"><h3>Le roi Arthus</h3><h4>Ernest Chausson</h4>
+      <span class="meta">18.00 Uhr, Opernhaus </span></div></a>
+      <a href="https://oper-frankfurt.eventim-inhouse.de/webshop/webticket/shop?event=16111">Tickets</a></div>'''
+    ps = ec.parse_frankfurt(html, 2099, 11)
+    assert [(p.title, p.date, p.time, p.genre, p.venue) for p in ps] == [("Le roi Arthus", "2099-11-29", "18:00", "Opera", "Opernhaus")]
+    assert ps[0].url == "https://oper-frankfurt.de/de/spielplan/le-roi-arthus/?id_datum=4831"
+
+
+def test_lyon():
+    from sources import europe_custom as ec
+    members = [{"event": {"type": "guided_tour", "name": "Visites découverte"}, "startDate": "2099-11-28T13:00:00+01:00"},
+               {"event": {"type": "opera", "name": "Lohengrin", "url": "/fr/programmation/saison/lohengrin"},
+                "startDate": "2099-12-01T18:00:00+00:00", "place": {"name": "Opéra de Lyon"},
+                "offers": {"offers": [{"availability": "https://schema.org/InStock", "url": "https://billetterie.opera-lyon.com/x"}]}}]
+    ps = ec.parse_lyon(members)
+    assert [(p.title, p.date, p.time, p.genre, p.venue) for p in ps] == [("Lohengrin", "2099-12-01", "19:00", "Opera", "Opéra de Lyon")]

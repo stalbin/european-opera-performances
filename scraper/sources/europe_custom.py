@@ -507,7 +507,191 @@ def fetch_nd() -> list[Performance]:
     return [p for p in parse_nd_feed(get_text(f"{ND}/eventfeed")) if p.date >= today]
 
 
+# ---------------------------------------------------------------- Deutsche Oper Berlin (culturebase-kalendern)
+
+DOB = "https://deutscheoperberlin.de"
+_DOB_SKIP = re.compile(r"guided tour|führung|workshop|einführung", re.I)
+
+
+def parse_dob(items: list[dict]) -> list[Performance]:
+    out = []
+    for e in items:
+        title = clean(e.get("Title"))
+        cats = f"{e.get('FormalCategory') or ''} {e.get('ContentCategory') or ''}"
+        if not title or _DOB_SKIP.search(cats + " " + title):
+            continue
+        ym = re.search(r"(\d{4})", e.get("DateMonthYear") or "")
+        day, mon = e.get("DateDayNum") or e.get("DateDay"), e.get("DateMonthNum") or e.get("DateMonth")
+        if not (ym and str(day).isdigit() and str(mon).isdigit()):
+            continue
+        tm = re.search(r"(\d{1,2}):(\d{2})", e.get("DateTimeStart") or "")
+        slug = e.get("Slug") or ""
+        out.append(Performance(
+            house_id="deutsche-oper-berlin", title=title, date=f"{ym.group(1)}-{int(mon):02d}-{int(day):02d}",
+            time=f"{int(tm.group(1)):02d}:{tm.group(2)}" if tm else "",
+            genre=guess_genre({"title": title, "genre": e.get("ContentCategory") or "", "desc": clean(e.get("OpusInfo") or "")}),
+            venue=clean(e.get("Location")), url=urljoin(DOB, slug) if slug else DOB,
+            ticket_url=e.get("PriceUrl") or "", status="utsalt" if e.get("IsSoldOut") else "",
+            note="premiere" if e.get("StatusIsPremiere") else "",
+        ))
+    return out
+
+
+def fetch_dob() -> list[Performance]:
+    today = today_se().isoformat()
+    out = []
+    for page in range(1, 40):
+        j = get_json(f"{DOB}/de_DE/event.json?current_page=calendar&date_from={today}&location=alle&category=alle&status=&p={page}",
+                     headers=_XHR)
+        out += parse_dob(j.get("EventOverview") or [])
+        if (j.get("Pager") or {}).get("IsLastPage", True):
+            break
+        _time.sleep(0.2)
+    return [p for p in out if p.date >= today]
+
+
+# ---------------------------------------------------------------- Hamburgische Staatsoper
+
+HHSO = "https://www.die-hamburgische-staatsoper.de"
+
+
+def parse_hamburg(html: str) -> list[Performance]:
+    soup = BeautifulSoup(html, "lxml")
+    out = []
+    for b in soup.select("div.block--event--calendar"):
+        d_el = b.select_one(".event__date")
+        dm = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{2,4})", d_el.get_text()) if d_el else None
+        a = b.select_one(".event__title a")
+        if not dm or not a:
+            continue
+        y = int(dm.group(3))
+        y = y + 2000 if y < 100 else y
+        tm = None
+        for sp in b.select("span.event__datetime"):
+            tm = re.search(r"(\d{1,2}):(\d{2})", sp.get_text()) or tm
+        cat_el = b.select_one(".event__category")
+        cat = clean(cat_el.get_text()) if cat_el else ""
+        title = clean(a.get_text()).lstrip("?").strip() or clean(a.get_text())
+        sub = b.select_one(".event__subtitle")
+        if re.search(r"führung|workshop|einführung", cat + " " + title, re.I):
+            continue
+        loc = b.select_one(".event__location")
+        ticket = b.select_one('a[href*="webshop"]')
+        st = (b.get("data-ticket-status") or "").lower()
+        out.append(Performance(
+            house_id="staatsoper-hamburg", title=title, date=f"{y:04d}-{int(dm.group(2)):02d}-{int(dm.group(1)):02d}",
+            time=f"{int(tm.group(1)):02d}:{tm.group(2)}" if tm else "",
+            genre=guess_genre({"title": title, "genre": cat, "desc": clean(sub.get_text()) if sub else ""}),
+            venue=clean(loc.get_text()) if loc else "", url=urljoin(HHSO, a["href"]),
+            ticket_url=ticket["href"] if ticket else "",
+            status="utsalt" if "sold" in st or "ausverkauft" in st else ("installt" if "cancel" in st else ""),
+        ))
+    return out
+
+
+def fetch_hamburg() -> list[Performance]:
+    today = today_se().isoformat()
+    return [p for p in parse_hamburg(get_text(f"{HHSO}/de/kalender")) if p.date >= today]
+
+
+# ---------------------------------------------------------------- Oper Frankfurt
+
+FFM = "https://oper-frankfurt.de"
+
+
+def parse_frankfurt(html: str, year: int, month: int) -> list[Performance]:
+    soup = BeautifulSoup(html, "lxml")
+    out = []
+    for el in soup.select("div.repertoire-element"):
+        a = el.select_one("a.season-hover-text") or el.select_one("a[href]")
+        dcol = el.select_one(".col-date span")
+        h3 = el.select_one("h3")
+        if not a or not dcol or not h3:
+            continue
+        title = clean(h3.get_text())
+        if re.search(r"workshop|führung|einführung", title + " " + a.get("href", ""), re.I):
+            continue
+        meta = clean(el.select_one(".meta").get_text()) if el.select_one(".meta") else ""
+        tm = re.search(r"(\d{1,2})[.:](\d{2})\s*Uhr", meta)
+        venue = clean(meta.split(",", 1)[1]) if "," in meta else ""
+        h4 = el.select_one("h4")
+        ticket = el.select_one('a[href*="webshop"]')
+        out.append(Performance(
+            house_id="oper-frankfurt", title=title, date=f"{year:04d}-{month:02d}-{int(dcol.get_text().strip()):02d}",
+            time=f"{int(tm.group(1)):02d}:{tm.group(2)}" if tm else "",
+            genre=guess_genre({"title": title, "desc": clean(h4.get_text()) if h4 else "", "url": a.get("href", "")}, "Opera"),
+            venue=venue, url=urljoin(FFM + "/de/spielplan/", a["href"]), ticket_url=ticket["href"] if ticket else "",
+        ))
+    return out
+
+
+def fetch_frankfurt() -> list[Performance]:
+    t = today_se()
+    y, mo = t.year, t.month
+    out = []
+    for _ in range(10):
+        out += [p for p in parse_frankfurt(get_text(f"{FFM}/de/spielplan/?datum={y:04d}-{mo:02d}&lang=100"), y, mo)
+                if p.date >= t.isoformat()]
+        mo += 1
+        if mo > 12:
+            y, mo = y + 1, 1
+    return out
+
+
+# ---------------------------------------------------------------- Opéra national de Lyon (API Platform)
+
+LYON = "https://www.opera-lyon.com"
+LYON_API = "https://api.opera-lyon.com/api/event_dates"
+_LYON_TYPES = {"opera": "Opera", "dance": "Balett/dans", "danse": "Balett/dans", "concert": "Konsert",
+               "young_audience": "Barn & unga", "family": "Barn & unga"}
+
+
+def parse_lyon(members: list[dict]) -> list[Performance]:
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("Europe/Paris")
+    out = []
+    for m in members:
+        ev = m.get("event") or {}
+        typ = str(ev.get("type") or "").lower()
+        title = clean(ev.get("name"))
+        if not title or re.search(r"tour|visit|workshop|atelier|conference|talk", typ) or re.search(r"visite", title, re.I):
+            continue
+        try:
+            dt = datetime.fromisoformat(m.get("startDate", "")).astimezone(tz)
+        except ValueError:
+            continue
+        offers = ((m.get("offers") or {}).get("offers") or [])
+        sold = any("SoldOut" in str(o.get("availability")) for o in offers) and offers
+        ticket = next((o.get("url") for o in offers if o.get("url")), "")
+        place = (m.get("place") or {}).get("name") or ""
+        out.append(Performance(
+            house_id="opera-de-lyon", title=title, date=dt.date().isoformat(), time=dt.strftime("%H:%M"),
+            genre=_LYON_TYPES.get(typ) or guess_genre({"title": title, "genre": typ, "desc": clean(ev.get("subtitle") or "")}),
+            venue=clean(place), url=urljoin(LYON, ev.get("url") or "/fr"), ticket_url=ticket or "",
+            status="utsalt" if sold else "",
+        ))
+    return out
+
+
+def fetch_lyon() -> list[Performance]:
+    today = today_se().isoformat()
+    out = []
+    for page in range(1, 20):
+        j = get_json(f"{LYON_API}?startDate%5Bafter%5D={today}&order%5BstartDate%5D=asc&itemsPerPage=50&page={page}&_locale=fr",
+                     headers={"Accept": "application/ld+json"})
+        members = j.get("hydra:member") or j.get("member") or []
+        out += parse_lyon(members)
+        if len(members) < 50:
+            break
+        _time.sleep(0.2)
+    return out
+
+
 CUSTOM = {
+    "opera-de-lyon": fetch_lyon,
+    "oper-frankfurt": fetch_frankfurt,
+    "staatsoper-hamburg": fetch_hamburg,
+    "deutsche-oper-berlin": fetch_dob,
     "narodni-divadlo": fetch_nd,
     "nationale-opera-ballet": fetch_nob,
     "opera-di-roma": fetch_roma,
