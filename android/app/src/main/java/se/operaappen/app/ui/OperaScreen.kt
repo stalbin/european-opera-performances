@@ -542,8 +542,9 @@ private fun HouseSheet(
 ) {
     val locale = currentLocale()
     var expanded by remember { mutableStateOf(setOf<String>()) }
+    // Hus utan aktuella föreställningar visas inte (de finns kvar i datafilen och dyker upp när de har något)
     val byCountry = remember(houses, locale) {
-        houses.groupBy { it.country }.toList().sortedBy { (c, _) -> countryName(c, locale) }
+        houses.filter { it.count > 0 }.groupBy { it.country }.toList().sortedBy { (c, _) -> countryName(c, locale) }
     }
     Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 16.dp)) {
         Text(
@@ -646,9 +647,10 @@ private fun AboutDialog(schedule: Schedule?, onDismiss: () -> Unit) {
                     Spacer(Modifier.height(12.dp))
                     HorizontalDivider()
                     Spacer(Modifier.height(8.dp))
-                    val countries = schedule.houses.map { it.country }.distinct().size
+                    val active = schedule.houses.filter { it.count > 0 }
+                    val countries = active.map { it.country }.distinct().size
                     Text(
-                        pluralStringResource(R.plurals.n_houses, schedule.houses.size, schedule.houses.size) + " · " +
+                        pluralStringResource(R.plurals.n_houses, active.size, active.size) + " · " +
                             pluralStringResource(R.plurals.n_countries, countries, countries) + " · " +
                             pluralStringResource(R.plurals.n_performances, schedule.performances.size, schedule.performances.size),
                         style = MaterialTheme.typography.bodySmall,
