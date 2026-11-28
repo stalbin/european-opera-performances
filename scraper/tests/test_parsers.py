@@ -594,3 +594,69 @@ def test_roh():
     ps = ec.parse_roh(html)
     assert [(p.title, p.time, p.genre, p.venue) for p in ps] == [
         ("Un ballo in maschera (A Masked Ball)", "19:00", "Opera", "Main Stage"), ("Visionaries", "19:30", "Balett/dans", "")]
+
+
+def test_teatro_real():
+    from sources import europe_custom as ec
+    html = '''<div class="calendario-mensual-sidebar">
+    <div class="item-box" id="box12-2099-04"><h2>Viernes 04</h2>
+      <div class="contentbox"><div class="item-box--premiere__text"><div class="item-box--premiere__text--title">
+        <a href="/es/espectaculo/bodas-figaro"><span>Ópera</span></a><h3><a href="/es/espectaculo/bodas-figaro"></a>
+        <a href="/es/espectaculo/bodas-figaro" hreflang="es">Le nozze di Figaro</a></h3></div>
+        <div class="item-box--premiere__text--btn"><a href="/es/espectaculo/bodas-figaro">19:30</a></div></div></div></div>
+    <div class="item-box" id="box12-2099-05"><h2>Sábado 05</h2><span class="hide"></span></div></div>'''
+    ps = ec.parse_teatro_real(html)
+    assert [(p.title, p.date, p.time, p.genre) for p in ps] == [("Le nozze di Figaro", "2099-12-04", "19:30", "Opera")]
+
+
+def test_liceu():
+    from sources import europe_custom as ec
+    data = {"productions": {"1": {"title": {"ca": "La flauta màgica", "es": "La flauta mágica", "en": "The Magic Flute"},
+        "url": {"es": "/es/flauta-magica", "en": "/en/flauta-magica"}, "categories": {"9": {"en": "Opera"}},
+        "sessions": [{"date": 4102513200, "sale_link": "https://liceubarcelona.koobin.com/x"}]},
+        "2": {"title": {"es": "Fabienne Verdier"}, "categories": {"5": {"es": "Exposiciones"}}, "sessions": [{"date": 4102513200}]}}}
+    ps = ec.parse_liceu(data)
+    assert len(ps) == 1 and ps[0].title == "La flauta mágica" and ps[0].genre == "Opera"
+    assert ps[0].titles["en"] == "The Magic Flute" and ps[0].urls["en"].endswith("/en/flauta-magica")
+
+
+def test_fenice():
+    from sources import europe_custom as ec
+    html = '''<div data-sn-calendar-event-start="2099-01-04T19:00:00" data-sn-calendar-event-title="La traviata"
+      data-sn-calendar-event-link="https://www.teatrolafenice.it/event/la-traviata/"><div class="category">Opera 2026/27</div>
+      <div class="place"> Teatro La Fenice </div></div>
+      <div data-sn-calendar-event-start="2099-01-05T18:00:00" data-sn-calendar-event-title="Capodanno a Barcellona">
+      <div class="category">tournée</div></div>'''
+    ps = ec.parse_fenice(html)
+    assert [(p.title, p.date, p.time, p.genre, p.venue) for p in ps] == [("La traviata", "2099-01-04", "19:00", "Opera", "Teatro La Fenice")]
+
+
+def test_roma():
+    from sources import europe_custom as ec
+    html = '''<ul><li class="month">dicembre 2099</li>
+      <li class="spettacolo-calendario"><div class="data"><div class="day">06</div><div class="month">Dic</div></div>
+        <div class="info"><div class="terms"></div><a class="title" href="https://www.operaroma.it/spettacoli/lo-schiaccianoci-2099/">Lo schiaccianoci</a>
+        <div class="location"><a>Teatro Costanzi</a></div><div class="hours">18:00</div></div></li></ul>'''
+    ps = ec.parse_roma(html)
+    assert [(p.title, p.date, p.time, p.genre, p.venue) for p in ps] == [("Lo schiaccianoci", "2099-12-06", "18:00", "Balett/dans", "Teatro Costanzi")]
+
+
+def test_nob():
+    from sources import europe_custom as ec
+    html = '''<div class="calendar__day"><span class="calendar__exact-day"><b>28 nov</b></span>
+      <article class="calendar-card" data-datalayer-item-name="Lennox"><a href="/de-nationale-opera/2026-2027/lennox">
+      <div class="calendar-card__category">opera</div><h4 class="calendar-card__title">Lennox</h4>
+      <span class="calendar-card__time"> 16:00 uur</span><span class="calendar-card__location"> Studio Boekman</span></a></article></div>'''
+    ps = ec.parse_nob(html, 2099, 11)
+    assert [(p.title, p.date, p.time, p.genre, p.venue) for p in ps] == [("Lennox", "2099-11-28", "16:00", "Opera", "Studio Boekman")]
+
+
+def test_narodni_divadlo_feed():
+    from sources import europe_custom as ec
+    xml = '''<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom">
+      <entry><title>28.11.2099 17:00 - Státní opera - Národní divadlo - "Idomeneo"</title>
+        <link rel="alternate" href="https://www.narodni-divadlo.cz/cs/predstaveni/idomeneo-1?t=2099-11-28-17-00"/><summary>Opera</summary></entry>
+      <entry><title>28.11.2099 09:00 - Státní opera - Národní divadlo - "Prohlídka Státní opery (jednotlivci) česky"</title></entry>
+    </feed>'''
+    ps = ec.parse_nd_feed(xml)
+    assert [(p.title, p.date, p.time, p.venue, p.genre) for p in ps] == [("Idomeneo", "2099-11-28", "17:00", "Státní opera", "Opera")]

@@ -241,7 +241,274 @@ def fetch_roh() -> list[Performance]:
     return out
 
 
+# ---------------------------------------------------------------- Teatro Real, Madrid
+
+TREAL = "https://www.teatroreal.es"
+_TR_CAT = {"ópera": "Opera", "danza": "Balett/dans", "conciertos": "Konsert", "flamenco real": "Balett/dans",
+           "el real junior": "Barn & unga"}
+
+
+def parse_teatro_real(html: str) -> list[Performance]:
+    soup = BeautifulSoup(html, "lxml")
+    out, seen = [], set()
+    for box in soup.select("div.item-box[id^=box]"):
+        m = re.match(r"box(\d{1,2})-(\d{4})-(\d{1,2})$", box.get("id", ""))
+        if not m:
+            continue
+        date = f"{m.group(2)}-{int(m.group(1)):02d}-{int(m.group(3)):02d}"
+        for cb in box.select("div.contentbox"):
+            h3a = cb.select_one("h3 a[hreflang]") or cb.select_one("h3 a")
+            if not h3a or not clean(h3a.get_text()):
+                continue
+            title = clean(h3a.get_text())
+            cat_el = cb.select_one(".item-box--premiere__text--title > a > span")
+            cat = clean(cat_el.get_text()).lower() if cat_el else ""
+            if cat == "también en el real" and re.search(r"visita|tour", title, re.I):
+                continue
+            times = [clean(a.get_text()) for a in cb.select(".item-box--premiere__text--btn a")]
+            times = [t for t in times if re.fullmatch(r"\d{1,2}:\d{2}", t)] or [""]
+            genre = _TR_CAT.get(cat) or guess_genre({"title": title})
+            for t in times:
+                key = (title, date, t)
+                if key in seen:
+                    continue
+                seen.add(key)
+                out.append(Performance(
+                    house_id="teatro-real", title=title, date=date, time=t.zfill(5) if t else "",
+                    genre=genre, url=urljoin(TREAL, h3a["href"]),
+                ))
+    return out
+
+
+def fetch_teatro_real() -> list[Performance]:
+    today = today_se().isoformat()
+    return [p for p in parse_teatro_real(get_text(f"{TREAL}/es/calendario")) if p.date >= today]
+
+
+# ---------------------------------------------------------------- Gran Teatre del Liceu, Barcelona
+
+LICEU = "https://www.liceubarcelona.cat"
+
+
+def parse_liceu(data: dict) -> list[Performance]:
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("Europe/Madrid")
+    out = []
+    for p in (data.get("productions") or {}).values():
+        titles = {k: clean(v) for k, v in (p.get("title") or {}).items() if v}
+        title = titles.get("es") or titles.get("ca") or titles.get("en")
+        if not title:
+            continue
+        cats = [clean((c or {}).get("en") or (c or {}).get("es") or (c or {}).get("ca")) for c in (p.get("categories") or {}).values()]
+        cat_txt = " ".join(cats).lower()
+        if re.search(r"exhibition|exposici|visit|tour", cat_txt):
+            continue
+        urls = {k: urljoin(LICEU, v) for k, v in (p.get("url") or {}).items() if v}
+        genre = guess_genre({"title": title, "genre": cat_txt, "desc": clean(p.get("composer") or "")})
+        for sess in p.get("sessions") or []:
+            ts = sess.get("date")
+            if not isinstance(ts, (int, float)):
+                continue
+            dt = datetime.fromtimestamp(ts, tz)
+            out.append(Performance(
+                house_id="liceu", title=title, date=dt.date().isoformat(), time=dt.strftime("%H:%M"), genre=genre,
+                url=urls.get("es") or LICEU, ticket_url=sess.get("sale_link") or "",
+                titles={k: v for k, v in titles.items() if k in ("es", "en", "ca")},
+                urls={k: v for k, v in urls.items() if k in ("es", "en", "ca")},
+            ))
+    return out
+
+
+def fetch_liceu() -> list[Performance]:
+    today = today_se().isoformat()
+    return [p for p in parse_liceu(get_json(f"{LICEU}/sites/default/files/programme.json")) if p.date >= today]
+
+
+# ---------------------------------------------------------------- Teatro La Fenice, Venezia
+
+FENICE = "https://www.teatrolafenice.it"
+_FENICE_SKIP = re.compile(r"tournée|conferenz|presentazione libro|festival delle idee|archivio", re.I)
+
+
+def parse_fenice(html: str) -> list[Performance]:
+    soup = BeautifulSoup(html, "lxml")
+    out, seen = [], set()
+    for el in soup.select("[data-sn-calendar-event-start]"):
+        start = el.get("data-sn-calendar-event-start", "")
+        m = re.match(r"(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})", start)
+        title = clean(el.get("data-sn-calendar-event-title"))
+        cat_el, place_el = el.select_one(".category"), el.select_one(".place")
+        cat = clean(cat_el.get_text()) if cat_el else ""
+        if not m or not title or _FENICE_SKIP.search(cat):
+            continue
+        key = (title, m.group(1), m.group(2) + m.group(3))
+        if key in seen:
+            continue
+        seen.add(key)
+        time = f"{m.group(2)}:{m.group(3)}"
+        out.append(Performance(
+            house_id="la-fenice", title=title, date=m.group(1), time="" if time == "00:00" else time,
+            genre=guess_genre({"title": title, "genre": "" if cat.lower() in ("altri", "under 35") else cat}),
+            venue=clean(place_el.get_text()) if place_el else "",
+            url=el.get("data-sn-calendar-event-link") or FENICE,
+        ))
+    return out
+
+
+def fetch_fenice() -> list[Performance]:
+    today = today_se().isoformat()
+    return [p for p in parse_fenice(get_text(f"{FENICE}/calendario/")) if p.date >= today]
+
+
+# ---------------------------------------------------------------- Teatro dell'Opera di Roma
+
+ROMA = "https://www.operaroma.it"
+_IT_MONTHS = {"gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4, "maggio": 5, "giugno": 6, "luglio": 7,
+              "agosto": 8, "settembre": 9, "ottobre": 10, "novembre": 11, "dicembre": 12}
+
+
+def parse_roma(html: str) -> list[Performance]:
+    soup = BeautifulSoup(html, "lxml")
+    out = []
+    year = month = None
+    for el in soup.select("li.month, li.spettacolo-calendario"):
+        if "month" in (el.get("class") or []):
+            m = re.match(r"([a-zà-ù]+)\s+(\d{4})", clean(el.get_text()).lower())
+            if m and m.group(1) in _IT_MONTHS:
+                month, year = _IT_MONTHS[m.group(1)], int(m.group(2))
+            continue
+        a = el.select_one("a.title")
+        day_el = el.select_one(".day")
+        if not a or not day_el or not year:
+            continue
+        title = clean(a.get_text())
+        day = int(re.sub(r"\D", "", day_el.get_text()) or 0)
+        if not title or not day:
+            continue
+        hours = clean(el.select_one(".hours").get_text()) if el.select_one(".hours") else ""
+        hm = re.search(r"(\d{1,2})[:.](\d{2})", hours)
+        loc = el.select_one(".location")
+        terms = clean(el.select_one(".terms").get_text()) if el.select_one(".terms") else ""
+        out.append(Performance(
+            house_id="opera-di-roma", title=title, date=f"{year:04d}-{month:02d}-{day:02d}",
+            time=f"{int(hm.group(1)):02d}:{hm.group(2)}" if hm else "",
+            genre=guess_genre({"title": title, "genre": terms, "url": a.get("href", "")}),
+            venue=clean(loc.get_text()) if loc else "", url=a.get("href") or ROMA,
+        ))
+    return out
+
+
+def fetch_roma() -> list[Performance]:
+    t = today_se()
+    first = t.year if t.month >= 8 else t.year - 1
+    out = []
+    for season in (f"{first}-{first + 1}", f"{first + 1}-{first + 2}"):
+        data = {"viewtype": "calendario", "location": "tutti", "genre": "tutti", "s": "", "mesi": "tutti", "season": season}
+        from common import _session
+        r = _session.post(f"{ROMA}/wp-admin/admin-ajax.php?action=stagione&lang=it", data=data, timeout=30)
+        r.raise_for_status()
+        out += parse_roma(r.text)
+    seen, uniq = set(), []
+    for p in out:
+        k = (p.title, p.date, p.time)
+        if p.date >= t.isoformat() and k not in seen:
+            seen.add(k)
+            uniq.append(p)
+    return uniq
+
+
+# ---------------------------------------------------------------- Nationale Opera & Ballet, Amsterdam
+
+NOB = "https://www.operaballet.nl"
+
+
+def parse_nob(html: str, year: int, month: int) -> list[Performance]:
+    soup = BeautifulSoup(html, "lxml")
+    out = []
+    for day in soup.select(".calendar__day"):
+        d_el = day.select_one(".calendar__exact-day")
+        dm = re.match(r"(\d{1,2})", clean(d_el.get_text())) if d_el else None
+        if not dm:
+            continue
+        date = f"{year:04d}-{month:02d}-{int(dm.group(1)):02d}"
+        for card in day.select("article.calendar-card"):
+            t_el = card.select_one(".calendar-card__title")
+            title = clean(t_el.get_text()) if t_el else clean(card.get("data-datalayer-item-name"))
+            cat_el = card.select_one(".calendar-card__category")
+            cat = clean(cat_el.get_text()) if cat_el else clean(card.get("data-datalayer-item-category"))
+            if not title or re.search(r"rondleiding|tour|workshop|inleiding", cat + " " + title, re.I):
+                continue
+            tm = card.select_one(".calendar-card__time")
+            hm = re.search(r"(\d{1,2})[:.](\d{2})", tm.get_text()) if tm else None
+            loc = card.select_one(".calendar-card__location")
+            a = card.select_one("a[href]")
+            txt = clean(card.get_text(" ")).lower()
+            out.append(Performance(
+                house_id="nationale-opera-ballet", title=title, date=date,
+                time=f"{int(hm.group(1)):02d}:{hm.group(2)}" if hm else "",
+                genre=guess_genre({"title": title, "genre": cat}), venue=clean(loc.get_text()) if loc else "",
+                url=urljoin(NOB, a["href"]) if a else NOB,
+                status="utsalt" if "uitverkocht" in txt else ("installt" if "geannuleerd" in txt else ""),
+            ))
+    return out
+
+
+def fetch_nob() -> list[Performance]:
+    t = today_se()
+    y, mo = t.year, t.month
+    out = []
+    for _ in range(12):
+        out += [p for p in parse_nob(get_text(f"{NOB}/programma/kalender?month={y:04d}-{mo:02d}"), y, mo)
+                if p.date >= t.isoformat()]
+        mo += 1
+        if mo > 12:
+            y, mo = y + 1, 1
+    return out
+
+
+# ---------------------------------------------------------------- Národní divadlo, Praha (Atom-flöde, ca två veckor framåt)
+
+ND = "https://www.narodni-divadlo.cz"
+_ND_TITLE = re.compile(r"(\d{1,2})\.(\d{1,2})\.(\d{4}) (\d{1,2}):(\d{2}) - (.*?) - \"(.+)\"\s*$")
+_ND_SKIP = re.compile(r"prohlídk|dílna|workshop|exkurz|beseda|tour", re.I)
+
+
+def parse_nd_feed(xml: str) -> list[Performance]:
+    soup = BeautifulSoup(xml, "xml")
+    out = []
+    for e in soup.find_all("entry"):
+        t = e.find("title")
+        m = _ND_TITLE.match(clean(t.get_text())) if t else None
+        if not m:
+            continue
+        title = m.group(7)
+        if _ND_SKIP.search(title):
+            continue
+        parts = [x.strip() for x in m.group(6).split(" - ")]
+        venue = parts[0] if parts else ""
+        link = e.find("link")
+        summary = clean(e.find("summary").get_text())[:300] if e.find("summary") else ""
+        out.append(Performance(
+            house_id="narodni-divadlo", title=title,
+            date=f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}", time=f"{int(m.group(4)):02d}:{m.group(5)}",
+            genre=guess_genre({"title": title, "desc": summary}), venue=venue,
+            url=link.get("href") if link else ND,
+        ))
+    return out
+
+
+def fetch_nd() -> list[Performance]:
+    today = today_se().isoformat()
+    return [p for p in parse_nd_feed(get_text(f"{ND}/eventfeed")) if p.date >= today]
+
+
 CUSTOM = {
+    "narodni-divadlo": fetch_nd,
+    "nationale-opera-ballet": fetch_nob,
+    "opera-di-roma": fetch_roma,
+    "la-fenice": fetch_fenice,
+    "liceu": fetch_liceu,
+    "teatro-real": fetch_teatro_real,
     "royal-opera-house": fetch_roh,
     "opera-de-paris": fetch_paris,
     "oper-koeln": fetch_koeln,
