@@ -295,16 +295,20 @@ def parse_liceu(data: dict) -> list[Performance]:
     tz = ZoneInfo("Europe/Madrid")
     out = []
     for p in (data.get("productions") or {}).values():
-        titles = {k: clean(v) for k, v in (p.get("title") or {}).items() if v}
+        titles = {k: clean(v) for k, v in (p.get("title") or {}).items() if isinstance(v, str) and v}
         title = titles.get("es") or titles.get("ca") or titles.get("en")
         if not title:
             continue
-        cats = [clean((c or {}).get("en") or (c or {}).get("es") or (c or {}).get("ca")) for c in (p.get("categories") or {}).values()]
+        cats = [clean(str((c or {}).get("en") or (c or {}).get("es") or (c or {}).get("ca") or ""))
+                for c in (p.get("categories") or {}).values() if isinstance(c, dict)]
         cat_txt = " ".join(cats).lower()
         if re.search(r"exhibition|exposici|visit|tour", cat_txt):
             continue
-        urls = {k: urljoin(LICEU, v) for k, v in (p.get("url") or {}).items() if v}
-        genre = guess_genre({"title": title, "genre": cat_txt, "desc": clean(p.get("composer") or "")})
+        urls = {k: urljoin(LICEU, v) for k, v in (p.get("url") or {}).items() if isinstance(v, str) and v}
+        comp = p.get("composer") or ""
+        if isinstance(comp, dict):
+            comp = comp.get("es") or comp.get("ca") or comp.get("en") or ""
+        genre = guess_genre({"title": title, "genre": cat_txt, "desc": clean(comp if isinstance(comp, str) else "")})
         for sess in p.get("sessions") or []:
             ts = sess.get("date")
             if not isinstance(ts, (int, float)):
@@ -312,7 +316,8 @@ def parse_liceu(data: dict) -> list[Performance]:
             dt = datetime.fromtimestamp(ts, tz)
             out.append(Performance(
                 house_id="liceu", title=title, date=dt.date().isoformat(), time=dt.strftime("%H:%M"), genre=genre,
-                url=urls.get("es") or LICEU, ticket_url=sess.get("sale_link") or "",
+                url=urls.get("es") or LICEU,
+                ticket_url=sess.get("sale_link") if isinstance(sess.get("sale_link"), str) else "",
                 titles={k: v for k, v in titles.items() if k in ("es", "en", "ca")},
                 urls={k: v for k, v in urls.items() if k in ("es", "en", "ca")},
             ))

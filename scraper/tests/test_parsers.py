@@ -613,6 +613,7 @@ def test_liceu():
     from sources import europe_custom as ec
     data = {"productions": {"1": {"title": {"ca": "La flauta màgica", "es": "La flauta mágica", "en": "The Magic Flute"},
         "url": {"es": "/es/flauta-magica", "en": "/en/flauta-magica"}, "categories": {"9": {"en": "Opera"}},
+        "composer": {"ca": "W. A. Mozart", "es": "W. A. Mozart"},
         "sessions": [{"date": 4102513200, "sale_link": "https://liceubarcelona.koobin.com/x"}]},
         "2": {"title": {"es": "Fabienne Verdier"}, "categories": {"5": {"es": "Exposiciones"}}, "sessions": [{"date": 4102513200}]}}}
     ps = ec.parse_liceu(data)
