@@ -3,11 +3,15 @@ package se.operaappen.app.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import se.operaappen.app.data.FilterPrefs
 import se.operaappen.app.data.toLatin
 import se.operaappen.app.data.Performance
@@ -27,6 +31,14 @@ data class UiState(
     val query: String = "",
     val city: String = "",                          // ort, tom = alla orter
     val fromDate: LocalDate? = null,                // null = från idag
+    /** Föreställningar som matchar filtren; räknas fram i bakgrunden (se OperaViewModel.recompute). */
+    val visible: List<Performance> = emptyList(),
+    /** true medan listan räknas om – visas som ett snurrande hjul i valrutan som ändrades. */
+    val filtering: Boolean = false,
+    /** Vilken valruta ändringen kom från: "query", "city", "date", "houses", "genre:<genre>" eller "all". */
+    val filteringFrom: String? = null,
+    /** Orter som finns i datan, för förslag under ortsrutan. */
+    val knownCities: List<String> = emptyList(),
 ) {
     val startDate: LocalDate
         get() {
@@ -35,47 +47,58 @@ data class UiState(
             return if (d.isAfter(today)) d else today
         }
 
-    /** Orter som finns i datan, för förslag under ortsrutan. */
-    val knownCities: List<String>
-        get() {
-            val s = schedule ?: return emptyList()
-            val fromPerfs = s.performances.map { it.city }
-            return (fromPerfs + s.houses.map { it.city }).filter { it.isNotBlank() }.distinct().sorted()
-        }
-
-    /** Föreställningar från idag och framåt som matchar filtren, i tidsordning. */
-    val visible: List<Performance>
-        get() {
-            val s = schedule ?: return emptyList()
-            val start = startDate
-            val q = query.trim().lowercase()
-            val c = city.trim()
-            return s.performances.filter { p ->
-                !p.date.isBefore(start) &&
-                    (c.isEmpty() || matchesCity(p, s.houseById[p.houseId]?.city.orEmpty(), c)) &&
-                    (selectedHouses.isEmpty() || p.houseId in selectedHouses) &&
-                    (selectedGenres.isEmpty() || p.genre in selectedGenres) &&
-                    (q.isEmpty() || p.title.lowercase().contains(q) || p.titles.values.any { it.lowercase().contains(q) } ||
-                        toLatin(p.title).lowercase().contains(q) || toLatin(p.title, "en").lowercase().contains(q) ||
-                        (s.houseById[p.houseId]?.let { h ->
-                            h.name.lowercase().contains(q) || h.names.values.any { it.lowercase().contains(q) } ||
-                                toLatin(h.name).lowercase().contains(q)
-                        } == true) ||
-                        p.venue.lowercase().contains(q) || p.city.lowercase().contains(q))
-            }
-        }
-
     val filterCount: Int get() = selectedHouses.size + selectedGenres.size
+}
 
-    private fun matchesCity(p: Performance, houseCity: String, c: String): Boolean {
-        val wanted = cityNames(c)
-        fun hit(text: String) = text.foldAccents().let { t -> wanted.any { t.contains(it) } }
-        if (hit(p.city) || hit(p.venue) || p.venues.values.any { hit(it) }) return true
-        // Saknar föreställningen egen ort gäller husets ort – utom för turnéer
-        val onTour = "turne" in p.venue.foldAccents()
-        return p.city.isBlank() && !onTour && hit(houseCity)
+/**
+ * Förberedda söksträngar (gemener utan accenter) för varje föreställning. Byggs en gång per datafil i bakgrunden,
+ * så att ortsrutan och sökningen inte behöver normalisera tusentals texter vid varje knapptryckning.
+ */
+private class SearchIndex(s: Schedule) {
+    val city = HashMap<String, String>()          // föreställningens id -> ort/spelplatser (vikta)
+    val houseCity = HashMap<String, String>()     // husets id -> husets ort (vikt)
+    val onTour = HashSet<String>()
+    val text = HashMap<String, String>()          // id -> titel, översättningar, translitterering, hus, plats, ort
+    val knownCities: List<String>
+
+    init {
+        s.houses.forEach { h -> houseCity[h.id] = h.city.foldAccents() }
+        for (p in s.performances) {
+            city[p.id] = (listOf(p.city, p.venue) + p.venues.values).joinToString("\u0000") { it.foldAccents() }
+            if ("turne" in p.venue.foldAccents()) onTour += p.id
+            val h = s.houseById[p.houseId]
+            text[p.id] = (listOf(p.title, toLatin(p.title), toLatin(p.title, "en"), p.venue, p.city) + p.titles.values +
+                listOfNotNull(h?.name, h?.name?.let { toLatin(it) }) + (h?.names?.values ?: emptyList()))
+                .joinToString("\u0000") { it.lowercase() }
+        }
+        knownCities = (s.performances.map { it.city } + s.houses.map { it.city })
+            .filter { it.isNotBlank() }.distinct().sorted()
+    }
+
+    fun filter(s: Schedule, st: UiState): List<Performance> {
+        val start = st.startDate
+        val q = st.query.trim().lowercase()
+        val c = st.city.trim()
+        val wanted = if (c.isEmpty()) emptyList() else cityNames(c)
+        fun hitCity(p: Performance): Boolean {
+            val t = city[p.id].orEmpty()
+            if (wanted.any { t.contains(it) }) return true
+            // Saknar föreställningen egen ort gäller husets ort – utom för turnéer
+            val hc = houseCity[p.houseId].orEmpty()
+            return p.city.isBlank() && p.id !in onTour && wanted.any { hc.contains(it) }
+        }
+        return s.performances.filter { p ->
+            !p.date.isBefore(start) &&
+                (st.selectedHouses.isEmpty() || p.houseId in st.selectedHouses) &&
+                (st.selectedGenres.isEmpty() || p.genre in st.selectedGenres) &&
+                (c.isEmpty() || hitCity(p)) &&
+                (q.isEmpty() || text[p.id].orEmpty().contains(q))
+        }
     }
 }
+
+/** Diakritiska tecken (efter NFD). Måste stå före CITY_ALIASES, som använder foldAccents() när filen laddas. */
+private val MARKS = Regex("\\p{Mn}+")
 
 /** Orter med flera namn, så att "Vienna" hittar Wien och "Москва" hittar Moskva. Skrivs utan accenter. */
 private val CITY_ALIASES = listOf(
@@ -114,10 +137,17 @@ private val CITY_ALIASES = listOf(
     "paris париж parijs paryz", "lyon lyons лион", "strasbourg strassburg страсбург",
 ).map { it.split(" ").map { w -> w.foldAccents() } }
 
+/** Ord i ortnamn som är för korta eller allmänna för att söka på ("st" i "St Petersburg" träffade "Stockholm"). */
+private val GENERIC_CITY_WORDS = setOf("st", "san", "saint", "sankt", "santa", "nad", "am", "main", "na")
+
 private fun cityNames(typed: String): List<String> {
     val t = typed.foldAccents()
     if (t.length < 3) return listOf(t)
-    val group = CITY_ALIASES.firstOrNull { g -> g.any { it.startsWith(t) || t.startsWith(it) } }.orEmpty()
+    fun usable(a: String) = a.length >= 4 && a !in GENERIC_CITY_WORDS
+    // Gruppen ska matcha på ett riktigt namn: det skrivna är början av ett namn, eller ett namn är början av det skrivna
+    val group = CITY_ALIASES.firstOrNull { g ->
+        g.any { a -> a !in GENERIC_CITY_WORDS && (a.startsWith(t) || (usable(a) && t.startsWith(a))) }
+    }.orEmpty().filter { usable(it) || it == t }
     return (group + cityVariants(typed) + t).distinct()
 }
 
@@ -127,7 +157,7 @@ internal fun String.foldAccents(): String =
         lowercase().replace("ø", "o").replace("æ", "ae").replace("ł", "l").replace("ı", "i")
             .replace("đ", "d").replace("ß", "ss").replace("ё", "е"),
         java.text.Normalizer.Form.NFD,
-    ).replace(Regex("\\p{Mn}+"), "")
+    ).replace(MARKS, "")
 
 class OperaViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = Repository(app)
@@ -138,10 +168,39 @@ class OperaViewModel(app: Application) : AndroidViewModel(app) {
     )
     val state: StateFlow<UiState> = _state.asStateFlow()
 
+    private var index: SearchIndex? = null
+    private var indexFor: Schedule? = null
+    private var job: Job? = null
+
+    /**
+     * Räknar om listan i bakgrunden. Medan man skriver i ort- eller sökrutan väntar den en kort stund,
+     * så att inte varje bokstav startar en ny omräkning.
+     */
+    private fun recompute(from: String? = null, typing: Boolean = false) {
+        job?.cancel()
+        job = viewModelScope.launch {
+            _state.update { it.copy(filtering = true, filteringFrom = from) }
+            if (typing) delay(250)
+            val st = _state.value
+            val s = st.schedule
+            val result = withContext(Dispatchers.Default) {
+                if (s == null) null else {
+                    val idx = index.takeIf { indexFor === s } ?: SearchIndex(s).also { index = it; indexFor = s }
+                    idx.filter(s, st) to idx.knownCities
+                }
+            }
+            _state.update {
+                it.copy(visible = result?.first ?: emptyList(), knownCities = result?.second ?: emptyList(), filtering = false,
+                    filteringFrom = null)
+            }
+        }
+    }
+
     init {
         viewModelScope.launch {
             val cached = repo.cached()
             _state.update { it.copy(schedule = cached, loading = cached == null) }
+            recompute()
             refresh(showSpinner = false)
         }
     }
@@ -152,6 +211,7 @@ class OperaViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 val fresh = repo.refresh()
                 _state.update { it.copy(schedule = fresh, error = null) }
+                recompute()
             } catch (e: Exception) {
                 _state.update {
                     it.copy(error = if (it.schedule == null) LoadError.NO_DATA else LoadError.OFFLINE)
@@ -168,6 +228,7 @@ class OperaViewModel(app: Application) : AndroidViewModel(app) {
             prefs.houses = s
             it.copy(selectedHouses = s)
         }
+        recompute("houses")
     }
 
     /** Välj eller avmarkera alla hus i ett land på en gång. */
@@ -177,6 +238,7 @@ class OperaViewModel(app: Application) : AndroidViewModel(app) {
             prefs.houses = s
             it.copy(selectedHouses = s)
         }
+        recompute("houses")
     }
 
     fun toggleGenre(g: String) {
@@ -185,23 +247,31 @@ class OperaViewModel(app: Application) : AndroidViewModel(app) {
             prefs.genres = s
             it.copy(selectedGenres = s)
         }
+        recompute("genre:$g")
     }
 
     fun clearFilters() {
         prefs.houses = emptySet(); prefs.genres = emptySet(); prefs.city = ""
         _state.update { it.copy(selectedHouses = emptySet(), selectedGenres = emptySet(), city = "", fromDate = null, query = "") }
+        recompute("all")
     }
 
-    fun setQuery(q: String) = _state.update { it.copy(query = q) }
+    fun setQuery(q: String) {
+        _state.update { it.copy(query = q) }
+        recompute("query", typing = true)
+    }
 
     fun setCity(c: String) {
         prefs.city = c
         _state.update { it.copy(city = c) }
+        recompute("city", typing = true)
     }
 
     /** null eller dagens datum = från idag. */
-    fun setFromDate(d: LocalDate?) =
+    fun setFromDate(d: LocalDate?) {
         _state.update { it.copy(fromDate = d?.takeIf { day -> day.isAfter(LocalDate.now()) }) }
+        recompute("date")
+    }
 
     fun dismissError() = _state.update { it.copy(error = null) }
 

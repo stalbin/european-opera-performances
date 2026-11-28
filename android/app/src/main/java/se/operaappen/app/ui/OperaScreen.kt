@@ -32,6 +32,8 @@ import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -176,7 +178,7 @@ fun OperaScreen(vm: OperaViewModel) {
                     TextButton(onClick = { vm.refresh() }) { Text(stringResource(R.string.retry)) }
                 }
                 else -> {
-                    if (searchOpen) SearchField(state.query, vm::setQuery)
+                    if (searchOpen) SearchField(state.query, busy = state.filtering && state.filteringFrom == "query", onChange = vm::setQuery)
                     CityDateRow(state, onCity = vm::setCity, onDateClick = { showDate = true })
                     FilterRow(
                         schedule = schedule,
@@ -184,6 +186,9 @@ fun OperaScreen(vm: OperaViewModel) {
                         onHousesClick = { showHouses = true },
                         onGenre = vm::toggleGenre,
                     )
+                    // Tunn rad som visar att listan räknas om (efter ort, sökning eller filter)
+                    if (state.filtering) LinearProgressIndicator(Modifier.fillMaxWidth().height(2.dp))
+                    else Spacer(Modifier.height(2.dp))
                     PullToRefreshBox(
                         isRefreshing = state.refreshing,
                         onRefresh = { vm.refresh() },
@@ -242,8 +247,12 @@ private fun CityDateRow(state: UiState, onCity: (String) -> Unit, onDateClick: (
             placeholder = { Text(stringResource(R.string.city_placeholder)) },
             leadingIcon = { Icon(Icons.Default.Place, contentDescription = null) },
             trailingIcon = {
-                if (state.city.isNotEmpty()) IconButton(onClick = { onCity(""); focus.clearFocus() }) {
-                    Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.cd_all_cities))
+                when {
+                    // Snurrande hjul medan listan räknas om för den nya orten
+                    state.filtering && (state.filteringFrom == "city" || state.filteringFrom == "all") -> BusyWheel(22)
+                    state.city.isNotEmpty() -> IconButton(onClick = { onCity(""); focus.clearFocus() }) {
+                        Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.cd_all_cities))
+                    }
                 }
             },
             singleLine = true,
@@ -259,7 +268,8 @@ private fun CityDateRow(state: UiState, onCity: (String) -> Unit, onDateClick: (
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
             ) else ButtonDefaults.outlinedButtonColors(),
         ) {
-            Icon(Icons.Default.DateRange, contentDescription = null, modifier = Modifier.width(18.dp))
+            if (state.filtering && state.filteringFrom == "date") BusyWheel(18)
+            else Icon(Icons.Default.DateRange, contentDescription = null, modifier = Modifier.width(18.dp))
             Spacer(Modifier.width(6.dp))
             Text(dateLabel, maxLines = 1)
         }
@@ -328,8 +338,14 @@ private fun Centered(content: @Composable () -> Unit) {
     ) { content() }
 }
 
+/** Litet snurrande hjul som visas i den valruta vars ändring räknas fram. */
 @Composable
-private fun SearchField(query: String, onChange: (String) -> Unit) {
+private fun BusyWheel(size: Int = 20) {
+    CircularProgressIndicator(Modifier.size(size.dp), strokeWidth = 2.dp)
+}
+
+@Composable
+private fun SearchField(query: String, busy: Boolean, onChange: (String) -> Unit) {
     OutlinedTextField(
         value = query,
         onValueChange = onChange,
@@ -337,8 +353,11 @@ private fun SearchField(query: String, onChange: (String) -> Unit) {
         placeholder = { Text(stringResource(R.string.search_placeholder)) },
         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
         trailingIcon = {
-            if (query.isNotEmpty()) IconButton(onClick = { onChange("") }) {
-                Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.cd_clear_search))
+            when {
+                busy -> BusyWheel(22)
+                query.isNotEmpty() -> IconButton(onClick = { onChange("") }) {
+                    Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.cd_clear_search))
+                }
             }
         },
         singleLine = true,
@@ -368,7 +387,10 @@ private fun FilterRow(
                 selected = state.selectedHouses.isNotEmpty(),
                 onClick = onHousesClick,
                 label = { Text(houseLabel) },
-                trailingIcon = { Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.width(18.dp)) },
+                trailingIcon = {
+                    if (state.filtering && state.filteringFrom == "houses") BusyWheel(16)
+                    else Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.width(18.dp))
+                },
             )
         }
         items(schedule.genres) { g ->
@@ -376,6 +398,7 @@ private fun FilterRow(
                 selected = g in state.selectedGenres,
                 onClick = { onGenre(g) },
                 label = { Text(genreLabel(g)) },
+                leadingIcon = if (state.filtering && state.filteringFrom == "genre:$g") ({ BusyWheel(16) }) else null,
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                 ),
