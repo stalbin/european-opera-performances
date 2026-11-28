@@ -28,6 +28,7 @@ import nordic_text  # noqa: E402
 import generic  # noqa: E402
 import europe_custom  # noqa: E402
 import europe_custom2  # noqa: E402
+import europe_custom3  # noqa: E402
 
 FETCHERS = {
     "kungliga-operan": kungliga_operan.fetch,
@@ -59,6 +60,7 @@ FETCHERS = {
     # Egna hämtare där den generella inte räcker (ersätter den generella för huset)
     **europe_custom.CUSTOM,
     **europe_custom2.CUSTOM2,
+    **europe_custom3.CUSTOM3,
 }
 
 # Hus som normalt alltid har föreställningar. Ger de 0 räknas det som fel.

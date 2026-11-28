@@ -18,8 +18,10 @@ kalendersidan letar hämtaren själv efter kalenderlänkar på startsidan och se
 
 Hus som inte publicerar sina föreställningar på något av de sätten ger 0 föreställningar; de får egna hämtare i omgångar
 (`scraper/sources/europe_custom.py` för omgång 1, `europe_custom2.py` för omgång 2: Staatsoper Unter den Linden, Volksoper,
-Magyar Állami Operaház, Teatro Massimo, ENO, Salzburger Festspiele, Glyndebourne, Михайловский, НОВАТ;
+Magyar Állami Operaház, Teatro Massimo, Teatro Regio Torino, ENO, Salzburger Festspiele, Glyndebourne, Михайловский, НОВАТ, театр им. Джалиля (Kazan);
 Theater an der Wien hämtas med den generella hämtaren via föreställningssidorna).
+
+Omgång 3 (`europe_custom3.py`): Oper Leipzig, Teatr Wielki, Oper Graz, Staatsoper Hannover, Εθνική Λυρική Σκηνή, Theater Basel, Riga, Vilnius, Wrocław, Gdańsk, Ljubljana, Genève, Sofia, Zagreb, Valencia, Sevilla, Bukarest, Bayreuth, Belgrad, Bratislava, Bilbao, Kyiv. Hus som säljer via Secutix eller Koobin hämtas med gemensamma hämtare (`fetch_secutix`, `fetch_koobin`).
 
 Några hus stänger ute automatiska hämtningar med bot-skydd eller captcha (Bayerische Staatsoper, Teatro di San Carlo,
 Мариинский театр). Skyddet kringgås inte, så de visar 0 föreställningar tills det finns en öppen källa.

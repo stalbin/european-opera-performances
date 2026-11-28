@@ -477,7 +477,117 @@ def fetch_novat() -> list[Performance]:
     return out
 
 
+# ---------------------------------------------------------------- Teatro Regio Torino
+# Kalenderns JSON per år: /data/c/<år>?_format=json, en post per dag ("MM-DD-YYYY") med HTML där
+# varje föreställning är "<tid><br/> <div class=category-label>…</div> <a href=…>Titel</a> [biljettlänk]".
+
+REGIO = "https://www.teatroregio.torino.it"
+_REGIO_CATS = [("opera", "Opera"), ("ballett", "Balett/dans"), ("danza", "Balett/dans"), ("concert", "Konsert"),
+               ("famigli", "Barn & unga"), ("ragazzi", "Barn & unga"), ("scuol", "Barn & unga")]
+_REGIO_SKIP = re.compile(r"visit|incontr|conferenz|laborator|prova aperta|anteprima giovani", re.I)
+
+
+def parse_regio(days: list[dict]) -> list[Performance]:
+    out = []
+    for d in days or []:
+        dm = re.match(r"(\d{2})-(\d{2})-(\d{4})$", d.get("date") or "")
+        if not dm:
+            continue
+        date = f"{dm.group(3)}-{dm.group(1)}-{dm.group(2)}"
+        html = d.get("content") or ""
+        # En dag kan ha flera föreställningar: dela vid varje klockslag i början av ett block
+        for part in re.split(r"(?=(?:^|<br />\s*)\d{1,2}[:.]\d{2}<br)", html):
+            tm = re.search(r"(\d{1,2})[:.](\d{2})<br", part)
+            frag = BeautifulSoup(part, "lxml")
+            a = next((x for x in frag.select("a[href]") if "calendar-activity-tickets" not in (x.get("class") or [])), None)
+            if not tm or not a:
+                continue
+            title = clean(a.get_text())
+            cat_el = frag.select_one(".category-label")
+            cat = clean(cat_el.get_text()) if cat_el else clean(d.get("category"))
+            if not title or _SKIP.search(title) or _REGIO_SKIP.search(title + " " + cat):
+                continue
+            ticket = frag.select_one("a.calendar-activity-tickets")
+            # Kategorin är ofta "Opera e balletto": titeln avgör först, sedan kategorin
+            genre = guess_genre({"title": title})
+            if genre == "Övrigt":
+                genre = next((g for k, g in _REGIO_CATS if k in cat.lower()), "") or guess_genre({"title": title, "genre": cat})
+            out.append(Performance(
+                house_id="teatro-regio-torino", title=title, date=date, time=f"{int(tm.group(1)):02d}:{tm.group(2)}",
+                genre=genre, url=urljoin(REGIO, a["href"]), ticket_url=ticket["href"] if ticket else "",
+            ))
+    return out
+
+
+def fetch_regio() -> list[Performance]:
+    from common import get_json
+    t = today_se()
+    out = []
+    for y in (t.year, t.year + 1):
+        try:
+            out += parse_regio(get_json(f"{REGIO}/data/c/{y}?_format=json"))
+        except Exception:
+            if y == t.year:
+                raise
+    return [p for p in out if p.date >= t.isoformat()]
+
+
+# ---------------------------------------------------------------- Татарский театр оперы и балета им. Джалиля, Kazan
+# Afischan /playbill/ (Bitrix, sidnumrering ?PAGEN_1=<n>): kort .poster-item med dag, månad (genitiv) och tid.
+
+KAZAN = "https://kazan-opera.ru"
+
+
+def parse_kazan(html: str, today) -> list[Performance]:
+    soup = BeautifulSoup(html, "lxml")
+    out = []
+    for it in soup.select("div.poster-item"):
+        a = it.select_one("a.poster-item__info-name")
+        num = it.select_one(".poster-item__date-number")
+        mon = it.select_one(".poster-item__date-month")
+        day = it.select_one(".poster-item__date-day")
+        if not a or not num or not mon or not num.get_text(strip=True).isdigit():
+            continue
+        mo = _ru_month(clean(mon.get_text()))
+        if not mo:
+            continue
+        ym = re.search(r"-\d{1,2}-(\d{2})-(\d{4})/?$", a["href"])
+        y = int(ym.group(2)) if ym and int(ym.group(1)) == mo else today.year + (1 if mo < today.month - 1 else 0)
+        tm = re.search(r"(\d{1,2}):(\d{2})", day.get_text(" ") if day else "")
+        title = clean(a.get_text())
+        kind = it.select_one(".poster-item__footer-top")
+        kind = clean(kind.get_text()) if kind else ""
+        if not title or _SKIP.search(title) or re.search(r"репетиц|экскурс|лекци|встреч", title + " " + kind, re.I):
+            continue
+        tick = it.select_one(".poster-item__footer-ticket")
+        tick = clean(tick.get_text()).lower() if tick else ""
+        out.append(Performance(
+            house_id="tatar-opera", title=title, date=f"{y:04d}-{mo:02d}-{int(num.get_text(strip=True)):02d}",
+            time=f"{int(tm.group(1)):02d}:{tm.group(2)}" if tm else "",
+            genre=_ru_genre(kind) or guess_genre({"title": title, "desc": kind}),
+            url=urljoin(KAZAN, a["href"]), status="utsalt" if "нет" in tick else "",
+        ))
+    return out
+
+
+def fetch_kazan() -> list[Performance]:
+    t = today_se()
+    out, seen = [], set()
+    for page in range(1, 15):
+        rows = [p for p in parse_kazan(get_text(f"{KAZAN}/playbill/" + (f"?PAGEN_1={page}" if page > 1 else "")), t)
+                if p.url not in seen]
+        if not rows:
+            break
+        for p in rows:
+            seen.add(p.url)
+            if p.date >= t.isoformat():
+                out.append(p)
+    return out
+
+
 CUSTOM2 = {
+    "tatar-opera": fetch_kazan,
+    "teatro-regio-torino": fetch_regio,
     "novat": fetch_novat,
     "mikhailovsky": fetch_mikhailovsky,
     "glyndebourne": fetch_glyndebourne,
