@@ -99,6 +99,7 @@ När ett operahus publicerar sitt program på flera språk sparas titel, scen oc
 Bergen Nasjonale Opera, Finlands nationalopera – som också har svenska – och Savonlinna), och appen väljer
 efter telefonens språk – annars närmaste språk (t.ex. svenska för danska och norska läsare), sedan engelska,
 sedan originalet. Ortsrutan känner igen båda namnen på tvåspråkiga orter (Helsingfors/Helsinki, Vasa/Vaasa …).
+Hus som skriver med kyrilliska eller grekiska bokstäver: hämtarna sparar husens engelska titlar där husen har dem (Michajlovskij, NOVAT, Helikon, Sofia, Kyiv, Odessa, Aten), husnamnen finns på engelska (`LATIN_NAMES` i `houses_europe.py`) och Belgrad visas med serbisk latinsk skrift. Det som ändå bara finns på kyrilliska eller grekiska translittereras i appen (`data/Translit.kt`): nordisk stil på svenska, norska, danska, finska och isländska ("Sjtjelkuntjik"), engelsk stil på övriga språk ("Shchelkunchik"); på ryska, ukrainska, bulgariska, serbiska och grekiska visas originalet. Efter husets namn står orten ("Mikhailovsky Theatre, Sankt Petersburg").
 Övrig data från operahusen (titlar, spelplatser, operahusens egna anteckningar) visas som operahusen skriver den;
 genrer, statusar och vanliga anteckningar som "Premiär" översätts i appen.
 

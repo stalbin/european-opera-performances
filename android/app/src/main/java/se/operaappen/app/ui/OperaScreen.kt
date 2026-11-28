@@ -355,7 +355,8 @@ private fun FilterRow(
 ) {
     val houseLabel = when (state.selectedHouses.size) {
         0 -> stringResource(R.string.all_houses)
-        1 -> schedule.houseById[state.selectedHouses.first()]?.name ?: pluralStringResource(R.plurals.n_houses, 1, 1)
+        1 -> schedule.houseById[state.selectedHouses.first()]?.nameFor(currentLocale().language)
+            ?: pluralStringResource(R.plurals.n_houses, 1, 1)
         else -> pluralStringResource(R.plurals.n_houses, state.selectedHouses.size, state.selectedHouses.size)
     }
     LazyRow(
@@ -465,9 +466,10 @@ private fun PerformanceCard(p: Performance, house: House?, lang: String, onOpen:
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+                val houseName = house?.nameWithCity(lang, cityLabel(house.city, lang))
                 val where = listOfNotNull(
-                    house?.name,
-                    venue.takeIf { it.isNotBlank() && it != house?.name },
+                    houseName,
+                    venue.takeIf { it.isNotBlank() && it != house?.name && it != house?.nameFor(lang) },
                     p.city.takeIf { it.isNotBlank() && it != house?.city && venue.contains(it).not() }?.let { cityLabel(it, lang) },
                 ).joinToString(" · ")
                 if (where.isNotBlank()) {
@@ -613,7 +615,7 @@ private fun HouseRow(h: House, checked: Boolean, onToggle: (String) -> Unit) {
     ) {
         Checkbox(checked = checked, onCheckedChange = { onToggle(h.id) })
         Column(Modifier.weight(1f)) {
-            Text(h.name, style = MaterialTheme.typography.bodyLarge)
+            Text(h.nameFor(currentLocale().language), style = MaterialTheme.typography.bodyLarge)
             val kind = when (h.season) {
                 "sommar" -> stringResource(R.string.season_summer)
                 "projekt" -> stringResource(R.string.season_project)
@@ -643,6 +645,8 @@ private fun AboutDialog(schedule: Schedule?, onDismiss: () -> Unit) {
                 Text(stringResource(R.string.about_text))
                 Spacer(Modifier.height(8.dp))
                 Text(stringResource(R.string.coverage_note), color = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.unreachable_note), style = MaterialTheme.typography.bodyMedium)
                 if (schedule != null) {
                     Spacer(Modifier.height(12.dp))
                     HorizontalDivider()

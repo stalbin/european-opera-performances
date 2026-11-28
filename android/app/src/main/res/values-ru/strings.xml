@@ -50,6 +50,7 @@
     <string name="tickets">Билеты</string>
     <string name="country_ru">Российская Федерация</string>
     <string name="coverage_note">Охватывает крупные оперные театры и фестивали – не все сцены Европы. Со временем будут добавляться новые.</string>
+    <string name="unreachable_note">Афиши некоторых оперных театров пока невозможно считать автоматически, поэтому их спектаклей нет в приложении.</string>
     <string name="fmt_day">EEEE, d MMMM</string>
     <string name="fmt_day_year">EEEE, d MMMM yyyy</string>
     <string name="fmt_short">d MMM</string>

@@ -50,6 +50,7 @@
     <string name="tickets">Billetter</string>
     <string name="country_ru">Den russiske føderasjon</string>
     <string name="coverage_note">Omfatter de større operahusene og festivalene – ikke alle scener i Europa. Flere legges til etter hvert.</string>
+    <string name="unreachable_note">Kalenderne til noen operahus kan for øyeblikket ikke leses inn automatisk, så forestillingene deres mangler i appen.</string>
     <string name="fmt_day">EEEE d. MMMM</string>
     <string name="fmt_day_year">EEEE d. MMMM yyyy</string>
     <string name="fmt_short">d. MMM</string>

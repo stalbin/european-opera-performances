@@ -12,7 +12,21 @@ data class House(
     val season: String,
     val count: Int,
     val status: String,
-)
+    /** Husets namn på andra språk/skriftsystem, t.ex. {"en": "Mikhailovsky Theatre", "ru": "Михайловский театр"}. */
+    val names: Map<String, String> = emptyMap(),
+) {
+    /** Namnet på appens språk; kyrilliska och grekiska namn visas med latinska bokstäver på övriga språk. */
+    fun nameFor(lang: String) = pickLang(names, lang) ?: latinIfNeeded(name, lang)
+
+    /** "Mikhailovsky Theatre, Sankt Petersburg" – orten läggs till om den inte redan står i namnet. */
+    fun nameWithCity(lang: String, cityLabel: String): String {
+        val n = nameFor(lang)
+        if (cityLabel.isBlank()) return n
+        val fold = { t: String -> java.text.Normalizer.normalize(t, java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{M}+"), "").lowercase() }
+        return if (fold(n).contains(fold(cityLabel)) || fold(n).contains(fold(city))) n else "$n, $cityLabel"
+    }
+}
 
 data class Performance(
     val id: String,
@@ -32,8 +46,8 @@ data class Performance(
     val urls: Map<String, String> = emptyMap(),
     val venues: Map<String, String> = emptyMap(),
 ) {
-    fun titleFor(lang: String) = pickLang(titles, lang) ?: title
-    fun venueFor(lang: String) = pickLang(venues, lang) ?: venue
+    fun titleFor(lang: String) = latinIfNeeded(pickLang(titles, lang) ?: title, lang)
+    fun venueFor(lang: String) = latinIfNeeded(pickLang(venues, lang) ?: venue, lang)
     fun urlFor(lang: String) = pickLang(urls, lang) ?: url
 }
 
@@ -84,6 +98,7 @@ data class Schedule(
                         season = h.optString("season"),
                         count = h.optInt("count"),
                         status = h.optString("status"),
+                        names = h.stringMap("names"),
                     )
                 }
             } ?: emptyList()

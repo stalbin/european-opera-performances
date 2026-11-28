@@ -50,6 +50,7 @@
     <string name="tickets">Bilety</string>
     <string name="country_ru">Federacja Rosyjska</string>
     <string name="coverage_note">Obejmuje większe teatry operowe i festiwale – nie wszystkie sceny w Europie. Kolejne będą stopniowo dodawane.</string>
+    <string name="unreachable_note">Kalendarzy niektórych teatrów operowych nie da się obecnie odczytać automatycznie, dlatego ich spektakli brakuje w aplikacji.</string>
     <string name="fmt_day">EEEE, d MMMM</string>
     <string name="fmt_day_year">EEEE, d MMMM yyyy</string>
     <string name="fmt_short">d MMM</string>

@@ -788,6 +788,20 @@ _SR_MON = {"јан": 1, "феб": 2, "мар": 3, "апр": 4, "мај": 5, "ј�
 _SR_TYPES = [("опер", "Opera"), ("балет", "Balett/dans"), ("концерт", "Konsert"), ("оперет", "Operett"), ("мјузикл", "Musikal")]
 
 
+_SR_LAT = dict(zip("абвгдђежзијклљмнњопрстћуфхцчџш",
+                   ["a", "b", "v", "g", "d", "đ", "e", "ž", "z", "i", "j", "k", "l", "lj", "m", "n", "nj", "o", "p", "r",
+                    "s", "t", "ć", "u", "f", "h", "c", "č", "dž", "š"]))
+
+
+def _sr_latin(text: str) -> str:
+    """Serbisk kyrilliska -> serbisk latinsk skrift (officiell; 'Крцко Орашчић' -> 'Krcko Oraščić')."""
+    out = []
+    for ch in text:
+        r = _SR_LAT.get(ch.lower())
+        out.append(ch if r is None else (r if ch.islower() else r[:1].upper() + r[1:]))
+    return "".join(out)
+
+
 def parse_np_bg(html: str) -> list[Performance]:
     soup = BeautifulSoup(html, "lxml")
     out = []
@@ -806,8 +820,9 @@ def parse_np_bg(html: str) -> list[Performance]:
         tm = it.select_one(".np-agenda-time")
         stage = it.select_one(".np-agenda-stage")
         sold = it.select_one(".np-ticket-button--sold")
+        cyr = clean(a.get_text())
         out.append(Performance(
-            house_id="narodno-pozoriste-beograd", title=clean(a.get_text()),
+            house_id="narodno-pozoriste-beograd", title=_sr_latin(cyr), titles={"sr": cyr} if cyr != _sr_latin(cyr) else {},
             date=f"{_infer_year(mo):04d}-{mo:02d}-{int(dm.group(1)):02d}", time=_time(tm.get_text() if tm else ""),
             genre=genre, venue=clean(stage.get_text()) if stage else "", url=urljoin(NP_BG, a["href"].split("?")[0]),
             status="utsalt" if sold else "",
@@ -1766,7 +1781,8 @@ def parse_odesa(html: str) -> list[Performance]:
         a = it.select_one(".ticket__title a[href]")
         if not day or not mon or not a or not day.get_text(strip=True).isdigit():
             continue
-        mo = next((v for k, v in _UA_MON.items() if clean(mon.get_text()).lower().startswith(k)), 0)
+        mt = clean(mon.get_text()).lower()
+        mo = next((v for k, v in _UA_MON.items() if mt.startswith(k)), 0) or _MONTHS_ANY.get(mt, 0)
         if not mo:
             continue
         title = clean(a.get_text())
@@ -1834,6 +1850,134 @@ def fetch_tnob() -> list[Performance]:
     return _future(out)
 
 
+# ---------------------------------------------------------------- Engelska titlar för hus med kyrilliska/grekiska titlar
+# Husens engelska sidor har samma uppbyggnad. Föreställningarna kopplas ihop på datum + tid (och länkens id
+# där den finns), och den engelska titeln och länken sparas som titles["en"] / urls["en"].
+
+def _id_of(url: str) -> str:
+    m = re.search(r"/(?:detail|item|repertoire)/(\d+)", url or "")
+    return m.group(1) if m else ""
+
+
+def _merge_en(rows: list[Performance], en_rows: list[Performance], orig_lang: str, id_only: bool = False) -> list[Performance]:
+    by_id, by_dt = {}, {}
+    for e in en_rows:
+        if _id_of(e.url):
+            by_id.setdefault((_id_of(e.url), e.date, e.time), e)
+        by_dt.setdefault((e.date, e.time), []).append(e)
+    own_dt: dict = {}
+    for p in rows:
+        own_dt[(p.date, p.time)] = own_dt.get((p.date, p.time), 0) + 1
+    for p in rows:
+        e = None if id_only else by_id.get((_id_of(p.url), p.date, p.time))
+        if e is None:
+            cand = by_dt.get((p.date, p.time)) or []
+            # strikt läge (utan klockslag/gemensamma id): bara när dagen har en enda föreställning på båda språken
+            ok = len(cand) == 1 and (not id_only or own_dt[(p.date, p.time)] == 1)
+            e = cand[0] if ok else None
+        if e is None or not e.title or e.title == p.title or re.search(r"[\u0400-\u04ff\u0370-\u03ff]", e.title):
+            continue
+        p.titles = {**p.titles, orig_lang: p.title, "en": e.title}
+        if e.url and e.url != p.url:
+            p.urls = {**p.urls, orig_lang: p.url, "en": e.url}
+    # Samma originaltitel har samma engelska titel: fyll i föreställningar som inte kunde paras ihop
+    known = {}
+    for p in rows:
+        if p.titles.get("en"):
+            known.setdefault(p.title, set()).add(p.titles["en"])
+    for p in rows:
+        en = known.get(p.title)
+        if not p.titles.get("en") and en and len(en) == 1:
+            p.titles = {**p.titles, orig_lang: p.title, "en": next(iter(en))}
+    return rows
+
+
+def _with_en(fetch, fetch_en, orig_lang: str, id_only: bool = False):
+    def run() -> list[Performance]:
+        rows = fetch()
+        try:
+            return _merge_en(rows, fetch_en(), orig_lang, id_only)
+        except Exception:
+            return rows  # engelska sidan är en bonus; originalet räcker
+    return run
+
+
+def _en_mikhailovsky() -> list[Performance]:
+    from europe_custom2 import parse_mikhailovsky, MIKHAILOVSKY
+    out = []
+    for y, m in _months(8):
+        for page in range(1, 10):
+            url = f"{MIKHAILOVSKY}/en/afisha/performances/{y}/{m}/" + (f"?PAGEN_1={page}" if page > 1 else "")
+            rows = parse_mikhailovsky(get_text(url, headers={"Accept-Language": "en"}), y, m)
+            if not rows or all(r.url in {o.url for o in out} for r in rows):
+                break
+            out += rows
+    return out
+
+
+def _en_novat() -> list[Performance]:
+    from europe_custom2 import parse_novat, NOVAT
+    t = today_se()
+    out = []
+    for y, m in _months(8):
+        out += parse_novat(get_text(f"{NOVAT}/en/afisha/performances/{y}/{m}/"), t)
+    return out
+
+
+def _en_helikon() -> list[Performance]:
+    return parse_helikon(get_text(HELIKON + "/en/playbill"))
+
+
+def _en_sofia() -> list[Performance]:
+    out = []
+    for y, m in _months(8):
+        out += parse_sofia(get_text(f"{SOFIA}/en/calendar/{y}-{m:02d}"), y, m)
+    return out
+
+
+def _en_kyiv() -> list[Performance]:
+    out = []
+    for y, m in _months(6):
+        for page in range(0, 6):
+            html = get_text(f"{KYIV}/en/afisha?month=01-{m:02d}-{y}" + (f"&page={page}" if page else ""))
+            rows = parse_kyiv(html, y)
+            if not rows:
+                break
+            out += rows
+            if f"page={page + 1}" not in html:
+                break
+    return out
+
+
+def _en_odesa() -> list[Performance]:
+    return parse_odesa(get_text(ODESA + "/en/afisha/"))
+
+
+def _en_gno() -> list[Performance]:
+    import time as _t
+    out = []
+    for y, m in _months(9):
+        cal = get_text(f"{GNO}/component/k2pro/?view=calendar&task=ajax&month={m}&year={y}&display=compact&Itemid=193")
+        for d in sorted(set(re.findall(r"view=search&amp;from=(\d{4}-\d{2}-\d{2})&amp;to=\1", cal))):
+            out += [p for p in parse_gno_day(get_text(f"{GNO}/en/component/k2pro/?view=search&from={d}&to={d}"), d)
+                    if not re.search(r"\bDays\b|workshop|guided tour|talk", p.title, re.I)]  # som "Ημέρες …" på grekiska
+            _t.sleep(0.1)
+    return out
+
+
+def _with_en_all():
+    from europe_custom2 import fetch_mikhailovsky, fetch_novat
+    return {
+        "mikhailovsky": _with_en(fetch_mikhailovsky, _en_mikhailovsky, "ru"),
+        "novat": _with_en(fetch_novat, _en_novat, "ru"),
+        "helikon-opera": _with_en(fetch_helikon, _en_helikon, "ru"),
+        "sofia-opera": _with_en(fetch_sofia, _en_sofia, "bg"),
+        "opera-kyiv": _with_en(fetch_kyiv, _en_kyiv, "uk"),
+        "opera-odesa": _with_en(fetch_odesa, _en_odesa, "uk"),
+        "greek-national-opera": _with_en(fetch_gno, _en_gno, "el", id_only=True),  # utan klockslag: bara på id
+    }
+
+
 CUSTOM3 = {
     "opera-chisinau": fetch_tnob,
     "opera-odesa": fetch_odesa,
@@ -1880,3 +2024,6 @@ CUSTOM3 = {
     "teatr-wielki": fetch_wielki,
     "oper-graz": fetch_graz,
 }
+
+# Hus med engelska titlar (ersätter de enkla hämtarna ovan och i europe_custom2)
+CUSTOM3.update(_with_en_all())

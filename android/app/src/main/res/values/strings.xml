@@ -50,6 +50,7 @@
     <string name="tickets">Tickets</string>
     <string name="country_ru">Russian Federation</string>
     <string name="coverage_note">Covers the larger opera houses and festivals – not every stage in Europe. More are added over time.</string>
+    <string name="unreachable_note">Some opera houses\' calendars cannot be read automatically at the moment, so their performances are missing from the app.</string>
     <string name="fmt_day">EEEE d MMMM</string>
     <string name="fmt_day_year">EEEE d MMMM yyyy</string>
     <string name="fmt_short">d MMM</string>

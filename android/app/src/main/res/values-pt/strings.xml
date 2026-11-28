@@ -50,6 +50,7 @@
     <string name="tickets">Bilhetes</string>
     <string name="country_ru">Federação Russa</string>
     <string name="coverage_note">Inclui os principais teatros de ópera e festivais – não todos os palcos da Europa. Outros serão acrescentados com o tempo.</string>
+    <string name="unreachable_note">De momento, não é possível ler automaticamente os calendários de alguns teatros de ópera, por isso os seus espetáculos não aparecem na aplicação.</string>
     <string name="fmt_day">EEEE, d \'de\' MMMM</string>
     <string name="fmt_day_year">EEEE, d \'de\' MMMM \'de\' yyyy</string>
     <string name="fmt_short">d MMM</string>

@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import se.operaappen.app.data.FilterPrefs
+import se.operaappen.app.data.toLatin
 import se.operaappen.app.data.Performance
 import se.operaappen.app.data.Repository
 import se.operaappen.app.data.Schedule
@@ -55,7 +56,11 @@ data class UiState(
                     (selectedHouses.isEmpty() || p.houseId in selectedHouses) &&
                     (selectedGenres.isEmpty() || p.genre in selectedGenres) &&
                     (q.isEmpty() || p.title.lowercase().contains(q) || p.titles.values.any { it.lowercase().contains(q) } ||
-                        (s.houseById[p.houseId]?.name?.lowercase()?.contains(q) == true) ||
+                        toLatin(p.title).lowercase().contains(q) || toLatin(p.title, "en").lowercase().contains(q) ||
+                        (s.houseById[p.houseId]?.let { h ->
+                            h.name.lowercase().contains(q) || h.names.values.any { it.lowercase().contains(q) } ||
+                                toLatin(h.name).lowercase().contains(q)
+                        } == true) ||
                         p.venue.lowercase().contains(q) || p.city.lowercase().contains(q))
             }
         }

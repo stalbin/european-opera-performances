@@ -374,6 +374,31 @@ KEYS = KEYS + ["coverage_note"]
 for _l, _t in COVERAGE.items():
     T[_l]["coverage_note"] = _t
 
+# Upplysning om att vissa hus inte går att läsa automatiskt (utan att nämna vilka)
+UNREACHABLE = {
+    "en": "Some opera houses' calendars cannot be read automatically at the moment, so their performances are missing from the app.",
+    "sv": "Kalendrarna för några operahus går för närvarande inte att läsa in automatiskt, så deras föreställningar saknas i appen.",
+    "da": "Nogle operahuses kalendere kan i øjeblikket ikke indlæses automatisk, så deres forestillinger mangler i appen.",
+    "nb": "Kalenderne til noen operahus kan for øyeblikket ikke leses inn automatisk, så forestillingene deres mangler i appen.",
+    "nn": "Kalendrane til nokre operahus kan for augneblinken ikkje lesast inn automatisk, så framsyningane deira manglar i appen.",
+    "fi": "Joidenkin oopperatalojen kalentereita ei tällä hetkellä voida lukea automaattisesti, joten niiden esitykset puuttuvat sovelluksesta.",
+    "is": "Ekki er hægt að lesa dagatöl sumra óperuhúsa sjálfvirkt eins og er, svo sýningar þeirra vantar í appið.",
+    "de": "Die Spielpläne einiger Opernhäuser lassen sich derzeit nicht automatisch einlesen; deren Vorstellungen fehlen daher in der App.",
+    "fr": "Les calendriers de certains opéras ne peuvent pas être lus automatiquement pour le moment ; leurs représentations ne figurent donc pas dans l'application.",
+    "it": "I calendari di alcuni teatri d'opera al momento non possono essere letti automaticamente, perciò i loro spettacoli mancano nell'app.",
+    "es": "Por ahora no es posible leer automáticamente los calendarios de algunos teatros de ópera, por lo que sus funciones no aparecen en la aplicación.",
+    "pt": "De momento, não é possível ler automaticamente os calendários de alguns teatros de ópera, por isso os seus espetáculos não aparecem na aplicação.",
+    "nl": "De agenda's van sommige operahuizen kunnen op dit moment niet automatisch worden ingelezen, dus hun voorstellingen ontbreken in de app.",
+    "pl": "Kalendarzy niektórych teatrów operowych nie da się obecnie odczytać automatycznie, dlatego ich spektakli brakuje w aplikacji.",
+    "cs": "Kalendáře některých operních domů zatím nelze načíst automaticky, proto jejich představení v aplikaci chybí.",
+    "hu": "Néhány operaház műsornaptárát jelenleg nem lehet automatikusan beolvasni, ezért az előadásaik hiányoznak az alkalmazásból.",
+    "ru": "Афиши некоторых оперных театров пока невозможно считать автоматически, поэтому их спектаклей нет в приложении.",
+    "tr": "Bazı opera binalarının takvimleri şu anda otomatik olarak okunamıyor, bu yüzden gösterileri uygulamada yer almıyor.",
+}
+KEYS = KEYS + ["unreachable_note"]
+for _l, _t in UNREACHABLE.items():
+    T[_l]["unreachable_note"] = _t
+
 # Datummönster (java.time) per språk: veckodag + dag + månad, med och utan år; kort form
 FMTS = {
     "en": ("EEEE d MMMM", "EEEE d MMMM yyyy", "d MMM", "d MMM yyyy"),

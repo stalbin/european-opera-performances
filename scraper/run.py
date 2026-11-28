@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).parent / "sources"))
 
 from common import STOCKHOLM, today_se  # noqa: E402
 from houses import HOUSES, REASSIGN, GENERIC_CFG, HOUSE_BY_ID  # noqa: E402
+from houses_europe import LATIN_NAMES, NAME_LANG_BY_COUNTRY  # noqa: E402
 import kungliga_operan, goteborgsoperan, malmo_opera, norrlandsoperan  # noqa: E402,E401
 import folkoperan, wermland_opera, nortic  # noqa: E402,E401
 import kgl_teater, den_norske_opera, bergen_nasjonale_opera, tso, jyske_opera  # noqa: E402,E401
@@ -167,7 +168,10 @@ def main(only: list[str] | None = None) -> int:
             uniq.append(p)
         print(f"{h['country']} {h['name'][:40]:<40} {len(uniq):>4} föreställningar  [{status}]{'  ' + error if error else ''}")
         all_perfs += uniq
-        house_meta.append({**h, "count": len(uniq), "status": status, "error": error})
+        meta = {**h, "count": len(uniq), "status": status, "error": error}
+        if hid in LATIN_NAMES:  # namn på latinska bokstäver + originalet under husets språkkod
+            meta["names"] = {"en": LATIN_NAMES[hid], NAME_LANG_BY_COUNTRY.get(h["country"], "xx"): h["name"]}
+        house_meta.append(meta)
 
     all_perfs.sort(key=lambda p: (p["date"], p["time"] or "99:99", p["house"], p["title"]))
     genres = sorted({p["genre"] for p in all_perfs},

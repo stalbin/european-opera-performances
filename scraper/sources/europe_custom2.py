@@ -421,8 +421,14 @@ NOVAT = "https://novat.ru"
 _RU_MONTHS_GEN = ["январ", "феврал", "март", "апрел", "ма", "июн", "июл", "август", "сентябр", "октябр", "ноябр", "декабр"]
 
 
+_EN_MON_ABBR = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9,
+                "oct": 10, "nov": 11, "dec": 12}
+
+
 def _ru_month(word: str) -> int:
     w = word.lower()
+    if w[:3] in _EN_MON_ABBR:  # engelska versionen av sidan
+        return _EN_MON_ABBR[w[:3]]
     for i, stem in sorted(enumerate(_RU_MONTHS_GEN), key=lambda x: -len(x[1])):
         if w.startswith(stem):
             return i + 1
@@ -435,7 +441,7 @@ def parse_novat(html: str, today) -> list[Performance]:
     for info in soup.select(".info-day"):
         item = info.find_next(class_="poster-item")
         a = item.select_one("a.poster-item__title") if item else None
-        m = re.search(r"(\d{1,2})\D+?(\d{1,2}):(\d{2})\s+([А-Яа-яё]+)", info.get_text(" ", strip=True))
+        m = re.search(r"(\d{1,2})\D+?(\d{1,2}):(\d{2})\s+([A-Za-zА-Яа-яё]+)", info.get_text(" ", strip=True))
         if not a or not m:
             continue
         mo = _ru_month(m.group(4))

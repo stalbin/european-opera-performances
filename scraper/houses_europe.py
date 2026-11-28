@@ -247,3 +247,26 @@ EUROPE = [
     H("dob-ankara", "Ankara Devlet Opera ve Balesi", "Ankara", "TR", "https://www.dobgm.gov.tr",
       only=r"ankara|operet sahnesi|opera sahnesi|cso ada"),
 ]
+
+
+# Husnamn på latinska bokstäver (engelska), för husen vars eget namn skrivs med kyrilliska eller grekiska
+# bokstäver. Appen visar originalnamnet för användare med husets språk och det engelska namnet för övriga.
+LATIN_NAMES = {
+    "sofia-opera": "Sofia Opera and Ballet",
+    "greek-national-opera": "Greek National Opera",
+    "opera-kyiv": "National Opera of Ukraine",
+    "opera-lviv": "Lviv National Opera",
+    "opera-odesa": "Odesa National Opera and Ballet Theatre",
+    "bolshoi-belarus": "Bolshoi Theatre of Belarus",
+    "bolshoi": "Bolshoi Theatre",
+    "stanislavsky": "Stanislavsky and Nemirovich-Danchenko Music Theatre",
+    "novaya-opera": "Novaya Opera",
+    "helikon-opera": "Helikon Opera",
+    "mariinsky": "Mariinsky Theatre",
+    "mikhailovsky": "Mikhailovsky Theatre",
+    "tatar-opera": "Tatar Opera and Ballet Theatre (Musa Jalil)",
+    "ural-opera": "Ural Opera Ballet",
+    "novat": "NOVAT – Novosibirsk Opera and Ballet Theatre",
+}
+# Språkkod för originalnamnet, efter land
+NAME_LANG_BY_COUNTRY = {"RU": "ru", "UA": "uk", "BY": "be", "BG": "bg", "GR": "el", "RS": "sr", "MK": "mk"}

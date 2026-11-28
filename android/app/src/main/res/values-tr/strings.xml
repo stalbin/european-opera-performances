@@ -50,6 +50,7 @@
     <string name="tickets">Biletler</string>
     <string name="country_ru">Rusya Federasyonu</string>
     <string name="coverage_note">Büyük opera binalarını ve festivalleri kapsar – Avrupa\'daki tüm sahneleri değil. Zamanla yenileri eklenecek.</string>
+    <string name="unreachable_note">Bazı opera binalarının takvimleri şu anda otomatik olarak okunamıyor, bu yüzden gösterileri uygulamada yer almıyor.</string>
     <string name="fmt_day">d MMMM EEEE</string>
     <string name="fmt_day_year">d MMMM yyyy EEEE</string>
     <string name="fmt_short">d MMM</string>
