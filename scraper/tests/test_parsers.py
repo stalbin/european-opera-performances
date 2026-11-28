@@ -533,3 +533,64 @@ def test_generic_time_cards_generic_heading():
     assert g.guess_genre({"title": "Lo schiaccianoci"}) == "Balett/dans"
     assert g.guess_genre({"title": "Carmen-Suite"}) != "Opera"
     assert g.guess_genre({"title": "Die Fledermaus"}) == "Operett"
+
+
+def test_oper_koeln():
+    from sources import europe_custom as ec
+    html = '''<ul><li class="s-bko-activity">
+      <time class="s-h3 mb-0 s-bko-activity__datetime" datetime="2099-11-28">Sa 28</time>
+      <a href="/produktion/hoffmanns-erzaehlungen-0">Hoffmanns Erzählungen</a>
+      <a href="https://shop.oper.koeln/webshop/webticket/shop?event=1971">Tickets</a><a href="/orozco-estrada-andres">Andrés Orozco-Estrada</a>
+      <div class="d-none"><div class="s-js-production-label">Hoffmanns Erzählungen</div>
+        <time datetime="2099-11-28CET18:00">Sa., 28.11.2099, 18:00</time> bis <time datetime="2099-11-28T20:30:00Z">21:30</time>
+        <div class="field--name-text-2">Opéra fantastique in fünf Akten</div></div></li>
+      <li class="s-bko-activity"><time class="s-bko-activity__datetime" datetime="2099-11-29">So</time>
+      <a href="/produktion/ein-ort-vier-buehnen">Ein Ort, vier Bühnen</a><time datetime="2099-11-29T11:30:00Z">12:30</time></li></ul>'''
+    ps = ec.parse_koeln(html)
+    assert [(p.title, p.date, p.time, p.genre) for p in ps] == [
+        ("Hoffmanns Erzählungen", "2099-11-28", "18:00", "Opera"), ("Ein Ort, vier Bühnen", "2099-11-29", "", "Övrigt")]
+    assert ps[0].ticket_url.startswith("https://shop.oper.koeln")
+
+
+def test_wiener_staatsoper():
+    from sources import europe_custom as ec
+    html = '''<div class="event-group d-flex"><div class="date-col event-list-item">So. 01 Nov. 11:00—12:30 So. 01 Nov. 19:00—21:45</div>
+      <div class="event-col">
+        <div class="event-list-item opera" id="eventItem1"><a href="https://www.wiener-staatsoper.at/kalender/detail/geheimmission-zauberfloete/2099-11-01/"><h2 class="event-title">Geheimmission Zauberflöte</h2></a>
+          <span class="event-genre">Kinderoper</span><span class="event-room">Mahlersaal</span></div>
+        <div class="event-list-item opera" id="eventItem2"><a href="/kalender/detail/tosca/2099-11-01/"><h2 class="event-title">Tosca</h2></a>
+          <span class="event-genre">Oper</span></div></div></div>'''
+    ps = ec.parse_wso(html)
+    assert [(p.title, p.date, p.time, p.genre) for p in ps] == [
+        ("Geheimmission Zauberflöte", "2099-11-01", "11:00", "Barn & unga"), ("Tosca", "2099-11-01", "19:00", "Opera")]
+
+
+def test_paris_rows():
+    from sources import europe_custom as ec
+    items = [{"title": "Turandot", "sub_title": "Giacomo Puccini", "genre": "Opéra", "venue": "Opéra Bastille",
+              "next_performance_date": "2099-12-15 19:30:00", "is_canceled": False, "tags": [{"text": "Complet"}],
+              "full_url": "https://www.operadeparis.fr/saison-26-27/opera/turandot",
+              "buttons": [{"url": "https://billetterie.operadeparis.fr/api/1/redirect/product/performance?id=1"}]},
+             {"title": "Pulsations", "genre": "Ballet", "next_performance_date": "2099-12-15 19:30:00", "tags": []}]
+    ps = ec.paris_rows(items)
+    assert [(p.title, p.time, p.genre, p.status) for p in ps] == [("Turandot", "19:30", "Opera", "utsalt"),
+                                                                  ("Pulsations", "19:30", "Balett/dans", "")]
+    assert ps[0].ticket_url.startswith("https://billetterie")
+
+
+def test_roh():
+    from sources import europe_custom as ec
+    import json as _j
+    state = {"mutations": [], "queries": [{"state": {"data": {"events": {
+        "tags": [{"id": "921", "title": "Opera and music"}, {"id": "927", "title": "Tours"}, {"id": "922", "title": "Ballet and dance"}],
+        "locations": [{"id": "2", "title": "Main Stage"}],
+        "events": [
+            {"title": "Un ballo in maschera (A Masked Ball)", "productionPageUrl": "/production/un-ballo", "tags": ["921"],
+             "locations": ["2"], "performances": [{"date": "2099-11-30T19:00:00+00:00"}]},
+            {"title": "Backstage Tour", "tags": ["927"], "performances": [{"date": "2099-11-30T10:00:00+00:00"}]},
+            {"title": "Visionaries", "slug": "visionaries", "tags": ["922"], "performances": [{"date": "2099-11-28T19:30:00+00:00"}]},
+        ]}}}}]}
+    html = "<script>\n window.__REACT_QUERY_DEHYDRATED_STATE__ = " + _j.dumps(state) + ";\n</script>"
+    ps = ec.parse_roh(html)
+    assert [(p.title, p.time, p.genre, p.venue) for p in ps] == [
+        ("Un ballo in maschera (A Masked Ball)", "19:00", "Opera", "Main Stage"), ("Visionaries", "19:30", "Balett/dans", "")]

@@ -32,8 +32,8 @@ def get_text(url: str, **kwargs) -> str:
     return resp.text
 
 
-def get_json(url: str, **kwargs):
-    return get(url, headers={"Accept": "application/json"}, **kwargs).json()
+def get_json(url: str, headers: dict | None = None, **kwargs):
+    return get(url, headers={"Accept": "application/json", **(headers or {})}, **kwargs).json()
 
 
 @dataclass
