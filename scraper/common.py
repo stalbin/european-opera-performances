@@ -68,6 +68,9 @@ class Performance:
         self.urls = {k: v for k, v in self.urls.items() if v}
         if not self.id:
             slug = re.sub(r"[^a-z0-9]+", "-", self.title.lower()).strip("-")[:40]
+            if not slug:  # titlar utan latinska bokstäver (kyrilliska, grekiska …): kort hash av titeln
+                import hashlib
+                slug = hashlib.sha1(self.title.encode()).hexdigest()[:10]
             self.id = f"{self.house_id}:{self.date}:{self.time.replace(':', '')}:{slug}"
         return self
 

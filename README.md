@@ -16,7 +16,13 @@ Drygt hundra hus i övriga Europa listas i `scraper/houses_europe.py` och hämta
 föreställningar i standardformatet schema.org (JSON-LD eller microdata) eller kort med `<time datetime=…>`. Hittas inget på
 kalendersidan letar hämtaren själv efter kalenderlänkar på startsidan och sedan JSON-LD på föreställningssidorna.
 
-Hus som inte publicerar sina föreställningar på något av de sätten ger 0 föreställningar; de får egna hämtare i omgångar.
+Hus som inte publicerar sina föreställningar på något av de sätten ger 0 föreställningar; de får egna hämtare i omgångar
+(`scraper/sources/europe_custom.py` för omgång 1, `europe_custom2.py` för omgång 2: Staatsoper Unter den Linden, Volksoper,
+Magyar Állami Operaház, Teatro Massimo, ENO, Salzburger Festspiele, Glyndebourne, Михайловский, НОВАТ;
+Theater an der Wien hämtas med den generella hämtaren via föreställningssidorna).
+
+Några hus stänger ute automatiska hämtningar med bot-skydd eller captcha (Bayerische Staatsoper, Teatro di San Carlo,
+Мариинский театр). Skyddet kringgås inte, så de visar 0 föreställningar tills det finns en öppen källa.
 Ett nytt hus läggs till med en rad i `houses_europe.py`. Strängarna i appen (18 språk) genereras med `python3 gen_strings.py android/app/src/main/res`.
 
 Orterna visas på telefonens språk där det finns etablerade namn (Göteborg/Gothenburg, Nyslott/Savonlinna, Wien/Vienna …);

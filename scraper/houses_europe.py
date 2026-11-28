@@ -43,7 +43,9 @@ EUROPE = [
     H("volksoper-wien", "Volksoper Wien", "Wien", "AT", "https://www.volksoper.at",
       calendar=["https://www.volksoper.at/spielplan/"]),
     H("theater-an-der-wien", "Theater an der Wien", "Wien", "AT", "https://www.theater-wien.at",
-      calendar=["https://www.theater-wien.at/de/programm"], genre="Opera"),
+      calendar=["https://www.theater-wien.at/de/spielplan"], detail=r"/de/spielplan/saison\d{4}-\d{2}/\d+/[^/\"]+$",
+      exclude=_EXCL_TOURS + r"|bastidores|unterwegs mit|yoga|tawhoop|tawow|rhythm & paint|puppen spielen|kontratanz|"
+                            r"licht, ton|geschichten richten|offene probe", genre="Opera"),
     H("oper-graz", "Oper Graz", "Graz", "AT", "https://oper.buehnen-graz.com",
       calendar=["https://oper.buehnen-graz.com/spielplan"]),
     H("landestheater-linz", "Landestheater Linz – Musiktheater", "Linz", "AT", "https://www.landestheater-linz.at",
