@@ -524,6 +524,7 @@ def test_generic_time_cards_generic_heading():
     from sources import generic as g
     from bs4 import BeautifulSoup
     html = '''<div><a href="/produktion/hoffmanns-erzaehlungen-0">Hoffmanns Erzählungen</a><h4>Besetzung</h4>
+              <a href="/ensemble/wolfgang-stefan-schwaiger">Wolfgang Stefan Schwaiger, Statisterie der Oper</a>
               <time datetime="2099-01-10T19:30">x</time><time datetime="2099-01-10T05:26">upd</time></div>
               <div><h3>Choose a performance</h3><a href="https://on.example/whats-on/don-giovanni/book/797401">Book</a>
               <time datetime="2099-02-05T19:00">x</time></div>'''

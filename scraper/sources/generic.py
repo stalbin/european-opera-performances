@@ -237,6 +237,13 @@ _SLUG_SKIP = re.compile(r"^(whats-on|what-s-on|book|tickets?|produktion|producti
                         r"event|events|de|en|fr|it|es|nl|pl|cs|hu|ru|tr|\d+|[0-9a-f-]{20,})$", re.I)
 
 
+def _fold(t: str) -> str:
+    """Gemener utan accenter, ä→ae osv., för att jämföra titlar med adresser."""
+    import unicodedata
+    t = t.lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+    return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
+
+
 def _title_from_url(url: str) -> str:
     segs = [x for x in urlparse(url).path.split("/") if x and not _SLUG_SKIP.match(x)]
     if not segs:
@@ -269,9 +276,18 @@ def events_from_time_cards(soup: BeautifulSoup, base: str, tz: ZoneInfo) -> list
                 link = a["href"] if a else ""
                 break
         if title and _GENERIC_TITLE.match(title) and card is not None:
-            alts = [clean(a.get_text(" ")) for a in card.find_all("a")]
-            alts = [x for x in alts if 2 < len(x) < 120 and not _GENERIC_TITLE.match(x)]
-            title = max(alts, key=len) if alts else _title_from_url(urljoin(base, link) if link else "")
+            # Välj den länktext som bäst stämmer med föreställningslänkens adress (inte t.ex. medverkandes namn)
+            slug_title = _title_from_url(urljoin(base, link)) if link else ""
+            slug_words = {w for w in re.findall(r"\w{3,}", _fold(slug_title))}
+            best, best_score = "", 0
+            for a in card.find_all("a"):
+                x = clean(a.get_text(" "))
+                if not (2 < len(x) < 120) or _GENERIC_TITLE.match(x):
+                    continue
+                score = len(slug_words & set(re.findall(r"\w{3,}", _fold(x))))
+                if score > best_score:
+                    best, best_score = x, score
+            title = best or slug_title
         if not title or len(title) > 150:
             continue
         if start[1] and int(start[1][:2]) < 7:  # 05:26 o.d. är en tidsstämpel på sidan, inte en föreställning
