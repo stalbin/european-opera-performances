@@ -500,3 +500,35 @@ def test_all_houses_have_valid_config():
         assert h["country"] and h["tz"] and h["web"].startswith("http")
     for hid in GENERIC_CFG:
         assert hid in run.FETCHERS
+
+
+def test_generic_microdata_nested_location():
+    from sources import generic as g
+    from bs4 import BeautifulSoup
+    html = '''<div itemscope itemtype="https://schema.org/TheaterEvent">
+      <div itemprop="location" itemscope itemtype="https://schema.org/Place">
+        <a itemprop="url" href="https://www.komische-oper-berlin.de/">x</a><span itemprop="name">Komische Oper Berlin</span>
+        <span itemprop="address">Bismarckstraße 110</span></div>
+      <meta itemprop="startDate" content="2099-03-01T19:30:00+01:00">
+      <h3 itemprop="name">Die Zauberflöte</h3><a itemprop="url" href="/de/spielplan/zauberfloete/">mehr</a>
+    </div>'''
+    evs = g.events_from_microdata(BeautifulSoup(html, "lxml"), "https://www.komische-oper-berlin.de/", _Z("Europe/Berlin"))
+    assert len(evs) == 1
+    e = evs[0]
+    assert e["title"] == "Die Zauberflöte" and e["venue"] == "Komische Oper Berlin" and e["time"] == "19:30"
+    assert e["url"] == "https://www.komische-oper-berlin.de/de/spielplan/zauberfloete/"
+    assert g.guess_genre(e) == "Opera"
+
+
+def test_generic_time_cards_generic_heading():
+    from sources import generic as g
+    from bs4 import BeautifulSoup
+    html = '''<div><a href="/produktion/hoffmanns-erzaehlungen-0">Hoffmanns Erzählungen</a><h4>Besetzung</h4>
+              <time datetime="2099-01-10T19:30">x</time><time datetime="2099-01-10T05:26">upd</time></div>
+              <div><h3>Choose a performance</h3><a href="https://on.example/whats-on/don-giovanni/book/797401">Book</a>
+              <time datetime="2099-02-05T19:00">x</time></div>'''
+    evs = g.events_from_time_cards(BeautifulSoup(html, "lxml"), "https://oper.example/", _Z("Europe/Berlin"))
+    assert [(e["title"], e["time"]) for e in evs] == [("Hoffmanns Erzählungen", "19:30"), ("Don Giovanni", "19:00")]
+    assert g.guess_genre({"title": "Lo schiaccianoci"}) == "Balett/dans"
+    assert g.guess_genre({"title": "Carmen-Suite"}) != "Opera"
+    assert g.guess_genre({"title": "Die Fledermaus"}) == "Operett"

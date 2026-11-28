@@ -180,28 +180,70 @@ def events_from_jsonld(html: str, base: str, tz: ZoneInfo) -> list[dict]:
     return out
 
 
+def _own_prop(el, name: str):
+    """Första itemprop=name som hör till just el (inte till ett inbäddat objekt, t.ex. location)."""
+    for p in el.find_all(attrs={"itemprop": True}):
+        if name not in p.get("itemprop", "").split():
+            continue
+        anc = p.parent
+        while anc is not None and not anc.has_attr("itemscope"):
+            anc = anc.parent
+        if anc is el:
+            return p
+    return None
+
+
+def _prop_value(p) -> str:
+    if p is None:
+        return ""
+    return p.get("content") or p.get("datetime") or p.get("href") or clean(p.get_text(" "))
+
+
 def events_from_microdata(soup: BeautifulSoup, base: str, tz: ZoneInfo) -> list[dict]:
     out = []
     for el in soup.select('[itemscope][itemtype*="schema.org/"]'):
         it = el.get("itemtype", "").rsplit("/", 1)[-1].lower()
         if it not in EVENT_TYPES:
             continue
-        def prop(name):
-            p = el.select_one(f'[itemprop="{name}"]')
-            if not p:
-                return ""
-            return p.get("content") or p.get("datetime") or p.get("href") or clean(p.get_text(" "))
-        start = parse_start(prop("startDate"), tz)
-        name = clean(prop("name"))
+        start = parse_start(_prop_value(_own_prop(el, "startDate")), tz)
+        name_el = _own_prop(el, "name")
+        name = clean(_prop_value(name_el))
         if not name or not start:
             continue
-        url = prop("url")
-        out.append(dict(title=name, date=start[0], time=start[1], venue=clean(prop("location"))[:80], city="",
-                        url=urljoin(base, url) if url else "", ticket="", status="", types={it}, desc="", genre=""))
+        url = _prop_value(_own_prop(el, "url"))
+        loc = _own_prop(el, "location")
+        venue = ""
+        if loc is not None:
+            venue = clean(_prop_value(_own_prop(loc, "name"))) if loc.has_attr("itemscope") else clean(_prop_value(loc))
+        offers = _own_prop(el, "offers")
+        ticket, status = "", ""
+        if offers is not None and offers.has_attr("itemscope"):
+            ticket = _prop_value(_own_prop(offers, "url"))
+            av = _prop_value(_own_prop(offers, "availability")).lower()
+            status = "utsalt" if "soldout" in av else ("fa-biljetter" if "limited" in av else "")
+        out.append(dict(title=name, date=start[0], time=start[1], venue=venue[:80], city="",
+                        url=urljoin(base, url) if url else "", ticket=urljoin(base, ticket) if ticket else "",
+                        status=status, types={it}, desc=clean(_prop_value(_own_prop(el, "description")))[:300], genre=""))
     return out
 
 
 _DT_FULL = re.compile(r"^\d{4}-\d{2}-\d{2}")
+# Rubriker/länktexter som inte är föreställningsnamn
+_GENERIC_TITLE = re.compile(
+    r"^(besetzung|cast|tickets?|karten|termine?|dates?|info(rmation)?|details|mehr( erfahren)?|more( info)?|read more|"
+    r"book( now| tickets)?|choose a performance|buy( tickets)?|kaufen|biglietti|billets?|billetterie|entradas|réserver|"
+    r"prenota|acquista|comprar|bilety|vstupenky|jegyek?|билеты|bilet( al)?|\W*|\d+)$", re.I)
+_SLUG_SKIP = re.compile(r"^(whats-on|what-s-on|book|tickets?|produktion|production|spielplan|kalender|calendar|"
+                        r"event|events|de|en|fr|it|es|nl|pl|cs|hu|ru|tr|\d+|[0-9a-f-]{20,})$", re.I)
+
+
+def _title_from_url(url: str) -> str:
+    segs = [x for x in urlparse(url).path.split("/") if x and not _SLUG_SKIP.match(x)]
+    if not segs:
+        return ""
+    slug = re.sub(r"[-_]\d+$", "", segs[-1] if len(segs) == 1 else max(segs, key=len))
+    slug = re.sub(r"\.\w+$", "", slug)
+    return " ".join(w[:1].upper() + w[1:] for w in slug.replace("-", " ").replace("_", " ").split())
 
 
 def events_from_time_cards(soup: BeautifulSoup, base: str, tz: ZoneInfo) -> list[dict]:
@@ -226,7 +268,13 @@ def events_from_time_cards(soup: BeautifulSoup, base: str, tz: ZoneInfo) -> list
                 a = h.find("a", href=True) or card.find("a", href=True)
                 link = a["href"] if a else ""
                 break
+        if title and _GENERIC_TITLE.match(title) and card is not None:
+            alts = [clean(a.get_text(" ")) for a in card.find_all("a")]
+            alts = [x for x in alts if 2 < len(x) < 120 and not _GENERIC_TITLE.match(x)]
+            title = max(alts, key=len) if alts else _title_from_url(urljoin(base, link) if link else "")
         if not title or len(title) > 150:
+            continue
+        if start[1] and int(start[1][:2]) < 7:  # 05:26 o.d. är en tidsstämpel på sidan, inte en föreställning
             continue
         if link:
             link = urljoin(base, link)
@@ -266,6 +314,36 @@ _GENRE_WORDS = [
 ]
 
 
+# Kända verk (delsträngar, gemener). Tvetydiga titlar (Romeo och Julia, Askungen, Onegin …) är utelämnade.
+_KNOWN = [
+    ("Operett", "fledermaus|lustige witwe|merry widow|veuve joyeuse|vedova allegra|csárdásfürstin|gräfin mariza|"
+                "zigeunerbaron|land des lächelns|orphée aux enfers|orpheus in der unterwelt|belle hélène|vie parisienne|"
+                "летучая мышь|denevér|netopýr|zemsta nietoperza|vesela vdova|veselá vdova"),
+    ("Balett/dans", "schiaccianoci|nussknacker|nutcracker|casse-noisette|щелкунчик|лускунчик|cascanueces|louskáček|"
+                    "dziadek do orzechów|diótörő|giselle|жизель|lago dei cigni|schwanensee|swan lake|lac des cygnes|"
+                    "лебединое озеро|лебедине озеро|labutí jezero|jezioro łabędzie|hattyúk tava|lago de los cisnes|"
+                    "paquita|bayadère|bajadere|баядерка|sylphide|coppélia|coppelia|sleeping beauty|bella addormentata|"
+                    "dornröschen|belle au bois dormant|спящая красавица|don quixote|don chisciotte|дон кихот|дон кіхот|"
+                    "corsaire|корсар|spartacus|спартак|raymonda|раймонда"),
+    ("Opera", "don giovanni|nozze di figaro|figaros hochzeit|così fan tutte|cosi fan tutte|zauberflöte|magic flute|"
+              "flûte enchantée|flauto magico|entführung aus dem serail|ratto dal serraglio|idomeneo|clemenza di tito|"
+              "fidelio|barbiere di siviglia|barber of seville|barbier von sevilla|barbier de séville|cenerentola|"
+              "italiana in algeri|guillaume tell|elisir d'amore|liebestrank|lucia di lammermoor|don pasquale|"
+              "sonnambula|puritani|rigoletto|traviata|trovatore|\\baida\\b|aïda|otello|falstaff|nabucco|macbeth|"
+              "don carlo|ballo in maschera|maskenball|boccanegra|forza del destino|tosca|bohème|boheme|butterfly|"
+              "turandot|manon lescaut|gianni schicchi|tabarro|suor angelica|cavalleria rusticana|pagliacci|"
+              "contes d'hoffmann|hoffmanns erzählungen|tales of hoffmann|samson et dalila|werther|lakmé|"
+              "pêcheurs de perles|perlenfischer|pescatori di perle|lohengrin|tannhäuser|tristan und isolde|"
+              "meistersinger|parsifal|rheingold|walküre|siegfried|götterdämmerung|fliegende holländer|flying dutchman|"
+              "\\bsalome\\b|elektra|rosenkavalier|ariadne auf naxos|frau ohne schatten|arabella|wozzeck|"
+              "eugen onegin|eugene onegin|евгений онегин|pique dame|queen of spades|пиковая дама|boris godunov|"
+              "борис годунов|chowanschtschina|хованщина|rusalka|jenůfa|jenufa|káťa kabanová|katja kabanova|"
+              "bystrouška|prodaná nevěsta|bartered bride|verkaufte braut|peter grimes|billy budd|turn of the screw|"
+              "dido and aeneas|giulio cesare|alcina|rinaldo|hänsel und gretel|freischütz|carmen(?!.{0,6}suite)|"
+              "наталка полтавка|halka|straszny dwór|bánk bán|кармен"),
+]
+
+
 def guess_genre(ev: dict, default: str = "") -> str:
     if "danceevent" in ev.get("types", set()):
         return "Balett/dans"
@@ -279,6 +357,10 @@ def guess_genre(ev: dict, default: str = "") -> str:
         for g, rx in _GENRE_WORDS:
             if re.search(rx, f):
                 return g
+    t = (ev.get("title", "") or "").lower()
+    for g, rx in _KNOWN:
+        if re.search(rx, t):
+            return g
     return default or "Övrigt"
 
 
