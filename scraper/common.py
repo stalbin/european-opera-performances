@@ -40,8 +40,8 @@ def get_json(url: str, headers: dict | None = None, **kwargs):
 class Performance:
     house_id: str          # t.ex. "kungliga-operan"
     title: str
-    date: str              # YYYY-MM-DD (svensk lokal tid)
-    time: str = ""         # HH:MM eller tomt
+    date: str              # YYYY-MM-DD i husets lokala tid
+    time: str = ""         # HH:MM i husets lokala tid, eller tomt
     genre: str = "Övrigt"
     venue: str = ""
     city: str = ""
@@ -179,9 +179,10 @@ def today_se() -> date:
     return datetime.now(STOCKHOLM).date()
 
 
-def iso_to_local(iso: str) -> tuple[str, str]:
-    """'2026-11-27T18:00:00+00:00' -> ('2026-11-27', '19:00') i svensk tid."""
+def iso_to_local(iso: str, tz: ZoneInfo = STOCKHOLM) -> tuple[str, str]:
+    """'2026-11-27T18:00:00+00:00' -> ('2026-11-27', '19:00') i husets lokala tid.
+    Standard är svensk tid, som gäller de nordiska husen i Sverige, Norge och Danmark; ange husets tidszon för andra."""
     dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
     if dt.tzinfo is not None:
-        dt = dt.astimezone(STOCKHOLM)
+        dt = dt.astimezone(tz)
     return dt.date().isoformat(), dt.strftime("%H:%M")
