@@ -51,6 +51,8 @@
     <string name="country_ru">Oroszországi Föderáció</string>
     <string name="coverage_note">A nagyobb operaházakat és fesztiválokat tartalmazza – nem Európa összes színpadát. Továbbiak folyamatosan bekerülnek.</string>
     <string name="unreachable_note">Néhány operaház műsornaptárát jelenleg nem lehet automatikusan beolvasni, ezért az előadásaik hiányoznak az alkalmazásból.</string>
+    <string name="add_to_calendar">Hozzáadás a naptárhoz</string>
+    <string name="no_calendar_app">Nem található naptáralkalmazás a telefonon.</string>
     <string name="fmt_day">MMMM d., EEEE</string>
     <string name="fmt_day_year">yyyy. MMMM d., EEEE</string>
     <string name="fmt_short">MMM d.</string>

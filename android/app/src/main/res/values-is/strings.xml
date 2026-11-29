@@ -51,6 +51,8 @@
     <string name="country_ru">Rússneska sambandsríkið</string>
     <string name="coverage_note">Nær yfir stærri óperuhús og hátíðir – ekki öll svið í Evrópu. Fleiri bætast við smám saman.</string>
     <string name="unreachable_note">Ekki er hægt að lesa dagatöl sumra óperuhúsa sjálfvirkt eins og er, svo sýningar þeirra vantar í appið.</string>
+    <string name="add_to_calendar">Bæta við dagatal</string>
+    <string name="no_calendar_app">Ekkert dagatalsforrit fannst í símanum.</string>
     <string name="fmt_day">EEEE d. MMMM</string>
     <string name="fmt_day_year">EEEE d. MMMM yyyy</string>
     <string name="fmt_short">d. MMM</string>

@@ -51,6 +51,8 @@
     <string name="country_ru">Russische Föderation</string>
     <string name="coverage_note">Enthält die größeren Opernhäuser und Festivals – nicht jede Bühne Europas. Weitere kommen nach und nach hinzu.</string>
     <string name="unreachable_note">Die Spielpläne einiger Opernhäuser lassen sich derzeit nicht automatisch einlesen; deren Vorstellungen fehlen daher in der App.</string>
+    <string name="add_to_calendar">Zum Kalender hinzufügen</string>
+    <string name="no_calendar_app">Auf diesem Telefon wurde keine Kalender-App gefunden.</string>
     <string name="fmt_day">EEEE, d. MMMM</string>
     <string name="fmt_day_year">EEEE, d. MMMM yyyy</string>
     <string name="fmt_short">d. MMM</string>

@@ -51,6 +51,8 @@
     <string name="country_ru">Ruská federace</string>
     <string name="coverage_note">Zahrnuje větší operní domy a festivaly – ne všechny scény v Evropě. Další budou postupně přibývat.</string>
     <string name="unreachable_note">Kalendáře některých operních domů zatím nelze načíst automaticky, proto jejich představení v aplikaci chybí.</string>
+    <string name="add_to_calendar">Přidat do kalendáře</string>
+    <string name="no_calendar_app">V telefonu nebyla nalezena žádná aplikace kalendáře.</string>
     <string name="fmt_day">EEEE d. MMMM</string>
     <string name="fmt_day_year">EEEE d. MMMM yyyy</string>
     <string name="fmt_short">d. MMM</string>

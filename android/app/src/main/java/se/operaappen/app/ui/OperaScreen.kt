@@ -517,6 +517,14 @@ private fun PerformanceCard(p: Performance, house: House?, lang: String, onOpen:
                         color = MaterialTheme.colorScheme.primary,
                     )
                     val info = p.urlFor(lang)
+                    // Lägg till i kalendern (öppnar t.ex. Google Kalender med en ifylld händelse)
+                    if (p.status != "installt") {
+                        val context = LocalContext.current
+                        IconButton(onClick = { addToCalendar(context, p, house, lang) }) {
+                            Icon(Icons.Filled.DateRange, contentDescription = stringResource(R.string.add_to_calendar),
+                                tint = MaterialTheme.colorScheme.primary)
+                        }
+                    }
                     if (p.ticketUrl.isNotBlank() && p.ticketUrl != info && p.status != "installt" && p.status != "utsalt") {
                         TextButton(onClick = { onOpen(p, true) }) { Text(stringResource(R.string.tickets)) }
                     }

@@ -51,6 +51,8 @@
     <string name="country_ru">Federazione Russa</string>
     <string name="coverage_note">Comprende i principali teatri d\'opera e festival – non tutti i palcoscenici d\'Europa. Altri verranno aggiunti col tempo.</string>
     <string name="unreachable_note">I calendari di alcuni teatri d\'opera al momento non possono essere letti automaticamente, perciò i loro spettacoli mancano nell\'app.</string>
+    <string name="add_to_calendar">Aggiungi al calendario</string>
+    <string name="no_calendar_app">Nessuna app di calendario trovata sul telefono.</string>
     <string name="fmt_day">EEEE d MMMM</string>
     <string name="fmt_day_year">EEEE d MMMM yyyy</string>
     <string name="fmt_short">d MMM</string>

@@ -51,6 +51,8 @@
     <string name="country_ru">Российская Федерация</string>
     <string name="coverage_note">Охватывает крупные оперные театры и фестивали – не все сцены Европы. Со временем будут добавляться новые.</string>
     <string name="unreachable_note">Афиши некоторых оперных театров пока невозможно считать автоматически, поэтому их спектаклей нет в приложении.</string>
+    <string name="add_to_calendar">Добавить в календарь</string>
+    <string name="no_calendar_app">На телефоне не найдено приложение календаря.</string>
     <string name="fmt_day">EEEE, d MMMM</string>
     <string name="fmt_day_year">EEEE, d MMMM yyyy</string>
     <string name="fmt_short">d MMM</string>

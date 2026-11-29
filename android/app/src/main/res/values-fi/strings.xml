@@ -51,6 +51,8 @@
     <string name="country_ru">Venäjän federaatio</string>
     <string name="coverage_note">Mukana ovat suurimmat oopperatalot ja festivaalit – eivät kaikki Euroopan näyttämöt. Lisää tulee vähitellen.</string>
     <string name="unreachable_note">Joidenkin oopperatalojen kalentereita ei tällä hetkellä voida lukea automaattisesti, joten niiden esitykset puuttuvat sovelluksesta.</string>
+    <string name="add_to_calendar">Lisää kalenteriin</string>
+    <string name="no_calendar_app">Puhelimesta ei löytynyt kalenterisovellusta.</string>
     <string name="fmt_day">cccc d. MMMM</string>
     <string name="fmt_day_year">cccc d. MMMM yyyy</string>
     <string name="fmt_short">d. MMM</string>

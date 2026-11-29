@@ -2,6 +2,7 @@ package se.operaappen.app.data
 
 import org.json.JSONObject
 import java.time.LocalDate
+import java.time.ZoneId
 
 data class House(
     val id: String,
@@ -14,7 +15,12 @@ data class House(
     val status: String,
     /** Husets namn på andra språk/skriftsystem, t.ex. {"en": "Mikhailovsky Theatre", "ru": "Михайловский театр"}. */
     val names: Map<String, String> = emptyMap(),
+    /** Husets tidszon, t.ex. "Europe/Vienna". Datum och klockslag i datafilen gäller husets lokala tid. */
+    val tz: String = "",
 ) {
+    /** Husets tidszon; okänd eller felaktig tidszon ger telefonens. Används när en föreställning läggs i kalendern. */
+    val zone: ZoneId by lazy { runCatching { ZoneId.of(tz) }.getOrDefault(ZoneId.systemDefault()) }
+
     /** Namnet på appens språk; kyrilliska och grekiska namn visas med latinska bokstäver på övriga språk. */
     fun nameFor(lang: String) = pickLang(names, lang) ?: latinIfNeeded(name, lang)
 
@@ -99,6 +105,7 @@ data class Schedule(
                         count = h.optInt("count"),
                         status = h.optString("status"),
                         names = h.stringMap("names"),
+                        tz = h.optString("tz"),
                     )
                 }
             } ?: emptyList()

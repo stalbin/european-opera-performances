@@ -51,6 +51,8 @@
     <string name="country_ru">Den Russiske Føderation</string>
     <string name="coverage_note">Omfatter de større operahuse og festivaler – ikke alle scener i Europa. Flere kommer til løbende.</string>
     <string name="unreachable_note">Nogle operahuses kalendere kan i øjeblikket ikke indlæses automatisk, så deres forestillinger mangler i appen.</string>
+    <string name="add_to_calendar">Føj til kalenderen</string>
+    <string name="no_calendar_app">Der blev ikke fundet nogen kalenderapp på telefonen.</string>
     <string name="fmt_day">EEEE d. MMMM</string>
     <string name="fmt_day_year">EEEE d. MMMM yyyy</string>
     <string name="fmt_short">d. MMM</string>

@@ -399,6 +399,33 @@ KEYS = KEYS + ["unreachable_note"]
 for _l, _t in UNREACHABLE.items():
     T[_l]["unreachable_note"] = _t
 
+# Kalenderknappen på varje föreställning: (beskrivning för skärmläsare, meddelande om ingen kalenderapp finns)
+CALENDAR = {
+    "en": ("Add to calendar", "No calendar app found on this phone."),
+    "sv": ("Lägg till i kalendern", "Ingen kalenderapp hittades på telefonen."),
+    "da": ("Føj til kalenderen", "Der blev ikke fundet nogen kalenderapp på telefonen."),
+    "nb": ("Legg til i kalenderen", "Fant ingen kalenderapp på telefonen."),
+    "nn": ("Legg til i kalenderen", "Fann ingen kalenderapp på telefonen."),
+    "fi": ("Lisää kalenteriin", "Puhelimesta ei löytynyt kalenterisovellusta."),
+    "is": ("Bæta við dagatal", "Ekkert dagatalsforrit fannst í símanum."),
+    "de": ("Zum Kalender hinzufügen", "Auf diesem Telefon wurde keine Kalender-App gefunden."),
+    "fr": ("Ajouter à l'agenda", "Aucune application d'agenda n'a été trouvée sur ce téléphone."),
+    "it": ("Aggiungi al calendario", "Nessuna app di calendario trovata sul telefono."),
+    "es": ("Añadir al calendario", "No se encontró ninguna aplicación de calendario en el teléfono."),
+    "pt": ("Adicionar ao calendário", "Não foi encontrada nenhuma aplicação de calendário no telemóvel."),
+    "nl": ("Toevoegen aan agenda", "Geen agenda-app gevonden op deze telefoon."),
+    "pl": ("Dodaj do kalendarza", "Nie znaleziono aplikacji kalendarza w telefonie."),
+    "cs": ("Přidat do kalendáře", "V telefonu nebyla nalezena žádná aplikace kalendáře."),
+    "hu": ("Hozzáadás a naptárhoz", "Nem található naptáralkalmazás a telefonon."),
+    "ru": ("Добавить в календарь", "На телефоне не найдено приложение календаря."),
+    "tr": ("Takvime ekle", "Telefonda takvim uygulaması bulunamadı."),
+}
+KEYS = KEYS + ["add_to_calendar", "no_calendar_app"]
+for _l, (_a, _n) in CALENDAR.items():
+    if _l in T:
+        T[_l]["add_to_calendar"] = _a
+        T[_l]["no_calendar_app"] = _n
+
 # Datummönster (java.time) per språk: veckodag + dag + månad, med och utan år; kort form
 FMTS = {
     "en": ("EEEE d MMMM", "EEEE d MMMM yyyy", "d MMM", "d MMM yyyy"),

@@ -51,6 +51,8 @@
     <string name="country_ru">Russische Federatie</string>
     <string name="coverage_note">Bevat de grotere operahuizen en festivals – niet elk podium in Europa. Er komen er geleidelijk meer bij.</string>
     <string name="unreachable_note">De agenda\'s van sommige operahuizen kunnen op dit moment niet automatisch worden ingelezen, dus hun voorstellingen ontbreken in de app.</string>
+    <string name="add_to_calendar">Toevoegen aan agenda</string>
+    <string name="no_calendar_app">Geen agenda-app gevonden op deze telefoon.</string>
     <string name="fmt_day">EEEE d MMMM</string>
     <string name="fmt_day_year">EEEE d MMMM yyyy</string>
     <string name="fmt_short">d MMM</string>

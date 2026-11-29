@@ -51,6 +51,8 @@
     <string name="country_ru">Ryska federationen</string>
     <string name="coverage_note">Omfattar de större operahusen och festivalerna – inte alla scener i Europa. Fler läggs till efter hand.</string>
     <string name="unreachable_note">Kalendrarna för några operahus går för närvarande inte att läsa in automatiskt, så deras föreställningar saknas i appen.</string>
+    <string name="add_to_calendar">Lägg till i kalendern</string>
+    <string name="no_calendar_app">Ingen kalenderapp hittades på telefonen.</string>
     <string name="fmt_day">EEEE d MMMM</string>
     <string name="fmt_day_year">EEEE d MMMM yyyy</string>
     <string name="fmt_short">d MMM</string>
