@@ -16,6 +16,7 @@ gjorda av `gen_icon/play_graphics.py`. Skärmbilder från telefonen (minst 2) la
 - Kan användare begära att data raderas? Ingen data samlas in; lokala inställningar raderas när appen avinstalleras.
 - Annonser: **Nej**. Målgrupp: alla åldrar, men appen riktar sig inte särskilt till barn.
 - Appåtkomst: alla funktioner är tillgängliga utan inloggning.
+- Köp i appen: ett engångsköp (produkt-id `unlock_app`) efter två veckors provperiod; betalningen sköts av Google Play.
 
 ## English (en-GB)
 
@@ -31,7 +32,7 @@ European Opera Performances
 Opera, ballet and concerts at Europe's opera houses and festivals – in one list.
 ```
 
-**Fullständig beskrivning** (1257 tecken)
+**Fullständig beskrivning** (1436 tecken)
 
 ```
 Find out what is on at Europe's opera houses and opera festivals – all in one place, from today onwards.
@@ -50,6 +51,8 @@ European Opera Performances gathers the programmes of around 100 opera houses an
 The app covers the larger opera houses and festivals, not every stage in Europe, and some opera houses' calendars cannot be read automatically. Always check the time and venue with the opera house before buying tickets.
 
 No advertising, no accounts and no tracking.
+
+Try the app for two weeks. After that it is unlocked for good with a one-time purchase in Google Play; without a purchase it stops working two weeks after the trial period ends.
 ```
 
 ## Svenska (sv-SE)
@@ -66,7 +69,7 @@ European Opera Performances
 Opera, balett och konserter på Europas operahus och festivaler – i en lista.
 ```
 
-**Fullständig beskrivning** (1204 tecken)
+**Fullständig beskrivning** (1370 tecken)
 
 ```
 Se vad som spelas på Europas operahus och operafestivaler – samlat på ett ställe, från idag och framåt.
@@ -85,6 +88,8 @@ European Opera Performances samlar programmen från ett hundratal operahus och f
 Appen omfattar de större operahusen och festivalerna, inte alla scener i Europa, och några operahus kalendrar går inte att läsa in automatiskt. Kontrollera alltid tid och plats hos operahuset innan du köper biljett.
 
 Ingen reklam, inga konton och ingen spårning.
+
+Prova appen i två veckor. Sedan låses den upp för alltid med ett engångsköp i Google Play; utan köp slutar den fungera två veckor efter att provperioden tagit slut.
 ```
 
 ## Dansk (da-DK)
@@ -101,7 +106,7 @@ European Opera Performances
 Opera, ballet og koncerter på Europas operahuse og festivaler – i én liste.
 ```
 
-**Fullständig beskrivning** (1170 tecken)
+**Fullständig beskrivning** (1335 tecken)
 
 ```
 Se, hvad der spiller på Europas operahuse og operafestivaler – samlet ét sted, fra i dag og frem.
@@ -120,6 +125,8 @@ European Opera Performances samler programmerne fra omkring 100 operahuse og fes
 Appen omfatter de større operahuse og festivaler, ikke alle scener i Europa, og nogle operahuses kalendere kan ikke indlæses automatisk. Kontrollér altid tid og sted hos operahuset, før du køber billet.
 
 Ingen reklamer, ingen konti og ingen sporing.
+
+Prøv appen i to uger. Derefter låses den op for altid med et engangskøb i Google Play; uden køb holder den op med at virke to uger efter, at prøveperioden er slut.
 ```
 
 ## Norsk (bokmål) (no-NO)
@@ -136,7 +143,7 @@ European Opera Performances
 Opera, ballett og konserter ved Europas operahus og festivaler – i én liste.
 ```
 
-**Fullständig beskrivning** (1160 tecken)
+**Fullständig beskrivning** (1319 tecken)
 
 ```
 Se hva som spilles ved Europas operahus og operafestivaler – samlet på ett sted, fra i dag og fremover.
@@ -155,6 +162,8 @@ European Opera Performances samler programmene fra rundt 100 operahus og festiva
 Appen omfatter de større operahusene og festivalene, ikke alle scener i Europa, og kalenderne til noen operahus kan ikke leses inn automatisk. Sjekk alltid tid og sted hos operahuset før du kjøper billett.
 
 Ingen reklame, ingen kontoer og ingen sporing.
+
+Prøv appen i to uker. Deretter låses den opp for godt med et engangskjøp i Google Play; uten kjøp slutter den å virke to uker etter at prøveperioden er over.
 ```
 
 ## Suomi (fi-FI)
@@ -171,7 +180,7 @@ European Opera Performances
 Ooppera, baletti ja konsertit Euroopan oopperataloissa ja festivaaleilla.
 ```
 
-**Fullständig beskrivning** (1314 tecken)
+**Fullständig beskrivning** (1493 tecken)
 
 ```
 Katso, mitä Euroopan oopperataloissa ja oopperafestivaaleilla esitetään – koottuna yhteen paikkaan tästä päivästä eteenpäin.
@@ -190,6 +199,8 @@ European Opera Performances kokoaa noin sadan oopperatalon ja festivaalin ohjelm
 Sovellus kattaa suuremmat oopperatalot ja festivaalit, ei kaikkia Euroopan näyttämöitä, eikä joidenkin oopperatalojen kalentereita voida lukea automaattisesti. Tarkista aina aika ja paikka oopperatalolta ennen lippujen ostamista.
 
 Ei mainoksia, ei tilejä eikä seurantaa.
+
+Kokeile sovellusta kaksi viikkoa. Sen jälkeen se avataan pysyvästi kertaostolla Google Playssa; ilman ostoa se lakkaa toimimasta kaksi viikkoa kokeilujakson päättymisen jälkeen.
 ```
 
 ## Íslenska (is-IS)
@@ -206,7 +217,7 @@ European Opera Performances
 Ópera, ballett og tónleikar í óperuhúsum og á hátíðum Evrópu – á einum lista.
 ```
 
-**Fullständig beskrivning** (1169 tecken)
+**Fullständig beskrivning** (1342 tecken)
 
 ```
 Sjáðu hvað er á dagskrá í óperuhúsum og á óperuhátíðum Evrópu – allt á einum stað, frá deginum í dag og áfram.
@@ -225,6 +236,8 @@ European Opera Performances safnar saman dagskrá um hundrað óperuhúsa og há
 Appið nær til stærri óperuhúsa og hátíða, ekki allra sviða í Evrópu, og ekki er hægt að lesa dagatöl sumra óperuhúsa sjálfvirkt. Athugaðu alltaf tíma og stað hjá óperuhúsinu áður en þú kaupir miða.
 
 Engar auglýsingar, engir aðgangar og engin rakning.
+
+Prófaðu appið í tvær vikur. Eftir það er það opnað til frambúðar með stakri greiðslu í Google Play; án kaupa hættir það að virka tveimur vikum eftir að prufutímanum lýkur.
 ```
 
 ## Deutsch (de-DE)
@@ -241,7 +254,7 @@ European Opera Performances
 Oper, Ballett und Konzerte an Europas Opern und Festivals – in einer Liste.
 ```
 
-**Fullständig beskrivning** (1333 tecken)
+**Fullständig beskrivning** (1528 tecken)
 
 ```
 Sehen Sie, was in Europas Opernhäusern und bei Opernfestivals gespielt wird – an einem Ort, ab heute.
@@ -260,6 +273,8 @@ European Opera Performances bündelt die Spielpläne von rund 100 Opernhäusern 
 Die App umfasst die größeren Opernhäuser und Festivals, nicht jede Bühne in Europa, und die Spielpläne einiger Opernhäuser lassen sich nicht automatisch einlesen. Prüfen Sie Zeit und Ort immer beim Opernhaus, bevor Sie Karten kaufen.
 
 Keine Werbung, keine Konten und kein Tracking.
+
+Teste die App zwei Wochen lang. Danach wird sie mit einem einmaligen Kauf in Google Play dauerhaft freigeschaltet; ohne Kauf funktioniert sie zwei Wochen nach Ende des Testzeitraums nicht mehr.
 ```
 
 ## Français (fr-FR)
@@ -276,7 +291,7 @@ European Opera Performances
 Opéra, ballet et concerts dans les maisons d'opéra et festivals d'Europe.
 ```
 
-**Fullständig beskrivning** (1418 tecken)
+**Fullständig beskrivning** (1629 tecken)
 
 ```
 Découvrez ce qui se joue dans les maisons d'opéra et les festivals d'opéra d'Europe – réuni en un seul endroit, à partir d'aujourd'hui.
@@ -295,6 +310,8 @@ European Opera Performances rassemble les programmes d'une centaine de maisons d
 L'application couvre les grandes maisons d'opéra et les grands festivals, pas toutes les scènes d'Europe, et les calendriers de certains opéras ne peuvent pas être lus automatiquement. Vérifiez toujours l'heure et le lieu auprès de l'opéra avant d'acheter vos billets.
 
 Sans publicité, sans compte et sans suivi.
+
+Essayez l'application pendant deux semaines. Elle se débloque ensuite pour de bon avec un achat unique dans Google Play ; sans achat, elle cesse de fonctionner deux semaines après la fin de la période d'essai.
 ```
 
 ## Italiano (it-IT)
@@ -311,7 +328,7 @@ European Opera Performances
 Opera, balletto e concerti nei teatri d'opera e nei festival d'Europa.
 ```
 
-**Fullständig beskrivning** (1283 tecken)
+**Fullständig beskrivning** (1464 tecken)
 
 ```
 Scopri cosa va in scena nei teatri d'opera e nei festival lirici d'Europa – tutto in un unico posto, da oggi in poi.
@@ -330,6 +347,8 @@ European Opera Performances raccoglie i cartelloni di circa 100 teatri d'opera e
 L'app comprende i teatri d'opera e i festival più importanti, non tutti i palcoscenici d'Europa, e i calendari di alcuni teatri non possono essere letti automaticamente. Verifica sempre orario e luogo presso il teatro prima di acquistare i biglietti.
 
 Nessuna pubblicità, nessun account e nessun tracciamento.
+
+Prova l'app per due settimane. Poi si sblocca per sempre con un acquisto unico su Google Play; senza acquisto smette di funzionare due settimane dopo la fine del periodo di prova.
 ```
 
 ## Español (es-ES)
@@ -346,7 +365,7 @@ European Opera Performances
 Ópera, ballet y conciertos en los teatros y festivales de ópera de Europa.
 ```
 
-**Fullständig beskrivning** (1299 tecken)
+**Fullständig beskrivning** (1494 tecken)
 
 ```
 Descubre qué se representa en los teatros de ópera y festivales líricos de Europa, todo en un solo lugar, a partir de hoy.
@@ -365,6 +384,8 @@ European Opera Performances reúne la programación de unos 100 teatros de óper
 La aplicación incluye los principales teatros y festivales, no todos los escenarios de Europa, y los calendarios de algunos teatros no se pueden leer automáticamente. Comprueba siempre la hora y el lugar con el teatro antes de comprar entradas.
 
 Sin publicidad, sin cuentas y sin seguimiento.
+
+Prueba la app durante dos semanas. Después se desbloquea para siempre con una compra única en Google Play; sin compra, deja de funcionar dos semanas después de que termine el periodo de prueba.
 ```
 
 ## Português (pt-PT)
@@ -381,7 +402,7 @@ European Opera Performances
 Ópera, bailado e concertos nos teatros e festivais de ópera da Europa.
 ```
 
-**Fullständig beskrivning** (1269 tecken)
+**Fullständig beskrivning** (1457 tecken)
 
 ```
 Descubra o que está em cena nos teatros de ópera e festivais líricos da Europa – tudo num só lugar, a partir de hoje.
@@ -400,6 +421,8 @@ O European Opera Performances reúne a programação de cerca de 100 teatros de 
 A aplicação abrange os principais teatros de ópera e festivais, não todos os palcos da Europa, e os calendários de alguns teatros não podem ser lidos automaticamente. Confirme sempre a hora e o local junto do teatro antes de comprar bilhetes.
 
 Sem publicidade, sem contas e sem rastreio.
+
+Experimente a app durante duas semanas. Depois é desbloqueada para sempre com uma compra única no Google Play; sem compra, deixa de funcionar duas semanas após o fim do período de teste.
 ```
 
 ## Nederlands (nl-NL)
@@ -416,7 +439,7 @@ European Opera Performances
 Opera, ballet en concerten in Europese operahuizen en festivals – in één lijst.
 ```
 
-**Fullständig beskrivning** (1277 tecken)
+**Fullständig beskrivning** (1461 tecken)
 
 ```
 Bekijk wat er speelt in de operahuizen en operafestivals van Europa – op één plek, vanaf vandaag.
@@ -435,6 +458,8 @@ European Opera Performances verzamelt de programma's van zo'n 100 operahuizen en
 De app omvat de grotere operahuizen en festivals, niet elk podium in Europa, en de agenda's van sommige operahuizen kunnen niet automatisch worden ingelezen. Controleer altijd tijd en plaats bij het operahuis voordat je kaarten koopt.
 
 Geen reclame, geen accounts en geen tracking.
+
+Probeer de app twee weken. Daarna ontgrendel je hem voorgoed met een eenmalige aankoop in Google Play; zonder aankoop werkt hij twee weken na het einde van de proefperiode niet meer.
 ```
 
 ## Polski (pl-PL)
@@ -451,7 +476,7 @@ European Opera Performances
 Opera, balet i koncerty w europejskich teatrach operowych i na festiwalach.
 ```
 
-**Fullständig beskrivning** (1209 tecken)
+**Fullständig beskrivning** (1390 tecken)
 
 ```
 Sprawdź, co grają europejskie teatry operowe i festiwale operowe – wszystko w jednym miejscu, od dziś.
@@ -470,6 +495,8 @@ European Opera Performances zbiera repertuar około 100 teatrów operowych i fes
 Aplikacja obejmuje większe teatry operowe i festiwale, nie wszystkie sceny w Europie, a kalendarzy niektórych teatrów nie da się odczytać automatycznie. Przed zakupem biletów zawsze sprawdź godzinę i miejsce w teatrze.
 
 Bez reklam, bez kont i bez śledzenia.
+
+Wypróbuj aplikację przez dwa tygodnie. Potem odblokujesz ją na stałe jednorazowym zakupem w Google Play; bez zakupu przestanie działać dwa tygodnie po zakończeniu okresu próbnego.
 ```
 
 ## Čeština (cs-CZ)
@@ -486,7 +513,7 @@ European Opera Performances
 Opera, balet a koncerty v evropských operních domech a na festivalech.
 ```
 
-**Fullständig beskrivning** (1138 tecken)
+**Fullständig beskrivning** (1304 tecken)
 
 ```
 Podívejte se, co hrají evropské operní domy a operní festivaly – vše na jednom místě, ode dneška.
@@ -505,6 +532,8 @@ European Opera Performances shromažďuje programy zhruba 100 operních domů a 
 Aplikace zahrnuje větší operní domy a festivaly, ne všechny scény v Evropě, a kalendáře některých divadel zatím nelze načíst automaticky. Před koupí vstupenek si vždy ověřte čas a místo u divadla.
 
 Bez reklam, bez účtů a bez sledování.
+
+Vyzkoušejte aplikaci dva týdny. Poté ji natrvalo odemknete jednorázovým nákupem v Google Play; bez nákupu přestane fungovat dva týdny po skončení zkušebního období.
 ```
 
 ## Magyar (hu-HU)
@@ -521,7 +550,7 @@ European Opera Performances
 Opera, balett és koncertek Európa operaházaiban és fesztiváljain – egy listában.
 ```
 
-**Fullständig beskrivning** (1267 tecken)
+**Fullständig beskrivning** (1430 tecken)
 
 ```
 Nézze meg, mit játszanak Európa operaházaiban és operafesztiváljain – egy helyen, mától kezdve.
@@ -540,6 +569,8 @@ Az European Opera Performances mintegy 100 operaház és fesztivál műsorát gy
 Az alkalmazás a nagyobb operaházakat és fesztiválokat tartalmazza, nem Európa összes színpadát, és néhány operaház műsornaptára nem olvasható be automatikusan. Jegyvásárlás előtt mindig ellenőrizze az időpontot és a helyszínt az operaháznál.
 
 Reklámok, fiókok és követés nélkül.
+
+Próbáld ki az alkalmazást két hétig. Utána egyszeri vásárlással véglegesen feloldható a Google Playen; vásárlás nélkül a próbaidőszak vége után két héttel leáll.
 ```
 
 ## Русский (ru-RU)
@@ -556,7 +587,7 @@ European Opera Performances
 Опера, балет и концерты оперных театров и фестивалей Европы – в одном списке.
 ```
 
-**Fullständig beskrivning** (1161 tecken)
+**Fullständig beskrivning** (1366 tecken)
 
 ```
 Узнайте, что идёт в оперных театрах и на оперных фестивалях Европы, – всё в одном месте, начиная с сегодняшнего дня.
@@ -575,6 +606,8 @@ European Opera Performances собирает афиши около 100 опер�
 Приложение охватывает крупные оперные театры и фестивали, а не все сцены Европы, и афиши некоторых театров пока невозможно считать автоматически. Перед покупкой билетов всегда проверяйте время и место на сайте театра.
 
 Без рекламы, учётных записей и отслеживания.
+
+Попробуйте приложение в течение двух недель. После этого оно разблокируется навсегда разовой покупкой в Google Play; без покупки оно перестанет работать через две недели после окончания пробного периода.
 ```
 
 ## Türkçe (tr-TR)
@@ -591,7 +624,7 @@ European Opera Performances
 Avrupa'nın opera binaları ve festivallerinde opera, bale ve konserler.
 ```
 
-**Fullständig beskrivning** (1287 tecken)
+**Fullständig beskrivning** (1483 tecken)
 
 ```
 Avrupa'nın opera binalarında ve opera festivallerinde neler sahnelendiğini görün – hepsi tek bir yerde, bugünden itibaren.
@@ -610,4 +643,6 @@ European Opera Performances, 30'dan fazla ülkede yaklaşık 100 opera binası v
 Uygulama Avrupa'daki her sahneyi değil, daha büyük opera binalarını ve festivalleri kapsar; bazı opera binalarının takvimleri otomatik olarak okunamamaktadır. Bilet almadan önce saati ve yeri her zaman opera binasından kontrol edin.
 
 Reklam, hesap ve izleme yok.
+
+Uygulamayı iki hafta deneyin. Ardından Google Play'de tek seferlik bir satın alma ile kalıcı olarak kilidi açılır; satın alınmazsa deneme süresinin bitiminden iki hafta sonra çalışmayı durdurur.
 ```

@@ -53,6 +53,20 @@
     <string name="unreachable_note">Les calendriers de certains opéras ne peuvent pas être lus automatiquement pour le moment ; leurs représentations ne figurent donc pas dans l\'application.</string>
     <string name="add_to_calendar">Ajouter à l\'agenda</string>
     <string name="no_calendar_app">Aucune application d\'agenda n\'a été trouvée sur ce téléphone.</string>
+    <string name="trial_title">Période d\'essai</string>
+    <string name="buy_text">Débloquez European Opera Performances pour de bon avec un achat unique.</string>
+    <string name="buy_button">Acheter</string>
+    <string name="buy_button_price">Acheter pour %1$s</string>
+    <string name="later">Plus tard</string>
+    <string name="locked_title">La période d\'essai est terminée</string>
+    <string name="locked_text">Achetez l\'application pour continuer à voir les représentations. L\'achat est un paiement unique, valable pour toujours et lié à votre compte Google.</string>
+    <string name="check_purchase">Déjà acheté ? Vérifier à nouveau</string>
+    <string name="purchase_thanks">Merci pour votre achat !</string>
+    <string name="purchase_pending">Votre achat attend la confirmation du paiement. L\'application sera débloquée dès qu\'il sera finalisé.</string>
+    <string name="billing_unavailable">Les achats ne sont pas disponibles pour le moment. Vérifiez que Google Play est installé et que la connexion Internet fonctionne, puis réessayez.</string>
+    <string name="welcome_title">Bienvenue !</string>
+    <string name="welcome_text">Vous pouvez essayer European Opera Performances pendant deux semaines. Ensuite, l\'application peut être débloquée définitivement par un achat unique sur Google Play. Vous recevrez un rappel une semaine avant la fin de la période d\'essai.</string>
+    <string name="welcome_ok">OK</string>
     <string name="fmt_day">EEEE d MMMM</string>
     <string name="fmt_day_year">EEEE d MMMM yyyy</string>
     <string name="fmt_short">d MMM</string>
@@ -72,5 +86,13 @@
     <plurals name="n_countries">
         <item quantity="one">%d pays</item>
         <item quantity="other">%d pays</item>
+    </plurals>
+    <plurals name="n_trial_days_left">
+        <item quantity="one">La période d\'essai se termine dans %d jour.</item>
+        <item quantity="other">La période d\'essai se termine dans %d jours.</item>
+    </plurals>
+    <plurals name="n_days_until_lock">
+        <item quantity="one">La période d\'essai est terminée. Sans achat, l\'application cessera de fonctionner dans %d jour.</item>
+        <item quantity="other">La période d\'essai est terminée. Sans achat, l\'application cessera de fonctionner dans %d jours.</item>
     </plurals>
 </resources>

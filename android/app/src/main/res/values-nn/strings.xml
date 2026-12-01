@@ -53,6 +53,20 @@
     <string name="unreachable_note">Kalendrane til nokre operahus kan for augneblinken ikkje lesast inn automatisk, så framsyningane deira manglar i appen.</string>
     <string name="add_to_calendar">Legg til i kalenderen</string>
     <string name="no_calendar_app">Fann ingen kalenderapp på telefonen.</string>
+    <string name="trial_title">Prøveperiode</string>
+    <string name="buy_text">Lås opp European Opera Performances for godt med eit eingongskjøp.</string>
+    <string name="buy_button">Kjøp</string>
+    <string name="buy_button_price">Kjøp for %1$s</string>
+    <string name="later">Seinare</string>
+    <string name="locked_title">Prøveperioden er over</string>
+    <string name="locked_text">Kjøp appen for å halde fram med å sjå framsyningane. Kjøpet er ei eingongsbetaling, gjeld for alltid og følgjer Google-kontoen din.</string>
+    <string name="check_purchase">Allereie kjøpt? Sjekk igjen</string>
+    <string name="purchase_thanks">Takk for kjøpet!</string>
+    <string name="purchase_pending">Kjøpet ventar på at betalinga blir stadfesta. Appen blir låst opp så snart ho er fullført.</string>
+    <string name="billing_unavailable">Kjøp er ikkje tilgjengeleg akkurat no. Sjekk at Google Play er installert og at du er på nett, og prøv igjen.</string>
+    <string name="welcome_title">Velkomen!</string>
+    <string name="welcome_text">Du kan prøve European Opera Performances i to veker. Deretter kan appen låsast opp for godt med eit eingongskjøp i Google Play. Du får ei påminning ei veke før prøveperioden er over.</string>
+    <string name="welcome_ok">OK</string>
     <string name="fmt_day">EEEE d. MMMM</string>
     <string name="fmt_day_year">EEEE d. MMMM yyyy</string>
     <string name="fmt_short">d. MMM</string>
@@ -72,5 +86,13 @@
     <plurals name="n_countries">
         <item quantity="one">%d land</item>
         <item quantity="other">%d land</item>
+    </plurals>
+    <plurals name="n_trial_days_left">
+        <item quantity="one">Prøveperioden sluttar om %d dag.</item>
+        <item quantity="other">Prøveperioden sluttar om %d dagar.</item>
+    </plurals>
+    <plurals name="n_days_until_lock">
+        <item quantity="one">Prøveperioden er over. Utan kjøp sluttar appen å verke om %d dag.</item>
+        <item quantity="other">Prøveperioden er over. Utan kjøp sluttar appen å verke om %d dagar.</item>
     </plurals>
 </resources>

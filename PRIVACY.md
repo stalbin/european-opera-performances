@@ -1,15 +1,16 @@
 # Privacy policy – European Opera Performances
 
-*Last updated: 28 November 2026*
+*Last updated: 1 December 2026*
 
 European Opera Performances is an app that lists upcoming performances at opera houses and opera festivals all over Europe, including Turkey and the Russian Federation.
 
 **The app does not collect, store or share any personal data.**
 
-- There are no user accounts, no advertising, no analytics, no crash reporting and no tracking. The app contains no third-party libraries that collect data.
-- The app's only permission is internet access. It downloads one public data file with performance listings from GitHub (raw.githubusercontent.com). As with any web request, GitHub receives your device's IP address; see [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). The app sends no other information with the request.
+- There are no user accounts, no advertising, no analytics, no crash reporting and no tracking. The app contains no third-party libraries that collect data; the only library that talks to a service is Google Play Billing (see below).
+- The app's permissions are internet access and Google Play's billing permission. It downloads one public data file with performance listings from GitHub (raw.githubusercontent.com). As with any web request, GitHub receives your device's IP address; see [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). The app sends no other information with the request.
 - Your filter choices (opera houses, genres, city) and a copy of the latest performance list are saved only on your own device, so that the app works without a connection. Search text and the chosen date are not saved. Everything is deleted when you uninstall the app.
-- When you tap a performance or a ticket button, the opera house's own website or ticket shop opens in your browser. That website's own privacy policy applies there.
+- **Purchase:** after a two-week trial period the app is unlocked with a one-time purchase in Google Play. The payment is handled entirely by Google Play under [Google's privacy policy](https://policies.google.com/privacy); the app never sees your payment details. The app only asks Google Play whether the purchase has been made, and saves the date you first opened the app and whether it has been bought on your device.
+- When you tap a performance, a ticket button or the calendar button, the opera house's own website or ticket shop opens in your browser, or your own calendar app opens with the performance filled in (the app does not read your calendar). That website's own privacy policy applies there.
 - The app is suitable for all ages and does not knowingly collect information from anyone, including children.
 
 If this policy changes, the new version will be published at this address with a new date.
@@ -20,16 +21,17 @@ Contact: open an issue at https://github.com/Stalbin/european-opera-performances
 
 # Integritetspolicy – European Opera Performances
 
-*Senast uppdaterad: 28 november 2026*
+*Senast uppdaterad: 1 december 2026*
 
 European Opera Performances är en app som visar kommande föreställningar på operahus och operafestivaler i hela Europa, inklusive Turkiet och Ryska federationen.
 
 **Appen samlar inte in, sparar eller delar några personuppgifter.**
 
-- Det finns inga användarkonton, ingen reklam, ingen statistikinsamling, ingen kraschrapportering och ingen spårning. Appen innehåller inga tredjepartsbibliotek som samlar in data.
-- Appens enda behörighet är internetåtkomst. Den hämtar en offentlig datafil med föreställningar från GitHub (raw.githubusercontent.com). Som vid alla webbanrop ser GitHub enhetens IP-adress; se GitHubs integritetspolicy (länk ovan). Appen skickar ingen annan information med anropet.
+- Det finns inga användarkonton, ingen reklam, ingen statistikinsamling, ingen kraschrapportering och ingen spårning. Appen innehåller inga tredjepartsbibliotek som samlar in data; det enda bibliotek som talar med en tjänst är Google Play Billing (se nedan).
+- Appens behörigheter är internetåtkomst och Google Plays behörighet för köp. Den hämtar en offentlig datafil med föreställningar från GitHub (raw.githubusercontent.com). Som vid alla webbanrop ser GitHub enhetens IP-adress; se GitHubs integritetspolicy (länk ovan). Appen skickar ingen annan information med anropet.
 - Dina filterval (operahus, genrer, ort) och en kopia av den senaste föreställningslistan sparas bara i din egen telefon, så att appen fungerar utan nät. Söktext och valt datum sparas inte. Allt raderas när du avinstallerar appen.
-- När du trycker på en föreställning eller en biljettknapp öppnas operahusets egen webbplats eller biljettbutik i webbläsaren. Där gäller webbplatsens egen integritetspolicy.
+- **Köp:** efter två veckors provperiod låses appen upp med ett engångsköp i Google Play. Betalningen sköts helt av Google Play enligt Googles integritetspolicy; appen ser aldrig dina betalningsuppgifter. Appen frågar bara Google Play om köpet är gjort, och sparar datumet då du först öppnade appen och om den är köpt i din telefon.
+- När du trycker på en föreställning, en biljettknapp eller kalenderknappen öppnas operahusets egen webbplats eller biljettbutik i webbläsaren, eller din egen kalenderapp med föreställningen ifylld (appen läser inte din kalender). Där gäller webbplatsens egen integritetspolicy.
 - Appen passar alla åldrar och samlar inte medvetet in uppgifter från någon, inte heller från barn.
 
 Om policyn ändras publiceras den nya versionen på samma adress med nytt datum.
