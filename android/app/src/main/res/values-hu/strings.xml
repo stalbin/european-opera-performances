@@ -67,6 +67,8 @@
     <string name="welcome_title">Üdvözöljük!</string>
     <string name="welcome_text">Az European Opera Performances két hétig kipróbálható. Utána az alkalmazás egyszeri vásárlással véglegesen feloldható a Google Playen. A próbaidőszak vége előtt egy héttel emlékeztetőt kap.</string>
     <string name="welcome_ok">OK</string>
+    <string name="welcome_price">Az alacsony egyszeri ár %1$s.</string>
+    <string name="welcome_price_approx">Az alacsony egyszeri ár körülbelül 1 € + áfa, a helyi pénznemben.</string>
     <string name="fmt_day">MMMM d., EEEE</string>
     <string name="fmt_day_year">yyyy. MMMM d., EEEE</string>
     <string name="fmt_short">MMM d.</string>

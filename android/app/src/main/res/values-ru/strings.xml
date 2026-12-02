@@ -67,6 +67,8 @@
     <string name="welcome_title">Добро пожаловать!</string>
     <string name="welcome_text">Вы можете пользоваться European Opera Performances две недели в пробном режиме. После этого приложение можно разблокировать навсегда разовой покупкой в Google Play. За неделю до конца пробного периода вы получите напоминание.</string>
     <string name="welcome_ok">OK</string>
+    <string name="welcome_price">Низкая разовая цена – %1$s.</string>
+    <string name="welcome_price_approx">Низкая разовая цена – около 1 € плюс НДС, в вашей местной валюте.</string>
     <string name="fmt_day">EEEE, d MMMM</string>
     <string name="fmt_day_year">EEEE, d MMMM yyyy</string>
     <string name="fmt_short">d MMM</string>

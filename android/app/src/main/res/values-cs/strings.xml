@@ -67,6 +67,8 @@
     <string name="welcome_title">Vítejte!</string>
     <string name="welcome_text">European Opera Performances můžete dva týdny zkoušet. Poté lze aplikaci natrvalo odemknout jednorázovým nákupem v Google Play. Týden před koncem zkušební doby dostanete připomínku.</string>
     <string name="welcome_ok">OK</string>
+    <string name="welcome_price">Nízká jednorázová cena je %1$s.</string>
+    <string name="welcome_price_approx">Nízká jednorázová cena je přibližně 1 € bez DPH, v místní měně.</string>
     <string name="fmt_day">EEEE d. MMMM</string>
     <string name="fmt_day_year">EEEE d. MMMM yyyy</string>
     <string name="fmt_short">d. MMM</string>

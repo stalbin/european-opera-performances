@@ -67,6 +67,8 @@
     <string name="welcome_title">Bem-vindo!</string>
     <string name="welcome_text">Pode experimentar a European Opera Performances durante duas semanas. Depois, a aplicação pode ser desbloqueada para sempre com uma compra única no Google Play. Receberá um lembrete uma semana antes de o período experimental terminar.</string>
     <string name="welcome_ok">OK</string>
+    <string name="welcome_price">O preço único é de apenas %1$s.</string>
+    <string name="welcome_price_approx">O preço único é de apenas cerca de 1 € mais IVA, na sua moeda local.</string>
     <string name="fmt_day">EEEE, d \'de\' MMMM</string>
     <string name="fmt_day_year">EEEE, d \'de\' MMMM \'de\' yyyy</string>
     <string name="fmt_short">d MMM</string>

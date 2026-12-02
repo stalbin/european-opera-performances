@@ -67,6 +67,8 @@
     <string name="welcome_title">Welkom!</string>
     <string name="welcome_text">Je kunt European Opera Performances twee weken uitproberen. Daarna kun je de app voorgoed ontgrendelen met een eenmalige aankoop in Google Play. Een week voordat de proefperiode afloopt, krijg je een herinnering.</string>
     <string name="welcome_ok">OK</string>
+    <string name="welcome_price">De lage eenmalige prijs is %1$s.</string>
+    <string name="welcome_price_approx">De lage eenmalige prijs is ongeveer € 1 exclusief btw, in je eigen valuta.</string>
     <string name="fmt_day">EEEE d MMMM</string>
     <string name="fmt_day_year">EEEE d MMMM yyyy</string>
     <string name="fmt_short">d MMM</string>

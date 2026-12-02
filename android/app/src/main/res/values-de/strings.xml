@@ -67,6 +67,8 @@
     <string name="welcome_title">Willkommen!</string>
     <string name="welcome_text">Du kannst European Opera Performances zwei Wochen lang ausprobieren. Danach lässt sich die App mit einem einmaligen Kauf bei Google Play dauerhaft freischalten. Eine Woche vor Ende des Testzeitraums bekommst du eine Erinnerung.</string>
     <string name="welcome_ok">OK</string>
+    <string name="welcome_price">Der niedrige Einmalpreis beträgt %1$s.</string>
+    <string name="welcome_price_approx">Der niedrige Einmalpreis beträgt etwa 1 € zuzüglich Mehrwertsteuer, in deiner Landeswährung.</string>
     <string name="fmt_day">EEEE, d. MMMM</string>
     <string name="fmt_day_year">EEEE, d. MMMM yyyy</string>
     <string name="fmt_short">d. MMM</string>

@@ -67,6 +67,8 @@
     <string name="welcome_title">Hoş geldiniz!</string>
     <string name="welcome_text">European Opera Performances uygulamasını iki hafta boyunca deneyebilirsiniz. Ardından uygulamanın kilidi Google Play\'de tek seferlik bir satın alma ile kalıcı olarak açılabilir. Deneme süresi bitmeden bir hafta önce bir hatırlatma alacaksınız.</string>
     <string name="welcome_ok">Tamam</string>
+    <string name="welcome_price">Düşük tek seferlik fiyat: %1$s.</string>
+    <string name="welcome_price_approx">Düşük tek seferlik fiyat: yaklaşık 1 € + KDV, yerel para biriminizde.</string>
     <string name="fmt_day">d MMMM EEEE</string>
     <string name="fmt_day_year">d MMMM yyyy EEEE</string>
     <string name="fmt_short">d MMM</string>

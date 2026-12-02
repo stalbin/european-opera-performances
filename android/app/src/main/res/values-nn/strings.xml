@@ -67,6 +67,8 @@
     <string name="welcome_title">Velkomen!</string>
     <string name="welcome_text">Du kan prøve European Opera Performances i to veker. Deretter kan appen låsast opp for godt med eit eingongskjøp i Google Play. Du får ei påminning ei veke før prøveperioden er over.</string>
     <string name="welcome_ok">OK</string>
+    <string name="welcome_price">Den låge eingongsprisen er %1$s.</string>
+    <string name="welcome_price_approx">Den låge eingongsprisen er ca. 1 € pluss mva., i den lokale valutaen din.</string>
     <string name="fmt_day">EEEE d. MMMM</string>
     <string name="fmt_day_year">EEEE d. MMMM yyyy</string>
     <string name="fmt_short">d. MMM</string>

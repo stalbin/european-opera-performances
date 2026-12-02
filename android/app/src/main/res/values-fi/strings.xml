@@ -67,6 +67,8 @@
     <string name="welcome_title">Tervetuloa!</string>
     <string name="welcome_text">Voit kokeilla sovellusta European Opera Performances kahden viikon ajan. Sen jälkeen sovelluksen voi avata pysyvästi kertaostolla Google Playssa. Saat muistutuksen viikkoa ennen kokeilujakson päättymistä.</string>
     <string name="welcome_ok">OK</string>
+    <string name="welcome_price">Edullinen kertahinta on %1$s.</string>
+    <string name="welcome_price_approx">Edullinen kertahinta on noin 1 € + arvonlisävero paikallisessa valuutassasi.</string>
     <string name="fmt_day">cccc d. MMMM</string>
     <string name="fmt_day_year">cccc d. MMMM yyyy</string>
     <string name="fmt_short">d. MMM</string>
