@@ -1,6 +1,6 @@
 # European Opera Performances
 
-Föreställningar på operahus och operafestivaler i hela Europa – inklusive Turkiet och Ryska federationen – samlade i en Android-app, från idag och framåt.
+Föreställningar på operahus och operafestivaler i hela Europa – inklusive Turkiet och Ryska federationen – samlade i en app för Android och iPhone, från idag och framåt.
 Appen gäller de större operahusen och festivalerna – inte alla scener i Europa – och säger det i appen. Nordiska sommaroperor ingår inte, utom Operafestivalen i Nyslott (Savonlinna).
 Bygger på Nordic Opera Performances: de nordiska husen har egna hämtare, övriga Europa hämtas med en generell hämtare.
 (Under ikonen på hemskärmen står det kortare "European Opera"; ändra i `android/app/src/main/res/values/launcher.xml`.)
@@ -134,6 +134,39 @@ direkt, annars betalar Google tillbaka dem efter tre dygn.
 
 Butikstexten (`play-store/listing.py`) och integritetspolicyn (`PRIVACY.md`) beskriver villkoren.
 Enhetstester för tidslinjen: `cd android && ./gradlew testDebugUnitTest`.
+
+## iPhone-appen
+
+Mappen `ios/` innehåller iPhone-versionen, skriven i SwiftUI (iOS 17 och senare). Koden är densamma i
+konserthusappen och operaappen; det som skiljer kommer från Android-appen via `ios/gen_ios.py`:
+
+| Från Android-appen | Blir i iPhone-appen |
+|---|---|
+| `res/values*/strings.xml` (18 språk) | `Localizable.strings` och `.stringsdict` (plural) per språk |
+| `ui/CityNames.kt`, `CITY_ALIASES` i `ui/OperaViewModel.kt` | `cities.json` (ortnamn på appens språk, ortssökning) |
+| `ui/Theme.kt` | `AppTheme.swift` (färger i ljust och mörkt läge) |
+| `applicationId`, `launcher_name` | bundle-id (understreck blir bindestreck) och namnet under ikonen |
+| `ios/AppIcon.png` (ritad ur `play-store/icon-512.svg`) | appikonen |
+
+Texter som bara finns i iPhone-appen (App Store i stället för Google Play, "Återställ köp" m.m.) står i
+`ios/ios_strings.py`. Allt i `ios/Generated` skapas om varje gång och ska inte ändras för hand.
+
+**Bygga.** En iPhone-app kan bara byggas med Apples Xcode på en Mac. Därför byggs den i GitHub Actions på en Mac
+(*Bygg iPhone-appen*, `.github/workflows/ios.yml`): skriptet körs, Xcode-projektet skapas med XcodeGen, appen byggs,
+testerna körs i en iPhone-simulator och skärmbilder på svenska, engelska och tyska (och i mörkt läge) sparas som
+artefakten **iphone-skarmbilder**. Om bygget misslyckas står felen överst på körningens sida.
+Med en Mac: `cd ios && python3 gen_ios.py && xcodegen generate && open App.xcodeproj`.
+
+**Provperiod och köp** fungerar som i Android-appen (två veckor, påminnelser, låst efter fyra veckor), men via
+App Store (StoreKit 2, `ios/App/Shop.swift`). Första öppningen sparas också i iPhonens nyckelring, så provperioden
+börjar inte om om appen installeras om. "Återställ köp" finns på låssidan och under Om appen, eftersom Apple kräver det.
+
+**Lägga ut i App Store** (kräver Apple Developer Program, 99 USD/år):
+1. Skapa appen i App Store Connect med bundle-id:t ovan.
+2. Under *Köp inom appen* skapa två icke förbrukningsbara produkter: `unlock_app` (priset, ca 1 € plus moms) och
+   `trial_14_days` med priset 0 och namnet "14-day Trial". Den senare är hur Apple vill att en tidsbegränsad
+   provperiod före ett engångsköp ska se ut (App Review Guidelines 3.1.1); välkomstrutan startar den.
+3. Signering och uppladdning till TestFlight läggs till i byggflödet när kontot finns.
 
 ## Kom igång
 
