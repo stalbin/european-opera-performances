@@ -93,6 +93,9 @@ jobs:
             xcrun simctl io "$UDID" screenshot "screenshots/$F.png"
           }
           # Butikssidan (6,9"): listan, ortfiltret, husvalet och mörkt läge
+          # iOS visar egna notiser strax efter första starten (t.ex. om Apple Intelligence); vänta ut dem
+          xcrun simctl launch "$UDID" "$BUNDLE" -screenshots -AppleLanguages "(en)" -AppleLocale "en_US"
+          sleep 90
           shoot butik/1-list 25
           shoot butik/2-city 15 -filter.city "Paris"
           shoot butik/3-houses 15 -shot houses
