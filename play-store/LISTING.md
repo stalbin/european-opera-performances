@@ -11,7 +11,12 @@ gjorda av `gen_icon/play_graphics.py`. Skärmbilder från telefonen (minst 2) la
 
 ## Datasäkerhet (Play Console → Policy → Appinnehåll → Datasäkerhet)
 
-- Samlar eller delar appen användardata? **Nej.** Appen hämtar bara en offentlig datafil och sparar filterval lokalt.
+- Samlar eller delar appen användardata? **Nej.** Appen hämtar en offentlig datafil och sparar filterval och sparade
+  föreställningar lokalt. Positionen (Nära mig) används bara i telefonen för att räkna avstånd och lämnar den aldrig,
+  så den räknas inte som insamlad. Om Play frågar varför appen har positionsbehörighet: "Visa föreställningar
+  inom 50 km (Nära mig). Positionen behandlas bara på enheten och sparas eller skickas inte."
+- Notiser: används bara för påminnelser om föreställningar som användaren själv har sparat.
+- Kartbilderna (Android) hämtas från OpenFreeMap; ingen position skickas, bara vilket kartområde som visas.
 - Krypteras data under överföring? **Ja** (https till raw.githubusercontent.com).
 - Kan användare begära att data raderas? Ingen data samlas in; lokala inställningar raderas när appen avinstalleras.
 - Annonser: **Nej**. Målgrupp: alla åldrar, men appen riktar sig inte särskilt till barn.
@@ -32,7 +37,7 @@ European Opera Performances
 Opera, ballet and concerts at Europe's opera houses and festivals – in one list.
 ```
 
-**Fullständig beskrivning** (1426 tecken)
+**Fullständig beskrivning** (1720 tecken)
 
 ```
 Find out what is on at Europe's opera houses and opera festivals – all in one place, from today onwards.
@@ -44,6 +49,10 @@ European Opera Performances gathers the programmes of around 100 opera houses an
 • Filter by opera house and by genre: opera, operetta, ballet and dance, musical, concert, children and youth
 • Search for a work or an opera house
 • Tap a performance to read more on the opera house's own page, or go straight to the ticket shop
+• Map with all the opera houses – tap one to see what is on there
+• Near me: performances within 50 km of where you are; your location stays on the phone
+• Save performances with the star and get a reminder the evening before or two hours before
+• Home screen widget with the next performances
 • Sold-out and cancelled performances, premieres and venues are shown when the opera house publishes them
 • Works offline with the most recently downloaded list
 • Available in 18 languages; titles in Cyrillic and Greek are also shown in Latin letters
@@ -69,7 +78,7 @@ European Opera Performances
 Opera, balett och konserter på Europas operahus och festivaler – i en lista.
 ```
 
-**Fullständig beskrivning** (1348 tecken)
+**Fullständig beskrivning** (1656 tecken)
 
 ```
 Se vad som spelas på Europas operahus och operafestivaler – samlat på ett ställe, från idag och framåt.
@@ -81,6 +90,10 @@ European Opera Performances samlar programmen från ett hundratal operahus och f
 • Filtrera på operahus och genre: opera, operett, balett och dans, musikal, konsert, barn och unga
 • Sök efter ett verk eller ett operahus
 • Tryck på en föreställning för att läsa mer på operahusets egen sida, eller gå direkt till biljettköpet
+• Karta med alla operahus – tryck på ett för att se vad som spelas där
+• Nära mig: föreställningar inom 50 km från där du är; positionen stannar i telefonen
+• Spara föreställningar med stjärnan och få en påminnelse kvällen före eller två timmar före
+• Widget för hemskärmen med de närmaste föreställningarna
 • Utsålda och inställda föreställningar, premiärer och scener visas när operahuset publicerar dem
 • Fungerar utan nät med den senast hämtade listan
 • Finns på 18 språk; titlar på kyrilliska och grekiska visas även med latinska bokstäver
@@ -106,7 +119,7 @@ European Opera Performances
 Opera, ballet og koncerter på Europas operahuse og festivaler – i én liste.
 ```
 
-**Fullständig beskrivning** (1323 tecken)
+**Fullständig beskrivning** (1627 tecken)
 
 ```
 Se, hvad der spiller på Europas operahuse og operafestivaler – samlet ét sted, fra i dag og frem.
@@ -118,6 +131,10 @@ European Opera Performances samler programmerne fra omkring 100 operahuse og fes
 • Filtrér efter operahus og genre: opera, operette, ballet og dans, musical, koncert, børn og unge
 • Søg efter et værk eller et operahus
 • Tryk på en forestilling for at læse mere på operahusets egen side, eller gå direkte til billetkøbet
+• Kort med alle operahusene – tryk på et for at se, hvad der spiller der
+• Nær mig: forestillinger inden for 50 km fra, hvor du er; din position bliver på telefonen
+• Gem forestillinger med stjernen og få en påmindelse aftenen før eller to timer før
+• Widget til startskærmen med de næste forestillinger
 • Udsolgte og aflyste forestillinger, premierer og scener vises, når operahuset offentliggør dem
 • Virker uden net med den senest hentede liste
 • Findes på 18 sprog; titler på kyrillisk og græsk vises også med latinske bogstaver
@@ -143,7 +160,7 @@ European Opera Performances
 Opera, ballett og konserter ved Europas operahus og festivaler – i én liste.
 ```
 
-**Fullständig beskrivning** (1307 tecken)
+**Fullständig beskrivning** (1607 tecken)
 
 ```
 Se hva som spilles ved Europas operahus og operafestivaler – samlet på ett sted, fra i dag og fremover.
@@ -155,6 +172,10 @@ European Opera Performances samler programmene fra rundt 100 operahus og festiva
 • Filtrer på operahus og sjanger: opera, operette, ballett og dans, musikal, konsert, barn og unge
 • Søk etter et verk eller et operahus
 • Trykk på en forestilling for å lese mer på operahusets egen side, eller gå rett til billettkjøpet
+• Kart med alle operahusene – trykk på ett for å se hva som spilles der
+• Nær meg: forestillinger innenfor 50 km fra der du er; posisjonen blir på telefonen
+• Lagre forestillinger med stjernen og få en påminnelse kvelden før eller to timer før
+• Widget for startskjermen med de neste forestillingene
 • Utsolgte og avlyste forestillinger, premierer og scener vises når operahuset publiserer dem
 • Fungerer uten nett med den sist hentede listen
 • Finnes på 18 språk; titler på kyrillisk og gresk vises også med latinske bokstaver
@@ -180,7 +201,7 @@ European Opera Performances
 Ooppera, baletti ja konsertit Euroopan oopperataloissa ja festivaaleilla.
 ```
 
-**Fullständig beskrivning** (1470 tecken)
+**Fullständig beskrivning** (1783 tecken)
 
 ```
 Katso, mitä Euroopan oopperataloissa ja oopperafestivaaleilla esitetään – koottuna yhteen paikkaan tästä päivästä eteenpäin.
@@ -192,6 +213,10 @@ European Opera Performances kokoaa noin sadan oopperatalon ja festivaalin ohjelm
 • Suodata oopperatalon ja lajityypin mukaan: ooppera, operetti, baletti ja tanssi, musikaali, konsertti, lapset ja nuoret
 • Hae teosta tai oopperataloa
 • Napauta esitystä lukeaksesi lisää oopperatalon omalta sivulta tai siirry suoraan lippukauppaan
+• Kartta, jossa ovat kaikki oopperatalot – napauta taloa nähdäksesi sen ohjelman
+• Lähelläni: esitykset 50 km:n säteellä sijainnistasi; sijainti pysyy puhelimessa
+• Tallenna esityksiä tähdellä ja saat muistutuksen edellisenä iltana tai kaksi tuntia ennen
+• Aloitusnäytön widget, jossa näkyvät seuraavat esitykset
 • Loppuunmyydyt ja perutut esitykset, ensi-illat ja näyttämöt näytetään, kun oopperatalo julkaisee ne
 • Toimii ilman verkkoyhteyttä viimeksi haetulla listalla
 • Saatavilla 18 kielellä; kyrillisin ja kreikkalaisin kirjaimin kirjoitetut nimet näytetään myös latinalaisin kirjaimin
@@ -217,7 +242,7 @@ European Opera Performances
 Ópera, ballett og tónleikar í óperuhúsum og á hátíðum Evrópu – á einum lista.
 ```
 
-**Fullständig beskrivning** (1324 tecken)
+**Fullständig beskrivning** (1607 tecken)
 
 ```
 Sjáðu hvað er á dagskrá í óperuhúsum og á óperuhátíðum Evrópu – allt á einum stað, frá deginum í dag og áfram.
@@ -229,6 +254,10 @@ European Opera Performances safnar saman dagskrá um hundrað óperuhúsa og há
 • Síaðu eftir óperuhúsi og tegund: ópera, óperetta, ballett og dans, söngleikur, tónleikar, börn og ungmenni
 • Leitaðu að verki eða óperuhúsi
 • Ýttu á sýningu til að lesa meira á síðu óperuhússins eða farðu beint í miðasöluna
+• Kort með öllum óperuhúsunum – ýttu á eitt til að sjá hvað er sýnt þar
+• Nálægt mér: sýningar innan 50 km frá þér; staðsetningin verður eftir í símanum
+• Vistaðu sýningar með stjörnunni og fáðu áminningu kvöldið áður eða tveimur tímum áður
+• Græja á heimaskjáinn með næstu sýningum
 • Uppseldar og aflýstar sýningar, frumsýningar og svið birtast þegar óperuhúsið birtir þær
 • Virkar án nettengingar með síðast sótta listanum
 • Á 18 tungumálum; titlar með kyrillísku og grísku letri birtast einnig með latnesku letri
@@ -254,7 +283,7 @@ European Opera Performances
 Oper, Ballett und Konzerte an Europas Opern und Festivals – in einer Liste.
 ```
 
-**Fullständig beskrivning** (1514 tecken)
+**Fullständig beskrivning** (1864 tecken)
 
 ```
 Sehen Sie, was in Europas Opernhäusern und bei Opernfestivals gespielt wird – an einem Ort, ab heute.
@@ -266,6 +295,10 @@ European Opera Performances bündelt die Spielpläne von rund 100 Opernhäusern 
 • Nach Opernhaus und Sparte filtern: Oper, Operette, Ballett und Tanz, Musical, Konzert, Kinder und Jugend
 • Nach einem Werk oder einem Opernhaus suchen
 • Eine Vorstellung antippen, um auf der Seite des Opernhauses mehr zu lesen, oder direkt zum Kartenkauf gehen
+• Karte mit allen Opernhäusern – tippe auf eines, um zu sehen, was dort gespielt wird
+• In meiner Nähe: Vorstellungen im Umkreis von 50 km; dein Standort bleibt auf dem Telefon
+• Speichere Vorstellungen mit dem Stern und erhalte eine Erinnerung am Abend vorher oder zwei Stunden vorher
+• Widget für den Startbildschirm mit den nächsten Vorstellungen
 • Ausverkaufte und abgesagte Vorstellungen, Premieren und Spielstätten werden angezeigt, wenn das Opernhaus sie veröffentlicht
 • Funktioniert offline mit der zuletzt geladenen Liste
 • In 18 Sprachen; Titel in kyrillischer und griechischer Schrift werden auch in lateinischen Buchstaben angezeigt
@@ -291,7 +324,7 @@ European Opera Performances
 Opéra, ballet et concerts dans les maisons d'opéra et festivals d'Europe.
 ```
 
-**Fullständig beskrivning** (1609 tecken)
+**Fullständig beskrivning** (1965 tecken)
 
 ```
 Découvrez ce qui se joue dans les maisons d'opéra et les festivals d'opéra d'Europe – réuni en un seul endroit, à partir d'aujourd'hui.
@@ -303,6 +336,10 @@ European Opera Performances rassemble les programmes d'une centaine de maisons d
 • Filtrez par maison d'opéra et par genre : opéra, opérette, ballet et danse, comédie musicale, concert, jeune public
 • Recherchez une œuvre ou une maison d'opéra
 • Touchez une représentation pour en savoir plus sur le site de l'opéra, ou allez directement à la billetterie
+• Carte de toutes les maisons d'opéra – touchez-en une pour voir ce qui s'y joue
+• Près de moi : les représentations dans un rayon de 50 km ; votre position reste sur le téléphone
+• Enregistrez des représentations avec l'étoile et recevez un rappel la veille au soir ou deux heures avant
+• Widget pour l'écran d'accueil avec les prochaines représentations
 • Les représentations complètes ou annulées, les premières et les salles sont indiquées lorsque l'opéra les publie
 • Fonctionne hors ligne avec la dernière liste téléchargée
 • Disponible en 18 langues ; les titres en cyrillique et en grec sont aussi affichés en lettres latines
@@ -328,7 +365,7 @@ European Opera Performances
 Opera, balletto e concerti nei teatri d'opera e nei festival d'Europa.
 ```
 
-**Fullständig beskrivning** (1444 tecken)
+**Fullständig beskrivning** (1755 tecken)
 
 ```
 Scopri cosa va in scena nei teatri d'opera e nei festival lirici d'Europa – tutto in un unico posto, da oggi in poi.
@@ -340,6 +377,10 @@ European Opera Performances raccoglie i cartelloni di circa 100 teatri d'opera e
 • Filtra per teatro e per genere: opera, operetta, balletto e danza, musical, concerto, bambini e ragazzi
 • Cerca un'opera o un teatro
 • Tocca uno spettacolo per saperne di più sul sito del teatro, oppure vai direttamente alla biglietteria
+• Mappa con tutti i teatri d'opera – toccane uno per vedere cosa va in scena
+• Vicino a me: spettacoli entro 50 km da dove sei; la tua posizione resta sul telefono
+• Salva gli spettacoli con la stella e ricevi un promemoria la sera prima o due ore prima
+• Widget per la schermata Home con i prossimi spettacoli
 • Spettacoli esauriti e annullati, prime e sale vengono indicati quando il teatro li pubblica
 • Funziona anche offline con l'ultimo elenco scaricato
 • Disponibile in 18 lingue; i titoli in cirillico e in greco sono mostrati anche in caratteri latini
@@ -365,7 +406,7 @@ European Opera Performances
 Ópera, ballet y conciertos en los teatros y festivales de ópera de Europa.
 ```
 
-**Fullständig beskrivning** (1472 tecken)
+**Fullständig beskrivning** (1806 tecken)
 
 ```
 Descubre qué se representa en los teatros de ópera y festivales líricos de Europa, todo en un solo lugar, a partir de hoy.
@@ -377,6 +418,10 @@ European Opera Performances reúne la programación de unos 100 teatros de óper
 • Filtra por teatro y por género: ópera, opereta, ballet y danza, musical, concierto, público infantil y juvenil
 • Busca una obra o un teatro
 • Toca una función para leer más en la web del teatro o ve directamente a la venta de entradas
+• Mapa con todos los teatros de ópera: toca uno para ver qué se representa allí
+• Cerca de mí: funciones a menos de 50 km de donde estás; tu ubicación se queda en el teléfono
+• Guarda funciones con la estrella y recibe un recordatorio la tarde anterior o dos horas antes
+• Widget para la pantalla de inicio con las próximas funciones
 • Las funciones agotadas y canceladas, los estrenos y las salas se muestran cuando el teatro los publica
 • Funciona sin conexión con la última lista descargada
 • Disponible en 18 idiomas; los títulos en cirílico y griego también se muestran en letras latinas
@@ -402,7 +447,7 @@ European Opera Performances
 Ópera, bailado e concertos nos teatros e festivais de ópera da Europa.
 ```
 
-**Fullständig beskrivning** (1444 tecken)
+**Fullständig beskrivning** (1758 tecken)
 
 ```
 Descubra o que está em cena nos teatros de ópera e festivais líricos da Europa – tudo num só lugar, a partir de hoje.
@@ -414,6 +459,10 @@ O European Opera Performances reúne a programação de cerca de 100 teatros de 
 • Filtre por teatro e por género: ópera, opereta, bailado e dança, musical, concerto, infantojuvenil
 • Pesquise uma obra ou um teatro
 • Toque num espetáculo para saber mais no site do teatro ou vá diretamente à bilheteira
+• Mapa com todos os teatros de ópera – toque num para ver o que está em cena
+• Perto de mim: espetáculos num raio de 50 km; a sua localização fica no telemóvel
+• Guarde espetáculos com a estrela e receba um lembrete na véspera à noite ou duas horas antes
+• Widget para o ecrã principal com os próximos espetáculos
 • Espetáculos esgotados e cancelados, estreias e salas são indicados quando o teatro os publica
 • Funciona sem ligação com a última lista transferida
 • Disponível em 18 línguas; os títulos em cirílico e grego também são mostrados em letras latinas
@@ -439,7 +488,7 @@ European Opera Performances
 Opera, ballet en concerten in Europese operahuizen en festivals – in één lijst.
 ```
 
-**Fullständig beskrivning** (1450 tecken)
+**Fullständig beskrivning** (1773 tecken)
 
 ```
 Bekijk wat er speelt in de operahuizen en operafestivals van Europa – op één plek, vanaf vandaag.
@@ -451,6 +500,10 @@ European Opera Performances verzamelt de programma's van zo'n 100 operahuizen en
 • Filter op operahuis en genre: opera, operette, ballet en dans, musical, concert, kinderen en jongeren
 • Zoek naar een werk of een operahuis
 • Tik op een voorstelling om meer te lezen op de site van het operahuis, of ga direct naar de kaartverkoop
+• Kaart met alle operahuizen – tik op een huis om te zien wat er speelt
+• In de buurt: voorstellingen binnen 50 km van waar je bent; je locatie blijft op de telefoon
+• Bewaar voorstellingen met de ster en krijg een herinnering de avond ervoor of twee uur ervoor
+• Widget voor het beginscherm met de volgende voorstellingen
 • Uitverkochte en geannuleerde voorstellingen, premières en zalen worden getoond als het operahuis ze publiceert
 • Werkt offline met de laatst gedownloade lijst
 • Beschikbaar in 18 talen; titels in Cyrillisch en Grieks schrift worden ook in Latijnse letters getoond
@@ -476,7 +529,7 @@ European Opera Performances
 Opera, balet i koncerty w europejskich teatrach operowych i na festiwalach.
 ```
 
-**Fullständig beskrivning** (1373 tecken)
+**Fullständig beskrivning** (1705 tecken)
 
 ```
 Sprawdź, co grają europejskie teatry operowe i festiwale operowe – wszystko w jednym miejscu, od dziś.
@@ -488,6 +541,10 @@ European Opera Performances zbiera repertuar około 100 teatrów operowych i fes
 • Filtruj według teatru i gatunku: opera, operetka, balet i taniec, musical, koncert, dla dzieci i młodzieży
 • Wyszukaj utwór lub teatr
 • Dotknij spektaklu, aby przeczytać więcej na stronie teatru, lub przejdź od razu do kasy biletowej
+• Mapa wszystkich teatrów operowych – dotknij teatru, aby zobaczyć, co w nim grają
+• W pobliżu: spektakle w promieniu 50 km od Ciebie; Twoja lokalizacja zostaje w telefonie
+• Zapisuj spektakle gwiazdką i dostawaj przypomnienie wieczorem dzień wcześniej lub dwie godziny wcześniej
+• Widżet na ekran główny z najbliższymi spektaklami
 • Spektakle wyprzedane i odwołane, premiery i sceny są pokazywane, gdy teatr je publikuje
 • Działa offline z ostatnio pobraną listą
 • Dostępna w 18 językach; tytuły zapisane cyrylicą i alfabetem greckim są też pokazywane literami łacińskimi
@@ -513,7 +570,7 @@ European Opera Performances
 Opera, balet a koncerty v evropských operních domech a na festivalech.
 ```
 
-**Fullständig beskrivning** (1292 tecken)
+**Fullständig beskrivning** (1577 tecken)
 
 ```
 Podívejte se, co hrají evropské operní domy a operní festivaly – vše na jednom místě, ode dneška.
@@ -525,6 +582,10 @@ European Opera Performances shromažďuje programy zhruba 100 operních domů a 
 • Filtrujte podle divadla a žánru: opera, opereta, balet a tanec, muzikál, koncert, pro děti a mládež
 • Vyhledejte dílo nebo divadlo
 • Klepněte na představení a přečtěte si víc na stránkách divadla, nebo přejděte rovnou k nákupu vstupenek
+• Mapa všech operních domů – klepnutím na dům uvidíte, co se v něm hraje
+• V okolí: představení do 50 km od vás; vaše poloha zůstává v telefonu
+• Ukládejte představení hvězdičkou a dostanete připomínku večer předem nebo dvě hodiny předem
+• Widget na plochu s nejbližšími představeními
 • Vyprodaná a zrušená představení, premiéry a scény se zobrazí, když je divadlo zveřejní
 • Funguje offline s naposledy staženým seznamem
 • K dispozici v 18 jazycích; názvy v cyrilici a řečtině se zobrazují i latinkou
@@ -550,7 +611,7 @@ European Opera Performances
 Opera, balett és koncertek Európa operaházaiban és fesztiváljain – egy listában.
 ```
 
-**Fullständig beskrivning** (1417 tecken)
+**Fullständig beskrivning** (1718 tecken)
 
 ```
 Nézze meg, mit játszanak Európa operaházaiban és operafesztiváljain – egy helyen, mától kezdve.
@@ -562,6 +623,10 @@ Az European Opera Performances mintegy 100 operaház és fesztivál műsorát gy
 • Szűrjön operaházra és műfajra: opera, operett, balett és tánc, musical, koncert, gyerekeknek és fiataloknak
 • Keressen műre vagy operaházra
 • Koppintson egy előadásra, hogy többet olvasson az operaház oldalán, vagy lépjen egyenesen a jegyvásárláshoz
+• Térkép az összes operaházzal – koppints egyre, és látod, mit játszanak ott
+• A közelemben: előadások 50 km-en belül; a tartózkodási helyed a telefonon marad
+• Mentsd el az előadásokat csillaggal, és kapj emlékeztetőt előző este vagy két órával előtte
+• Kezdőképernyő-widget a következő előadásokkal
 • A teltházas és elmaradó előadásokat, a bemutatókat és a helyszíneket is mutatja, ha az operaház közzéteszi őket
 • Internet nélkül is működik a legutóbb letöltött listával
 • 18 nyelven érhető el; a cirill és görög betűs címek latin betűkkel is megjelennek
@@ -587,7 +652,7 @@ European Opera Performances
 Опера, балет и концерты оперных театров и фестивалей Европы – в одном списке.
 ```
 
-**Fullständig beskrivning** (1347 tecken)
+**Fullständig beskrivning** (1650 tecken)
 
 ```
 Узнайте, что идёт в оперных театрах и на оперных фестивалях Европы, – всё в одном месте, начиная с сегодняшнего дня.
@@ -599,6 +664,10 @@ European Opera Performances собирает афиши около 100 опер�
 • Фильтруйте по театру и жанру: опера, оперетта, балет и танец, мюзикл, концерт, для детей и юношества
 • Ищите произведение или театр
 • Нажмите на спектакль, чтобы прочитать подробнее на сайте театра, или сразу перейдите к покупке билетов
+• Карта всех оперных театров – нажмите на театр, чтобы увидеть его афишу
+• Рядом со мной: спектакли в радиусе 50 км; ваше местоположение остаётся на телефоне
+• Сохраняйте спектакли звёздочкой и получайте напоминание накануне вечером или за два часа
+• Виджет для главного экрана с ближайшими спектаклями
 • Проданные и отменённые спектакли, премьеры и сцены отображаются, если театр их публикует
 • Работает без интернета с последним загруженным списком
 • Доступно на 18 языках
@@ -624,7 +693,7 @@ European Opera Performances
 Avrupa'nın opera binaları ve festivallerinde opera, bale ve konserler.
 ```
 
-**Fullständig beskrivning** (1458 tecken)
+**Fullständig beskrivning** (1750 tecken)
 
 ```
 Avrupa'nın opera binalarında ve opera festivallerinde neler sahnelendiğini görün – hepsi tek bir yerde, bugünden itibaren.
@@ -636,6 +705,10 @@ European Opera Performances, 30'dan fazla ülkede yaklaşık 100 opera binası v
 • Opera binasına ve türe göre filtreleyin: opera, operet, bale ve dans, müzikal, konser, çocuk ve gençlik
 • Bir eser ya da opera binası arayın
 • Opera binasının kendi sayfasında daha fazlasını okumak için bir gösteriye dokunun ya da doğrudan bilet satışına gidin
+• Tüm opera binalarının haritası – ne oynadığını görmek için birine dokunun
+• Yakınımda: bulunduğunuz yere 50 km içindeki gösteriler; konumunuz telefonda kalır
+• Gösterileri yıldızla kaydedin, önceki akşam veya iki saat önce hatırlatma alın
+• Sıradaki gösterileri gösteren ana ekran widget'ı
 • Tükenen ve iptal edilen gösteriler, prömiyerler ve salonlar, opera binası yayımladığında gösterilir
 • En son indirilen listeyle çevrimdışı çalışır
 • 18 dilde kullanılabilir; Kiril ve Yunan alfabesindeki başlıklar Latin harfleriyle de gösterilir

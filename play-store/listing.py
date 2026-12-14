@@ -334,6 +334,113 @@ TRIAL = {
  "tr-TR": "Uygulamayı üç gün deneyin. Ardından Google Play'de tek seferlik bir satın alma ile kalıcı olarak kilidi açılır; satın alınmazsa deneme süresi bitince çalışmayı durdurur.",
 }
 
+# Nya funktioner (version 1.1): fyra punkter som läggs in efter punkten om att trycka på en föreställning.
+FEATURES = {
+ "en-GB": ("Map with all the opera houses – tap one to see what is on there",
+           "Near me: performances within 50 km of where you are; your location stays on the phone",
+           "Save performances with the star and get a reminder the evening before or two hours before",
+           "Home screen widget with the next performances"),
+ "sv-SE": ("Karta med alla operahus – tryck på ett för att se vad som spelas där",
+           "Nära mig: föreställningar inom 50 km från där du är; positionen stannar i telefonen",
+           "Spara föreställningar med stjärnan och få en påminnelse kvällen före eller två timmar före",
+           "Widget för hemskärmen med de närmaste föreställningarna"),
+ "da-DK": ("Kort med alle operahusene – tryk på et for at se, hvad der spiller der",
+           "Nær mig: forestillinger inden for 50 km fra, hvor du er; din position bliver på telefonen",
+           "Gem forestillinger med stjernen og få en påmindelse aftenen før eller to timer før",
+           "Widget til startskærmen med de næste forestillinger"),
+ "no-NO": ("Kart med alle operahusene – trykk på ett for å se hva som spilles der",
+           "Nær meg: forestillinger innenfor 50 km fra der du er; posisjonen blir på telefonen",
+           "Lagre forestillinger med stjernen og få en påminnelse kvelden før eller to timer før",
+           "Widget for startskjermen med de neste forestillingene"),
+ "fi-FI": ("Kartta, jossa ovat kaikki oopperatalot – napauta taloa nähdäksesi sen ohjelman",
+           "Lähelläni: esitykset 50 km:n säteellä sijainnistasi; sijainti pysyy puhelimessa",
+           "Tallenna esityksiä tähdellä ja saat muistutuksen edellisenä iltana tai kaksi tuntia ennen",
+           "Aloitusnäytön widget, jossa näkyvät seuraavat esitykset"),
+ "is-IS": ("Kort með öllum óperuhúsunum – ýttu á eitt til að sjá hvað er sýnt þar",
+           "Nálægt mér: sýningar innan 50 km frá þér; staðsetningin verður eftir í símanum",
+           "Vistaðu sýningar með stjörnunni og fáðu áminningu kvöldið áður eða tveimur tímum áður",
+           "Græja á heimaskjáinn með næstu sýningum"),
+ "de-DE": ("Karte mit allen Opernhäusern – tippe auf eines, um zu sehen, was dort gespielt wird",
+           "In meiner Nähe: Vorstellungen im Umkreis von 50 km; dein Standort bleibt auf dem Telefon",
+           "Speichere Vorstellungen mit dem Stern und erhalte eine Erinnerung am Abend vorher oder zwei Stunden vorher",
+           "Widget für den Startbildschirm mit den nächsten Vorstellungen"),
+ "fr-FR": ("Carte de toutes les maisons d'opéra – touchez-en une pour voir ce qui s'y joue",
+           "Près de moi : les représentations dans un rayon de 50 km ; votre position reste sur le téléphone",
+           "Enregistrez des représentations avec l'étoile et recevez un rappel la veille au soir ou deux heures avant",
+           "Widget pour l'écran d'accueil avec les prochaines représentations"),
+ "it-IT": ("Mappa con tutti i teatri d'opera – toccane uno per vedere cosa va in scena",
+           "Vicino a me: spettacoli entro 50 km da dove sei; la tua posizione resta sul telefono",
+           "Salva gli spettacoli con la stella e ricevi un promemoria la sera prima o due ore prima",
+           "Widget per la schermata Home con i prossimi spettacoli"),
+ "es-ES": ("Mapa con todos los teatros de ópera: toca uno para ver qué se representa allí",
+           "Cerca de mí: funciones a menos de 50 km de donde estás; tu ubicación se queda en el teléfono",
+           "Guarda funciones con la estrella y recibe un recordatorio la tarde anterior o dos horas antes",
+           "Widget para la pantalla de inicio con las próximas funciones"),
+ "pt-PT": ("Mapa com todos os teatros de ópera – toque num para ver o que está em cena",
+           "Perto de mim: espetáculos num raio de 50 km; a sua localização fica no telemóvel",
+           "Guarde espetáculos com a estrela e receba um lembrete na véspera à noite ou duas horas antes",
+           "Widget para o ecrã principal com os próximos espetáculos"),
+ "nl-NL": ("Kaart met alle operahuizen – tik op een huis om te zien wat er speelt",
+           "In de buurt: voorstellingen binnen 50 km van waar je bent; je locatie blijft op de telefoon",
+           "Bewaar voorstellingen met de ster en krijg een herinnering de avond ervoor of twee uur ervoor",
+           "Widget voor het beginscherm met de volgende voorstellingen"),
+ "pl-PL": ("Mapa wszystkich teatrów operowych – dotknij teatru, aby zobaczyć, co w nim grają",
+           "W pobliżu: spektakle w promieniu 50 km od Ciebie; Twoja lokalizacja zostaje w telefonie",
+           "Zapisuj spektakle gwiazdką i dostawaj przypomnienie wieczorem dzień wcześniej lub dwie godziny wcześniej",
+           "Widżet na ekran główny z najbliższymi spektaklami"),
+ "cs-CZ": ("Mapa všech operních domů – klepnutím na dům uvidíte, co se v něm hraje",
+           "V okolí: představení do 50 km od vás; vaše poloha zůstává v telefonu",
+           "Ukládejte představení hvězdičkou a dostanete připomínku večer předem nebo dvě hodiny předem",
+           "Widget na plochu s nejbližšími představeními"),
+ "hu-HU": ("Térkép az összes operaházzal – koppints egyre, és látod, mit játszanak ott",
+           "A közelemben: előadások 50 km-en belül; a tartózkodási helyed a telefonon marad",
+           "Mentsd el az előadásokat csillaggal, és kapj emlékeztetőt előző este vagy két órával előtte",
+           "Kezdőképernyő-widget a következő előadásokkal"),
+ "ru-RU": ("Карта всех оперных театров – нажмите на театр, чтобы увидеть его афишу",
+           "Рядом со мной: спектакли в радиусе 50 км; ваше местоположение остаётся на телефоне",
+           "Сохраняйте спектакли звёздочкой и получайте напоминание накануне вечером или за два часа",
+           "Виджет для главного экрана с ближайшими спектаклями"),
+ "tr-TR": ("Tüm opera binalarının haritası – ne oynadığını görmek için birine dokunun",
+           "Yakınımda: bulunduğunuz yere 50 km içindeki gösteriler; konumunuz telefonda kalır",
+           "Gösterileri yıldızla kaydedin, önceki akşam veya iki saat önce hatırlatma alın",
+           "Sıradaki gösterileri gösteren ana ekran widget'ı"),
+}
+
+# App Store: samma villkor, men App Store i stället för Google Play, och att inget dras automatiskt (3.1.1).
+STORE_APPLE = {
+ "en-GB": ("in Google Play", "in the App Store"), "de-DE": ("in Google Play", "im App Store"),
+ "fr-FR": ("dans Google Play", "dans l'App Store"), "it-IT": ("su Google Play", "sull'App Store"),
+ "es-ES": ("en Google Play", "en el App Store"), "pt-PT": ("no Google Play", "na App Store"),
+ "nl-NL": ("in Google Play", "in de App Store"), "fi-FI": ("Google Playssa", "App Storessa"),
+ "hu-HU": ("a Google Playen", "az App Store-ban"), "tr-TR": ("Google Play'de", "App Store'da"),
+}
+NO_AUTO_CHARGE = {
+ "en-GB": "Nothing is charged automatically.", "sv-SE": "Ingenting dras automatiskt.",
+ "da-DK": "Der trækkes ikke noget automatisk.", "no-NO": "Ingenting trekkes automatisk.",
+ "fi-FI": "Mitään ei veloiteta automaattisesti.", "is-IS": "Ekkert er gjaldfært sjálfkrafa.",
+ "de-DE": "Es wird nichts automatisch abgebucht.", "fr-FR": "Rien n'est prélevé automatiquement.",
+ "it-IT": "Non viene addebitato nulla automaticamente.", "es-ES": "No se cobra nada automáticamente.",
+ "pt-PT": "Nada é cobrado automaticamente.", "nl-NL": "Er wordt niets automatisch afgeschreven.",
+ "pl-PL": "Nic nie jest pobierane automatycznie.", "cs-CZ": "Nic se automaticky neúčtuje.",
+ "hu-HU": "Semmit nem terhelünk automatikusan.", "ru-RU": "Ничего не списывается автоматически.",
+ "tr-TR": "Otomatik olarak hiçbir ücret alınmaz.",
+}
+
+
+def with_features(full: str, code: str) -> str:
+    """Lägger in de nya punkterna efter den femte punkten (tryck på en föreställning)."""
+    lines = full.split("\n")
+    bullets = [i for i, l in enumerate(lines) if l.startswith("• ")]
+    assert len(bullets) == 8, (code, len(bullets))
+    at = bullets[4] + 1
+    return "\n".join(lines[:at] + ["• " + f for f in FEATURES[code]] + lines[at:])
+
+
+def apple_trial(code: str) -> str:
+    a, b = STORE_APPLE.get(code, ("Google Play", "App Store"))
+    t = TRIAL[code].replace(a, b).replace("Google Play", "App Store")
+    return t + " " + NO_AUTO_CHARGE[code]
+
 LIMITS = {"title": 30, "short": 80, "full": 4000}
 
 
@@ -348,14 +455,19 @@ def main():
            "Grafik: `icon-512.png` (appikon 512×512) och `feature-1024x500.png` (funktionsbild 1024×500) i den här mappen,",
            "gjorda av `gen_icon/play_graphics.py`. Skärmbilder från telefonen (minst 2) laddar du upp själv.", "",
            "## Datasäkerhet (Play Console → Policy → Appinnehåll → Datasäkerhet)", "",
-           "- Samlar eller delar appen användardata? **Nej.** Appen hämtar bara en offentlig datafil och sparar filterval lokalt.",
+           "- Samlar eller delar appen användardata? **Nej.** Appen hämtar en offentlig datafil och sparar filterval och sparade",
+           "  föreställningar lokalt. Positionen (Nära mig) används bara i telefonen för att räkna avstånd och lämnar den aldrig,",
+           "  så den räknas inte som insamlad. Om Play frågar varför appen har positionsbehörighet: \"Visa föreställningar",
+           "  inom 50 km (Nära mig). Positionen behandlas bara på enheten och sparas eller skickas inte.\"",
+           "- Notiser: används bara för påminnelser om föreställningar som användaren själv har sparat.",
+           "- Kartbilderna (Android) hämtas från OpenFreeMap; ingen position skickas, bara vilket kartområde som visas.",
            "- Krypteras data under överföring? **Ja** (https till raw.githubusercontent.com).",
            "- Kan användare begära att data raderas? Ingen data samlas in; lokala inställningar raderas när appen avinstalleras.",
            "- Annonser: **Nej**. Målgrupp: alla åldrar, men appen riktar sig inte särskilt till barn.",
            "- Appåtkomst: alla funktioner är tillgängliga utan inloggning.",
            "- Köp i appen: ett engångsköp (produkt-id `unlock_app`) efter tre dygns provperiod; betalningen sköts av Google Play.", ""]
     for code, (lang, short, full) in L.items():
-        full = full.rstrip() + "\n\n" + TRIAL[code]
+        full = with_features(full, code).rstrip() + "\n\n" + TRIAL[code]
         for key, text in (("title", TITLE), ("short", short), ("full", full)):
             if len(text) > LIMITS[key]:
                 problems.append(f"{code} {key}: {len(text)} > {LIMITS[key]}")
@@ -363,10 +475,39 @@ def main():
                 f"**Kort beskrivning** ({len(short)} tecken)", "", "```", short, "```", "",
                 f"**Fullständig beskrivning** ({len(full)} tecken)", "", "```", full, "```", ""]
     open(os.path.join(here, "LISTING.md"), "w", encoding="utf-8").write("\n".join(out))
+    write_appstore(here, problems)
     print(f"{len(L)} språk skrivna till play-store/LISTING.md")
     if problems:
         print("FÖR LÅNGT:", *problems, sep="\n  ")
         raise SystemExit(1)
+
+
+# App Store-språk för Play-koderna (isländska finns inte i App Store Connect)
+APPLE_LOCALE = {"en-GB": "English (U.K.) och English (U.S.)", "sv-SE": "Swedish", "da-DK": "Danish", "no-NO": "Norwegian",
+                "fi-FI": "Finnish", "de-DE": "German", "fr-FR": "French", "it-IT": "Italian", "es-ES": "Spanish (Spain)",
+                "pt-PT": "Portuguese (Portugal)", "nl-NL": "Dutch", "pl-PL": "Polish", "cs-CZ": "Czech", "hu-HU": "Hungarian",
+                "ru-RU": "Russian", "tr-TR": "Turkish"}
+
+
+def write_appstore(here, problems):
+    """APPSTORE.md: beskrivning och reklamtext för App Store Connect, med App Store i stället för Google Play."""
+    out = ["# App Store – butikstexter för European Opera Performances", "",
+           "Klistra in under *App Store Connect → appen → versionen → (språk)*. Genereras av `listing.py`.",
+           "Gränser: namn 30, underrubrik 30, reklamtext 170, beskrivning 4 000 tecken. Isländska finns inte i App Store.",
+           "Reklamtexten (Promotional Text) är den korta beskrivningen; den kan ändras utan ny granskning.", ""]
+    for code, (lang, short, full) in L.items():
+        if code not in APPLE_LOCALE:
+            continue
+        desc = with_features(full, code).rstrip() + "\n\n" + apple_trial(code)
+        assert "Google" not in desc, code
+        if len(desc) > 4000:
+            problems.append(f"App Store {code}: {len(desc)} > 4000")
+        if len(short) > 170:
+            problems.append(f"App Store {code} reklamtext: {len(short)} > 170")
+        out += [f"## {lang} – {APPLE_LOCALE[code]}", "", f"**Reklamtext** ({len(short)} tecken)", "", "```", short, "```", "",
+                f"**Beskrivning** ({len(desc)} tecken)", "", "```", desc, "```", ""]
+    open(os.path.join(here, "APPSTORE.md"), "w", encoding="utf-8").write("\n".join(out))
+    print(f"{len(APPLE_LOCALE)} språk skrivna till play-store/APPSTORE.md")
 
 
 if __name__ == "__main__":
