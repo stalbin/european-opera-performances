@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av gen_strings_features.py; ändra där. -->
+<resources>
+    <string name="tab_list">Représentations</string>
+    <string name="tab_map">Carte</string>
+    <string name="tab_saved">Enregistrées</string>
+    <string name="near_me">Près de moi</string>
+    <string name="locating">Localisation …</string>
+    <string name="location_denied">L\'app n\'a pas accès à votre position. Vous pouvez le modifier dans les réglages du téléphone.</string>
+    <string name="within_km">%1$s dans un rayon de %2$d km</string>
+    <string name="save">Enregistrer et me rappeler</string>
+    <string name="unsave">Retirer des enregistrées</string>
+    <string name="saved_upcoming">À venir</string>
+    <string name="saved_past">Passées</string>
+    <string name="saved_clear_past">Effacer</string>
+    <string name="saved_empty_title">Aucune représentation enregistrée</string>
+    <string name="saved_empty_text">Enregistrez avec l\'étoile les représentations que vous voulez voir. Elles sont réunies ici et vous recevez un rappel avant qu\'elles commencent.</string>
+    <string name="saved_help">Touchez l\'étoile d\'une représentation pour l\'enregistrer. Le rappel arrive sous forme de notification sur le téléphone.</string>
+    <string name="reminder">Rappel</string>
+    <string name="reminder_off">Aucun rappel</string>
+    <string name="reminder_evening">La veille au soir (18 h)</string>
+    <string name="reminder_two_hours">Deux heures avant</string>
+    <string name="reminder_both">La veille au soir et deux heures avant</string>
+    <string name="reminder_tomorrow">Demain</string>
+    <string name="reminder_tomorrow_at">Demain à %1$s</string>
+    <string name="reminder_starts_at">Commence à %1$s · %2$s</string>
+    <string name="reminder_channel">Rappels</string>
+    <string name="notifications_off">Les notifications sont désactivées pour l\'app. Ouvrir les réglages</string>
+    <string name="remove">Retirer</string>
+    <string name="map_none">Aucune représentation localisée sur la carte</string>
+    <string name="map_houses">Maisons d\'opéra sur la carte : %1$d</string>
+    <string name="map_approx">L\'emplacement est approximatif (la ville de %1$s).</string>
+    <string name="about_features">Enregistrez des représentations avec l\'étoile pour recevoir un rappel avant qu\'elles commencent. La carte montre où se trouvent les maisons d\'opéra, et Près de moi affiche les représentations dans un rayon de 50 km. Votre position n\'est utilisée que sur le téléphone et n\'est pas conservée.</string>
+    <string name="about_osm">Données cartographiques : © contributeurs d\'OpenStreetMap (ODbL)</string>
+    <string name="widget_next">Prochaines représentations</string>
+    <string name="widget_saved">Représentations enregistrées</string>
+    <string name="widget_none">Aucune représentation à venir</string>
+    <string name="widget_description">Les prochaines représentations dans le pays de votre choix.</string>
+    <string name="widget_country">Pays</string>
+</resources>

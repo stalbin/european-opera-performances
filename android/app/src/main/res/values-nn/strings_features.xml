@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av gen_strings_features.py; ändra där. -->
+<resources>
+    <string name="tab_list">Framsyningar</string>
+    <string name="tab_map">Kart</string>
+    <string name="tab_saved">Lagra</string>
+    <string name="near_me">Nær meg</string>
+    <string name="locating">Finn posisjon …</string>
+    <string name="location_denied">Appen har ikkje tilgang til posisjonen din. Det kan endrast i innstillingane på telefonen.</string>
+    <string name="within_km">%1$s innanfor %2$d km</string>
+    <string name="save">Lagre og minn meg på</string>
+    <string name="unsave">Fjern frå lagra</string>
+    <string name="saved_upcoming">Komande</string>
+    <string name="saved_past">Tidlegare</string>
+    <string name="saved_clear_past">Tøm</string>
+    <string name="saved_empty_title">Ingen lagra framsyningar</string>
+    <string name="saved_empty_text">Lagre framsyningane du vil sjå med stjerna, så blir dei samla her og du får ei påminning før dei byrjar.</string>
+    <string name="saved_help">Trykk på stjerna på ei framsyning for å lagre ho. Påminninga kjem som eit varsel på telefonen.</string>
+    <string name="reminder">Påminning</string>
+    <string name="reminder_off">Inga påminning</string>
+    <string name="reminder_evening">Kvelden før (kl. 18)</string>
+    <string name="reminder_two_hours">To timar før</string>
+    <string name="reminder_both">Kvelden før og to timar før</string>
+    <string name="reminder_tomorrow">I morgon</string>
+    <string name="reminder_tomorrow_at">I morgon kl. %1$s</string>
+    <string name="reminder_starts_at">Byrjar kl. %1$s · %2$s</string>
+    <string name="reminder_channel">Påminningar</string>
+    <string name="notifications_off">Varsel er slått av for appen. Opne innstillingar</string>
+    <string name="remove">Fjern</string>
+    <string name="map_none">Ingen framsyningar med stad på kartet</string>
+    <string name="map_houses">Operahus på kartet: %1$d</string>
+    <string name="map_approx">Staden er omtrentleg (byen %1$s).</string>
+    <string name="about_features">Lagre framsyningar med stjerna, så får du ei påminning før dei byrjar. Kartet viser kvar operahusa ligg, og Nær meg viser framsyningar innanfor 50 km. Posisjonen din blir berre brukt på telefonen og blir ikkje lagra.</string>
+    <string name="about_osm">Kartdata: © OpenStreetMap-bidragsytarar (ODbL)</string>
+    <string name="widget_next">Neste framsyningar</string>
+    <string name="widget_saved">Lagra framsyningar</string>
+    <string name="widget_none">Ingen komande framsyningar</string>
+    <string name="widget_description">Dei neste framsyningane i eit land du vel.</string>
+    <string name="widget_country">Land</string>
+</resources>

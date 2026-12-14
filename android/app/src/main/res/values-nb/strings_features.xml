@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av gen_strings_features.py; ändra där. -->
+<resources>
+    <string name="tab_list">Forestillinger</string>
+    <string name="tab_map">Kart</string>
+    <string name="tab_saved">Lagrede</string>
+    <string name="near_me">Nær meg</string>
+    <string name="locating">Finner posisjon …</string>
+    <string name="location_denied">Appen har ikke tilgang til posisjonen din. Det kan endres i telefonens innstillinger.</string>
+    <string name="within_km">%1$s innenfor %2$d km</string>
+    <string name="save">Lagre og påminn meg</string>
+    <string name="unsave">Fjern fra lagrede</string>
+    <string name="saved_upcoming">Kommende</string>
+    <string name="saved_past">Tidligere</string>
+    <string name="saved_clear_past">Tøm</string>
+    <string name="saved_empty_title">Ingen lagrede forestillinger</string>
+    <string name="saved_empty_text">Lagre forestillingene du vil se med stjernen, så samles de her og du får en påminnelse før de begynner.</string>
+    <string name="saved_help">Trykk på stjernen på en forestilling for å lagre den. Påminnelsen kommer som et varsel på telefonen.</string>
+    <string name="reminder">Påminnelse</string>
+    <string name="reminder_off">Ingen påminnelse</string>
+    <string name="reminder_evening">Kvelden før (kl. 18)</string>
+    <string name="reminder_two_hours">To timer før</string>
+    <string name="reminder_both">Kvelden før og to timer før</string>
+    <string name="reminder_tomorrow">I morgen</string>
+    <string name="reminder_tomorrow_at">I morgen kl. %1$s</string>
+    <string name="reminder_starts_at">Begynner kl. %1$s · %2$s</string>
+    <string name="reminder_channel">Påminnelser</string>
+    <string name="notifications_off">Varsler er slått av for appen. Åpne innstillinger</string>
+    <string name="remove">Fjern</string>
+    <string name="map_none">Ingen forestillinger med sted på kartet</string>
+    <string name="map_houses">Operahus på kartet: %1$d</string>
+    <string name="map_approx">Stedet er omtrentlig (byen %1$s).</string>
+    <string name="about_features">Lagre forestillinger med stjernen, så får du en påminnelse før de begynner. Kartet viser hvor operahusene ligger, og Nær meg viser forestillinger innenfor 50 km. Posisjonen din brukes bare på telefonen og lagres ikke.</string>
+    <string name="about_osm">Kartdata: © OpenStreetMap-bidragsytere (ODbL)</string>
+    <string name="widget_next">Neste forestillinger</string>
+    <string name="widget_saved">Lagrede forestillinger</string>
+    <string name="widget_none">Ingen kommende forestillinger</string>
+    <string name="widget_description">De neste forestillingene i et land du velger.</string>
+    <string name="widget_country">Land</string>
+</resources>

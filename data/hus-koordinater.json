@@ -1,0 +1,505 @@
+{
+ "aalto-essen": {
+  "lat": 51.4426,
+  "lon": 7.0116
+ },
+ "abao-bilbao": {
+  "lat": 43.26726,
+  "lon": -2.94346
+ },
+ "arena-di-verona": {
+  "lat": 45.439,
+  "lon": 10.9944
+ },
+ "bayerische-staatsoper": {
+  "lat": 48.13962,
+  "lon": 11.57951
+ },
+ "bayreuther-festspiele": {
+  "lat": 49.9597,
+  "lon": 11.5794
+ },
+ "bergen-nasjonale-opera": {
+  "lat": 60.3886,
+  "lon": 5.3283
+ },
+ "bolshoi": {
+  "lat": 55.76013,
+  "lon": 37.61861
+ },
+ "bolshoi-belarus": {
+  "lat": 53.9105,
+  "lon": 27.5617
+ },
+ "bregenzer-festspiele": {
+  "lat": 47.505,
+  "lon": 9.7376
+ },
+ "budapesti-operettszinhaz": {
+  "lat": 47.5042,
+  "lon": 19.06056
+ },
+ "capitole-toulouse": {
+  "lat": 43.6045,
+  "lon": 1.4437
+ },
+ "carlo-felice": {
+  "lat": 44.40815,
+  "lon": 8.9349
+ },
+ "den-andra-operan": {
+  "approx": true,
+  "lat": 59.32512,
+  "lon": 18.07109
+ },
+ "den-norske-opera": {
+  "lat": 59.9075,
+  "lon": 10.7531
+ },
+ "deutsche-oper-am-rhein": {
+  "lat": 51.22743,
+  "lon": 6.7775
+ },
+ "deutsche-oper-berlin": {
+  "lat": 52.51214,
+  "lon": 13.30838
+ },
+ "dob-ankara": {
+  "lat": 39.93549,
+  "lon": 32.85321
+ },
+ "dob-istanbul": {
+  "lat": 41.0373,
+  "lon": 28.9867
+ },
+ "english-national-opera": {
+  "lat": 51.54612,
+  "lon": -0.1904
+ },
+ "festival-aix": {
+  "lat": 43.52664,
+  "lon": 5.44598
+ },
+ "folkoperan": {
+  "lat": 59.31847,
+  "lon": 18.05825
+ },
+ "glyndebourne": {
+  "lat": 50.87776,
+  "lon": 0.06354
+ },
+ "goteborgsoperan": {
+  "lat": 57.71069,
+  "lon": 11.96326
+ },
+ "grand-theatre-geneve": {
+  "lat": 46.20183,
+  "lon": 6.14258
+ },
+ "grand-theatre-luxembourg": {
+  "lat": 49.61779,
+  "lon": 6.12781
+ },
+ "greek-national-opera": {
+  "lat": 37.9406,
+  "lon": 23.6918
+ },
+ "helikon-opera": {
+  "lat": 55.75678,
+  "lon": 37.60068
+ },
+ "hnk-zagreb": {
+  "lat": 45.80946,
+  "lon": 15.97003
+ },
+ "irish-national-opera": {
+  "approx": true,
+  "lat": 53.34938,
+  "lon": -6.26056
+ },
+ "islenska-operan": {
+  "lat": 64.1504,
+  "lon": -21.9325
+ },
+ "jyske-opera": {
+  "lat": 56.15226,
+  "lon": 10.17633
+ },
+ "kgl-teater": {
+  "lat": 55.67903,
+  "lon": 12.58643
+ },
+ "komische-oper-berlin": {
+  "lat": 52.51566,
+  "lon": 13.38699
+ },
+ "kungliga-operan": {
+  "lat": 59.32964,
+  "lon": 18.06996
+ },
+ "la-fenice": {
+  "lat": 45.43371,
+  "lon": 12.33386
+ },
+ "la-monnaie": {
+  "lat": 50.8496,
+  "lon": 4.35424
+ },
+ "landestheater-linz": {
+  "lat": 48.2985,
+  "lon": 14.2915
+ },
+ "latvijas-nacionala-opera": {
+  "lat": 56.94933,
+  "lon": 24.11437
+ },
+ "les-arts": {
+  "lat": 39.45803,
+  "lon": -0.35591
+ },
+ "liceu": {
+  "lat": 41.38024,
+  "lon": 2.1734
+ },
+ "lnobt": {
+  "lat": 54.68941,
+  "lon": 25.27824
+ },
+ "maggio-fiorentino": {
+  "lat": 43.77888,
+  "lon": 11.23487
+ },
+ "magyar-allami-operahaz": {
+  "lat": 47.50287,
+  "lon": 19.05816
+ },
+ "malmo-opera": {
+  "lat": 55.59613,
+  "lon": 12.99637
+ },
+ "mariinsky": {
+  "lat": 59.92539,
+  "lon": 30.29584
+ },
+ "mikhailovsky": {
+  "lat": 59.93793,
+  "lon": 30.32906
+ },
+ "narodni-divadlo": {
+  "lat": 50.0811,
+  "lon": 14.4134
+ },
+ "narodno-pozoriste-beograd": {
+  "lat": 44.81701,
+  "lon": 20.461
+ },
+ "nationale-opera-ballet": {
+  "lat": 52.36756,
+  "lon": 4.90129
+ },
+ "nationaltheater-mannheim": {
+  "lat": 49.48832,
+  "lon": 8.47772
+ },
+ "nd-brno": {
+  "lat": 49.1965,
+  "lon": 16.61276
+ },
+ "norrlandsoperan": {
+  "lat": 63.82801,
+  "lon": 20.26896
+ },
+ "novat": {
+  "lat": 55.031,
+  "lon": 82.9235
+ },
+ "novaya-opera": {
+  "lat": 55.7716,
+  "lon": 37.60846
+ },
+ "oper-frankfurt": {
+  "lat": 50.10833,
+  "lon": 8.67369
+ },
+ "oper-graz": {
+  "lat": 47.069,
+  "lon": 15.4457
+ },
+ "oper-koeln": {
+  "lat": 50.94532,
+  "lon": 6.97378
+ },
+ "oper-leipzig": {
+  "lat": 51.34052,
+  "lon": 12.38146
+ },
+ "opera-ballet-vlaanderen": {
+  "lat": 51.2173,
+  "lon": 4.413
+ },
+ "opera-baltycka": {
+  "lat": 54.37264,
+  "lon": 18.62515
+ },
+ "opera-bordeaux": {
+  "lat": 44.8425,
+  "lon": -0.5743
+ },
+ "opera-chisinau": {
+  "lat": 47.02789,
+  "lon": 28.83022
+ },
+ "opera-cluj": {
+  "lat": 46.7697,
+  "lon": 23.597
+ },
+ "opera-comique": {
+  "lat": 48.87112,
+  "lon": 2.33785
+ },
+ "opera-de-lille": {
+  "lat": 50.63772,
+  "lon": 3.06532
+ },
+ "opera-de-lyon": {
+  "lat": 45.76782,
+  "lon": 4.8366
+ },
+ "opera-de-marseille": {
+  "lat": 43.29335,
+  "lon": 5.37588
+ },
+ "opera-de-paris": {
+  "lat": 48.87112,
+  "lon": 2.33785
+ },
+ "opera-di-roma": {
+  "lat": 41.90093,
+  "lon": 12.49547
+ },
+ "opera-du-rhin": {
+  "lat": 48.586,
+  "lon": 7.7502
+ },
+ "opera-fo": {
+  "approx": true,
+  "lat": 62.01014,
+  "lon": -6.77157
+ },
+ "opera-krakowska": {
+  "lat": 50.06593,
+  "lon": 19.95619
+ },
+ "opera-kyiv": {
+  "lat": 50.44673,
+  "lon": 30.51241
+ },
+ "opera-liege": {
+  "lat": 50.64329,
+  "lon": 5.57029
+ },
+ "opera-lviv": {
+  "lat": 49.8441,
+  "lon": 24.0263
+ },
+ "opera-nationala-bucuresti": {
+  "lat": 44.43605,
+  "lon": 26.07976
+ },
+ "opera-nice": {
+  "lat": 43.6959,
+  "lon": 7.27088
+ },
+ "opera-nordfjord": {
+  "approx": true,
+  "lat": 61.90768,
+  "lon": 5.98914
+ },
+ "opera-north": {
+  "lat": 53.79111,
+  "lon": -1.566
+ },
+ "opera-odesa": {
+  "lat": 46.48543,
+  "lon": 30.74117
+ },
+ "opera-wroclawska": {
+  "lat": 51.1057,
+  "lon": 17.03061
+ },
+ "opernhaus-zuerich": {
+  "lat": 47.38916,
+  "lon": 8.51876
+ },
+ "oulun-ooppera": {
+  "approx": true,
+  "lat": 65.01179,
+  "lon": 25.4702
+ },
+ "rahvusooper-estonia": {
+  "lat": 59.43451,
+  "lon": 24.75037
+ },
+ "rossini-opera-festival": {
+  "lat": 43.9105,
+  "lon": 12.9128
+ },
+ "royal-opera-house": {
+  "lat": 51.51287,
+  "lon": -0.12256
+ },
+ "salzburger-festspiele": {
+  "lat": 47.79835,
+  "lon": 13.04225
+ },
+ "sao-carlos": {
+  "lat": 38.70941,
+  "lon": -9.14171
+ },
+ "savonlinna": {
+  "lat": 61.86431,
+  "lon": 28.89807
+ },
+ "scottish-opera": {
+  "lat": 55.86434,
+  "lon": -4.26863
+ },
+ "semperoper": {
+  "lat": 51.05454,
+  "lon": 13.73523
+ },
+ "snd-bratislava": {
+  "lat": 48.14136,
+  "lon": 17.1235
+ },
+ "sng-ljubljana": {
+  "lat": 46.05269,
+  "lon": 14.50041
+ },
+ "sofia-opera": {
+  "lat": 42.59692,
+  "lon": 23.41096
+ },
+ "staatsoper-berlin": {
+  "lat": 52.5167,
+  "lon": 13.39474
+ },
+ "staatsoper-hamburg": {
+  "lat": 53.55667,
+  "lon": 9.98893
+ },
+ "staatsoper-hannover": {
+  "lat": 52.37337,
+  "lon": 9.7409
+ },
+ "staatsoper-stuttgart": {
+  "lat": 48.7809,
+  "lon": 9.1856
+ },
+ "staatstheater-gaertnerplatz": {
+  "lat": 48.13108,
+  "lon": 11.57551
+ },
+ "staatstheater-nuernberg": {
+  "lat": 49.44657,
+  "lon": 11.07587
+ },
+ "stanislavsky": {
+  "lat": 55.7652,
+  "lon": 37.61
+ },
+ "suomen-kansallisooppera": {
+  "lat": 60.18153,
+  "lon": 24.9298
+ },
+ "tampereen-ooppera": {
+  "approx": true,
+  "lat": 61.4978,
+  "lon": 23.76163
+ },
+ "tatar-opera": {
+  "lat": 55.792,
+  "lon": 49.115
+ },
+ "teatr-wielki": {
+  "lat": 52.24363,
+  "lon": 21.01035
+ },
+ "teatro-alla-scala": {
+  "lat": 45.4676,
+  "lon": 9.18911
+ },
+ "teatro-comunale-bologna": {
+  "lat": 44.49649,
+  "lon": 11.35059
+ },
+ "teatro-maestranza": {
+  "lat": 37.38407,
+  "lon": -5.99667
+ },
+ "teatro-massimo": {
+  "lat": 38.12017,
+  "lon": 13.35715
+ },
+ "teatro-real": {
+  "lat": 40.41822,
+  "lon": -3.71058
+ },
+ "teatro-regio-torino": {
+  "lat": 45.07059,
+  "lon": 7.68796
+ },
+ "teatro-san-carlo": {
+  "lat": 40.83737,
+  "lon": 14.24981
+ },
+ "teatro-zarzuela": {
+  "lat": 40.41726,
+  "lon": -3.69719
+ },
+ "theater-an-der-wien": {
+  "lat": 48.19978,
+  "lon": 16.36386
+ },
+ "theater-basel": {
+  "lat": 47.55274,
+  "lon": 7.59015
+ },
+ "theatre-champs-elysees": {
+  "lat": 48.86582,
+  "lon": 2.3029
+ },
+ "tjodpallur-opera": {
+  "approx": true,
+  "lat": 62.01014,
+  "lon": -6.77157
+ },
+ "tso": {
+  "lat": 63.4335,
+  "lon": 10.399
+ },
+ "ural-opera": {
+  "lat": 56.8386,
+  "lon": 60.616
+ },
+ "volksoper-wien": {
+  "lat": 48.22467,
+  "lon": 16.35024
+ },
+ "welsh-national-opera": {
+  "lat": 51.465,
+  "lon": -3.1631
+ },
+ "wermland-opera": {
+  "lat": 59.38206,
+  "lon": 13.4972
+ },
+ "wexford-festival-opera": {
+  "lat": 52.3382,
+  "lon": -6.4622
+ },
+ "wiener-staatsoper": {
+  "lat": 48.20329,
+  "lon": 16.36919
+ }
+}

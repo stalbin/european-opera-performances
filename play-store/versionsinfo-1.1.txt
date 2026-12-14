@@ -1,0 +1,18 @@
+Versionsinformation för version 1.1 (Google Play → Produktionsversion → Nyheter i den här versionen).
+Under 500 tecken per språk. Språk utan egen text får den engelska.
+
+<en-GB>
+New in this version:
+• Map tab with all the opera houses
+• Near me: performances within 50 km (your location stays on the phone)
+• Save performances with the star and get a reminder the evening before or two hours before
+• Home screen widget with your saved performances or the next ones at your chosen opera houses
+</en-GB>
+
+<sv-SE>
+Nytt i den här versionen:
+• Fliken Karta med alla operahus
+• Nära mig: föreställningar inom 50 km (positionen stannar i telefonen)
+• Spara föreställningar med stjärnan och få en påminnelse kvällen före eller två timmar före
+• Widget för hemskärmen med dina sparade föreställningar eller de närmaste på de operahus du valt
+</sv-SE>
