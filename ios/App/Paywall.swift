@@ -137,7 +137,7 @@ struct RootView: View {
                 Button(L("welcome_ok"), role: .cancel) {}
             }
         } message: {
-            Text(L("welcome_text") + " " + L("trial_lock_note") + "\n\n" + (shop.shownPrice.map { L("welcome_price", $0) } ?? L("welcome_price_approx")))
+            Text(welcomeMessage)
         }
         .background {
             Color.clear.alert(L("trial_title"), isPresented: $showReminder) {
@@ -184,6 +184,18 @@ struct RootView: View {
                 model.error = nil
             }
         }
+    }
+
+    /// Välkomstrutans text: provperioden, vad som låses och priset.
+    private var welcomeMessage: String {
+        let price: String
+        if let p = shop.shownPrice {
+            price = L("welcome_price", p)
+        } else {
+            price = L("welcome_price_approx")
+        }
+        let parts: [String] = [L("welcome_text"), " ", L("trial_lock_note"), "\n\n", price]
+        return parts.joined()
     }
 
     private var reminderText: String {
