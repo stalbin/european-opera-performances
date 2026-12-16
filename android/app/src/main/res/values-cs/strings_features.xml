@@ -30,11 +30,12 @@
     <string name="map_none">Žádná představení s místem na mapě</string>
     <string name="map_houses">Operní domy na mapě: %1$d</string>
     <string name="map_approx">Místo je přibližné (město %1$s).</string>
-    <string name="about_features">Ukládejte představení hvězdičkou a před jejich začátkem dostanete připomínku. Mapa ukazuje, kde jsou operní domy, a V okolí zobrazí představení do 50 km. Vaše poloha se používá jen v telefonu a neukládá se.</string>
+    <string name="about_features">Ukládejte představení hvězdičkou a před jejich začátkem dostanete připomínku. Mapa ukazuje, kde jsou operní domy, a V okolí a widget zobrazí představení do 50 km. Vaše poloha se používá a ukládá jen v telefonu a nikam se neodesílá.</string>
     <string name="about_osm">Mapová data: © přispěvatelé OpenStreetMap (ODbL)</string>
     <string name="widget_next">Nejbližší představení</string>
     <string name="widget_saved">Uložená představení</string>
     <string name="widget_none">Žádná nadcházející představení</string>
-    <string name="widget_description">Nejbližší představení v zemi, kterou si vyberete.</string>
+    <string name="widget_description">Představení do 50 km od místa, kde jste, jinak v zemi, kterou si vyberete.</string>
     <string name="widget_country">Země</string>
+    <string name="widget_near">Představení ve vašem okolí</string>
 </resources>

@@ -30,11 +30,12 @@
     <string name="map_none">Brak spektakli z lokalizacją na mapie</string>
     <string name="map_houses">Teatry operowe na mapie: %1$d</string>
     <string name="map_approx">Lokalizacja jest przybliżona (miasto %1$s).</string>
-    <string name="about_features">Zapisuj spektakle gwiazdką, a przed ich rozpoczęciem dostaniesz przypomnienie. Mapa pokazuje, gdzie są teatry operowe, a W pobliżu pokazuje spektakle w promieniu 50 km. Twoja lokalizacja jest używana tylko w telefonie i nie jest zapisywana.</string>
+    <string name="about_features">Zapisuj spektakle gwiazdką, a przed ich rozpoczęciem dostaniesz przypomnienie. Mapa pokazuje, gdzie są teatry operowe, a W pobliżu i widżet pokazują spektakle w promieniu 50 km. Twoja lokalizacja jest używana i przechowywana tylko w telefonie i nigdy nie jest nigdzie wysyłana.</string>
     <string name="about_osm">Dane mapy: © współtwórcy OpenStreetMap (ODbL)</string>
     <string name="widget_next">Najbliższe spektakle</string>
     <string name="widget_saved">Zapisane spektakle</string>
     <string name="widget_none">Brak nadchodzących spektakli</string>
-    <string name="widget_description">Najbliższe spektakle w wybranym kraju.</string>
+    <string name="widget_description">Spektakle w promieniu 50 km od miejsca, w którym jesteś, a w przeciwnym razie w wybranym kraju.</string>
     <string name="widget_country">Kraj</string>
+    <string name="widget_near">Spektakle w pobliżu</string>
 </resources>

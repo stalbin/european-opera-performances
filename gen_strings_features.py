@@ -288,6 +288,72 @@ T = {
        "Seçtiğiniz ülkedeki sıradaki gösteriler.", "Ülke"),
 }
 
+# Widgeten följer med: rubrik när den visar föreställningar nära telefonen, beskrivning i widgetgalleriet (iPhone) och
+# texten under Om appen (positionen används och sparas bara i telefonen). Ersätter motsvarande texter ovan.
+WIDGET_LOC = {
+ "en": ("Performances near you",
+        "Save performances with the star and you get a reminder before they start. The map shows where the opera houses are, and Near me and the widget show performances within 50 km. Your location is used and kept only on the phone and is never sent anywhere.",
+        "Performances within 50 km of where you are, otherwise in a country you choose."),
+ "sv": ("Föreställningar nära dig",
+        "Spara föreställningar med stjärnan så får du en påminnelse innan de börjar. Kartan visar var operahusen ligger, och Nära mig och widgeten visar föreställningar inom 50 km. Din position används och sparas bara i telefonen och skickas aldrig någonstans.",
+        "Föreställningarna inom 50 km från där du är, annars i ett land du väljer."),
+ "da": ("Forestillinger nær dig",
+        "Gem forestillinger med stjernen, så får du en påmindelse, før de begynder. Kortet viser, hvor operahusene ligger, og Nær mig og widgetten viser forestillinger inden for 50 km. Din position bruges og gemmes kun på telefonen og sendes aldrig nogen steder hen.",
+        "Forestillingerne inden for 50 km fra, hvor du er, ellers i et land, du vælger."),
+ "nb": ("Forestillinger nær deg",
+        "Lagre forestillinger med stjernen, så får du en påminnelse før de begynner. Kartet viser hvor operahusene ligger, og Nær meg og widgeten viser forestillinger innenfor 50 km. Posisjonen din brukes og lagres bare på telefonen og sendes aldri noe sted.",
+        "Forestillingene innenfor 50 km fra der du er, ellers i et land du velger."),
+ "nn": ("Framsyningar nær deg",
+        "Lagre framsyningar med stjerna, så får du ei påminning før dei byrjar. Kartet viser kvar operahusa ligg, og Nær meg og widgeten viser framsyningar innanfor 50 km. Posisjonen din blir brukt og lagra berre på telefonen og blir aldri send nokon stad.",
+        "Framsyningane innanfor 50 km frå der du er, elles i eit land du vel."),
+ "fi": ("Esitykset lähelläsi",
+        "Tallenna esityksiä tähdellä, niin saat muistutuksen ennen niiden alkua. Kartta näyttää, missä oopperatalot ovat, ja Lähelläni sekä widget näyttävät esitykset 50 km:n säteellä. Sijaintiasi käytetään ja säilytetään vain puhelimessa, eikä sitä lähetetä minnekään.",
+        "Esitykset 50 km:n säteellä sijainnistasi, muuten valitsemassasi maassa."),
+ "is": ("Sýningar nálægt þér",
+        "Vistaðu sýningar með stjörnunni og þú færð áminningu áður en þær hefjast. Kortið sýnir hvar óperuhúsin eru, og Nálægt mér og græjan sýna sýningar í innan við 50 km fjarlægð. Staðsetningin þín er aðeins notuð og geymd í símanum og aldrei send neitt.",
+        "Sýningar í innan við 50 km frá þér, annars í landi sem þú velur."),
+ "de": ("Vorstellungen in Ihrer Nähe",
+        "Speichern Sie Vorstellungen mit dem Stern, dann erhalten Sie eine Erinnerung, bevor sie beginnen. Die Karte zeigt, wo die Opernhäuser liegen, und In meiner Nähe und das Widget zeigen Vorstellungen im Umkreis von 50 km. Ihr Standort wird nur auf dem Telefon verwendet und gespeichert und nie irgendwohin gesendet.",
+        "Vorstellungen im Umkreis von 50 km um Ihren Standort, sonst in einem Land Ihrer Wahl."),
+ "fr": ("Représentations près de vous",
+        "Enregistrez des représentations avec l'étoile pour recevoir un rappel avant qu'elles commencent. La carte montre où se trouvent les maisons d'opéra, et Près de moi et le widget affichent les représentations à moins de 50 km. Votre position est utilisée et conservée uniquement sur le téléphone et n'est jamais envoyée.",
+        "Les représentations à moins de 50 km de vous, sinon dans le pays de votre choix."),
+ "it": ("Spettacoli vicino a te",
+        "Salva gli spettacoli con la stella e ricevi un promemoria prima che inizino. La mappa mostra dove si trovano i teatri d'opera, e Vicino a me e il widget mostrano gli spettacoli entro 50 km. La tua posizione viene usata e conservata solo sul telefono e non viene mai inviata.",
+        "Gli spettacoli entro 50 km da dove sei, altrimenti in un paese a tua scelta."),
+ "es": ("Funciones cerca de ti",
+        "Guarda funciones con la estrella y recibirás un recordatorio antes de que empiecen. El mapa muestra dónde están los teatros de ópera, y Cerca de mí y el widget muestran las funciones a menos de 50 km. Tu ubicación solo se usa y se guarda en el teléfono y nunca se envía.",
+        "Las funciones a menos de 50 km de donde estás, si no, en el país que elijas."),
+ "pt": ("Espetáculos perto de si",
+        "Guarde espetáculos com a estrela e receba um lembrete antes de começarem. O mapa mostra onde ficam os teatros de ópera, e Perto de mim e o widget mostram os espetáculos num raio de 50 km. A sua localização só é usada e guardada no telemóvel e nunca é enviada.",
+        "Os espetáculos num raio de 50 km de onde está, senão no país que escolher."),
+ "nl": ("Voorstellingen bij jou in de buurt",
+        "Bewaar voorstellingen met de ster en je krijgt een herinnering voordat ze beginnen. De kaart laat zien waar de operahuizen liggen, en In de buurt en de widget tonen voorstellingen binnen 50 km. Je locatie wordt alleen op de telefoon gebruikt en bewaard en nooit verstuurd.",
+        "Voorstellingen binnen 50 km van waar je bent, anders in een land naar keuze."),
+ "pl": ("Spektakle w pobliżu",
+        "Zapisuj spektakle gwiazdką, a przed ich rozpoczęciem dostaniesz przypomnienie. Mapa pokazuje, gdzie są teatry operowe, a W pobliżu i widżet pokazują spektakle w promieniu 50 km. Twoja lokalizacja jest używana i przechowywana tylko w telefonie i nigdy nie jest nigdzie wysyłana.",
+        "Spektakle w promieniu 50 km od miejsca, w którym jesteś, a w przeciwnym razie w wybranym kraju."),
+ "cs": ("Představení ve vašem okolí",
+        "Ukládejte představení hvězdičkou a před jejich začátkem dostanete připomínku. Mapa ukazuje, kde jsou operní domy, a V okolí a widget zobrazí představení do 50 km. Vaše poloha se používá a ukládá jen v telefonu a nikam se neodesílá.",
+        "Představení do 50 km od místa, kde jste, jinak v zemi, kterou si vyberete."),
+ "hu": ("Előadások a közeledben",
+        "Mentse az előadásokat csillaggal, és kezdés előtt emlékeztetőt kap. A térkép megmutatja, hol vannak az operaházak, A közelemben és a widget pedig az 50 km-en belüli előadásokat mutatja. A helyzetét csak a telefon használja és tárolja, és soha nem küldi el sehová.",
+        "Az 50 km-en belüli előadások, egyébként a választott ország előadásai."),
+ "ru": ("Спектакли рядом с вами",
+        "Сохраняйте спектакли звёздочкой, и перед началом вы получите напоминание. Карта показывает, где находятся оперные театры, а «Рядом со мной» и виджет – спектакли в радиусе 50 км. Ваше местоположение используется и хранится только в телефоне и никуда не отправляется.",
+        "Спектакли в радиусе 50 км от вас, иначе – в выбранной стране."),
+ "tr": ("Yakınınızdaki gösteriler",
+        "Gösterileri yıldızla kaydedin, başlamadan önce hatırlatma alın. Harita opera binalarının yerini gösterir; Yakınımda ve widget 50 km içindeki gösterileri listeler. Konumunuz yalnızca telefonda kullanılır ve saklanır, hiçbir yere gönderilmez.",
+        "Bulunduğunuz yere 50 km mesafedeki gösteriler, yoksa seçtiğiniz ülkedekiler."),
+}
+assert set(WIDGET_LOC) == set(T)
+KEYS = KEYS + ["widget_near"]
+for _l, (_near, _about, _desc) in WIDGET_LOC.items():
+    _v = list(T[_l])
+    _v[KEYS.index("about_features")] = _about
+    _v[KEYS.index("widget_description")] = _desc
+    T[_l] = tuple(_v) + (_near,)
+
 FOLDERS = {"en": "values", "sv": "values-sv", "da": "values-da", "nb": "values-nb", "nn": "values-nn", "no": "values-no",
            "fi": "values-fi", "is": "values-is", "de": "values-de", "fr": "values-fr", "it": "values-it", "es": "values-es",
            "pt": "values-pt", "nl": "values-nl", "pl": "values-pl", "cs": "values-cs", "hu": "values-hu", "ru": "values-ru",

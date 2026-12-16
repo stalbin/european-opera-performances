@@ -30,11 +30,12 @@
     <string name="map_none">Nincs helyszínnel rendelkező előadás a térképen</string>
     <string name="map_houses">Operaházak a térképen: %1$d</string>
     <string name="map_approx">A helyszín hozzávetőleges (%1$s városa).</string>
-    <string name="about_features">Mentse az előadásokat csillaggal, és kezdés előtt emlékeztetőt kap. A térkép megmutatja, hol vannak az operaházak, A közelemben pedig az 50 km-en belüli előadásokat mutatja. A tartózkodási helyét csak a telefon használja, és nem tárolja.</string>
+    <string name="about_features">Mentse az előadásokat csillaggal, és kezdés előtt emlékeztetőt kap. A térkép megmutatja, hol vannak az operaházak, A közelemben és a widget pedig az 50 km-en belüli előadásokat mutatja. A helyzetét csak a telefon használja és tárolja, és soha nem küldi el sehová.</string>
     <string name="about_osm">Térképadatok: © OpenStreetMap közreműködői (ODbL)</string>
     <string name="widget_next">Következő előadások</string>
     <string name="widget_saved">Mentett előadások</string>
     <string name="widget_none">Nincsenek közelgő előadások</string>
-    <string name="widget_description">A következő előadások a választott országban.</string>
+    <string name="widget_description">Az 50 km-en belüli előadások, egyébként a választott ország előadásai.</string>
     <string name="widget_country">Ország</string>
+    <string name="widget_near">Előadások a közeledben</string>
 </resources>

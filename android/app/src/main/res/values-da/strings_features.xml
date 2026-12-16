@@ -30,11 +30,12 @@
     <string name="map_none">Ingen forestillinger med sted på kortet</string>
     <string name="map_houses">Operahuse på kortet: %1$d</string>
     <string name="map_approx">Stedet er omtrentligt (byen %1$s).</string>
-    <string name="about_features">Gem forestillinger med stjernen, så får du en påmindelse, før de begynder. Kortet viser, hvor operahusene ligger, og Nær mig viser forestillinger inden for 50 km. Din position bruges kun på telefonen og gemmes ikke.</string>
+    <string name="about_features">Gem forestillinger med stjernen, så får du en påmindelse, før de begynder. Kortet viser, hvor operahusene ligger, og Nær mig og widgetten viser forestillinger inden for 50 km. Din position bruges og gemmes kun på telefonen og sendes aldrig nogen steder hen.</string>
     <string name="about_osm">Kortdata: © OpenStreetMap-bidragydere (ODbL)</string>
     <string name="widget_next">Næste forestillinger</string>
     <string name="widget_saved">Gemte forestillinger</string>
     <string name="widget_none">Ingen kommende forestillinger</string>
-    <string name="widget_description">De næste forestillinger i et land, du vælger.</string>
+    <string name="widget_description">Forestillingerne inden for 50 km fra, hvor du er, ellers i et land, du vælger.</string>
     <string name="widget_country">Land</string>
+    <string name="widget_near">Forestillinger nær dig</string>
 </resources>

@@ -30,11 +30,12 @@
     <string name="map_none">Keine Vorstellungen mit Ort auf der Karte</string>
     <string name="map_houses">Opernhäuser auf der Karte: %1$d</string>
     <string name="map_approx">Der Ort ist ungefähr (die Stadt %1$s).</string>
-    <string name="about_features">Speichern Sie Vorstellungen mit dem Stern, dann erhalten Sie eine Erinnerung, bevor sie beginnen. Die Karte zeigt, wo die Opernhäuser liegen, und In meiner Nähe zeigt Vorstellungen im Umkreis von 50 km. Ihr Standort wird nur auf dem Telefon verwendet und nicht gespeichert.</string>
+    <string name="about_features">Speichern Sie Vorstellungen mit dem Stern, dann erhalten Sie eine Erinnerung, bevor sie beginnen. Die Karte zeigt, wo die Opernhäuser liegen, und In meiner Nähe und das Widget zeigen Vorstellungen im Umkreis von 50 km. Ihr Standort wird nur auf dem Telefon verwendet und gespeichert und nie irgendwohin gesendet.</string>
     <string name="about_osm">Kartendaten: © OpenStreetMap-Mitwirkende (ODbL)</string>
     <string name="widget_next">Nächste Vorstellungen</string>
     <string name="widget_saved">Gespeicherte Vorstellungen</string>
     <string name="widget_none">Keine kommenden Vorstellungen</string>
-    <string name="widget_description">Die nächsten Vorstellungen in einem Land Ihrer Wahl.</string>
+    <string name="widget_description">Vorstellungen im Umkreis von 50 km um Ihren Standort, sonst in einem Land Ihrer Wahl.</string>
     <string name="widget_country">Land</string>
+    <string name="widget_near">Vorstellungen in Ihrer Nähe</string>
 </resources>

@@ -30,11 +30,12 @@
     <string name="map_none">Nenhum espetáculo com local no mapa</string>
     <string name="map_houses">Teatros de ópera no mapa: %1$d</string>
     <string name="map_approx">O local é aproximado (a cidade de %1$s).</string>
-    <string name="about_features">Guarde espetáculos com a estrela e receba um lembrete antes de começarem. O mapa mostra onde ficam os teatros de ópera e Perto de mim mostra os espetáculos num raio de 50 km. A sua localização só é usada no telemóvel e não é guardada.</string>
+    <string name="about_features">Guarde espetáculos com a estrela e receba um lembrete antes de começarem. O mapa mostra onde ficam os teatros de ópera, e Perto de mim e o widget mostram os espetáculos num raio de 50 km. A sua localização só é usada e guardada no telemóvel e nunca é enviada.</string>
     <string name="about_osm">Dados do mapa: © contribuidores do OpenStreetMap (ODbL)</string>
     <string name="widget_next">Próximos espetáculos</string>
     <string name="widget_saved">Espetáculos guardados</string>
     <string name="widget_none">Nenhum espetáculo próximo</string>
-    <string name="widget_description">Os próximos espetáculos no país que escolher.</string>
+    <string name="widget_description">Os espetáculos num raio de 50 km de onde está, senão no país que escolher.</string>
     <string name="widget_country">País</string>
+    <string name="widget_near">Espetáculos perto de si</string>
 </resources>

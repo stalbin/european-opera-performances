@@ -30,11 +30,12 @@
     <string name="map_none">No performances with a location on the map</string>
     <string name="map_houses">Opera houses on the map: %1$d</string>
     <string name="map_approx">The location is approximate (the city of %1$s).</string>
-    <string name="about_features">Save performances with the star and you get a reminder before they start. The map shows where the opera houses are, and Near me shows performances within 50 km. Your location is used only on the phone and is not stored.</string>
+    <string name="about_features">Save performances with the star and you get a reminder before they start. The map shows where the opera houses are, and Near me and the widget show performances within 50 km. Your location is used and kept only on the phone and is never sent anywhere.</string>
     <string name="about_osm">Map data: © OpenStreetMap contributors (ODbL)</string>
     <string name="widget_next">Next performances</string>
     <string name="widget_saved">Saved performances</string>
     <string name="widget_none">No upcoming performances</string>
-    <string name="widget_description">The next performances in a country you choose.</string>
+    <string name="widget_description">Performances within 50 km of where you are, otherwise in a country you choose.</string>
     <string name="widget_country">Country</string>
+    <string name="widget_near">Performances near you</string>
 </resources>

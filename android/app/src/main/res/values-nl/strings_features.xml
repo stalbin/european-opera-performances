@@ -30,11 +30,12 @@
     <string name="map_none">Geen voorstellingen met locatie op de kaart</string>
     <string name="map_houses">Operahuizen op de kaart: %1$d</string>
     <string name="map_approx">De locatie is bij benadering (de stad %1$s).</string>
-    <string name="about_features">Bewaar voorstellingen met de ster en je krijgt een herinnering voordat ze beginnen. De kaart laat zien waar de operahuizen liggen, en In de buurt toont voorstellingen binnen 50 km. Je locatie wordt alleen op de telefoon gebruikt en niet bewaard.</string>
+    <string name="about_features">Bewaar voorstellingen met de ster en je krijgt een herinnering voordat ze beginnen. De kaart laat zien waar de operahuizen liggen, en In de buurt en de widget tonen voorstellingen binnen 50 km. Je locatie wordt alleen op de telefoon gebruikt en bewaard en nooit verstuurd.</string>
     <string name="about_osm">Kaartgegevens: © OpenStreetMap-bijdragers (ODbL)</string>
     <string name="widget_next">Volgende voorstellingen</string>
     <string name="widget_saved">Bewaarde voorstellingen</string>
     <string name="widget_none">Geen komende voorstellingen</string>
-    <string name="widget_description">De volgende voorstellingen in een land naar keuze.</string>
+    <string name="widget_description">Voorstellingen binnen 50 km van waar je bent, anders in een land naar keuze.</string>
     <string name="widget_country">Land</string>
+    <string name="widget_near">Voorstellingen bij jou in de buurt</string>
 </resources>

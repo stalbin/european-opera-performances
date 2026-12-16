@@ -30,11 +30,12 @@
     <string name="map_none">Engar sýningar með staðsetningu á kortinu</string>
     <string name="map_houses">Óperuhús á kortinu: %1$d</string>
     <string name="map_approx">Staðsetningin er áætluð (borgin %1$s).</string>
-    <string name="about_features">Vistaðu sýningar með stjörnunni og þú færð áminningu áður en þær hefjast. Kortið sýnir hvar óperuhúsin eru og Nálægt mér sýnir sýningar innan 50 km. Staðsetning þín er aðeins notuð í símanum og er ekki vistuð.</string>
+    <string name="about_features">Vistaðu sýningar með stjörnunni og þú færð áminningu áður en þær hefjast. Kortið sýnir hvar óperuhúsin eru, og Nálægt mér og græjan sýna sýningar í innan við 50 km fjarlægð. Staðsetningin þín er aðeins notuð og geymd í símanum og aldrei send neitt.</string>
     <string name="about_osm">Kortagögn: © höfundar OpenStreetMap (ODbL)</string>
     <string name="widget_next">Næstu sýningar</string>
     <string name="widget_saved">Vistaðar sýningar</string>
     <string name="widget_none">Engar sýningar framundan</string>
-    <string name="widget_description">Næstu sýningar í landi sem þú velur.</string>
+    <string name="widget_description">Sýningar í innan við 50 km frá þér, annars í landi sem þú velur.</string>
     <string name="widget_country">Land</string>
+    <string name="widget_near">Sýningar nálægt þér</string>
 </resources>

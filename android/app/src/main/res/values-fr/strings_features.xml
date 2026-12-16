@@ -30,11 +30,12 @@
     <string name="map_none">Aucune représentation localisée sur la carte</string>
     <string name="map_houses">Maisons d\'opéra sur la carte : %1$d</string>
     <string name="map_approx">L\'emplacement est approximatif (la ville de %1$s).</string>
-    <string name="about_features">Enregistrez des représentations avec l\'étoile pour recevoir un rappel avant qu\'elles commencent. La carte montre où se trouvent les maisons d\'opéra, et Près de moi affiche les représentations dans un rayon de 50 km. Votre position n\'est utilisée que sur le téléphone et n\'est pas conservée.</string>
+    <string name="about_features">Enregistrez des représentations avec l\'étoile pour recevoir un rappel avant qu\'elles commencent. La carte montre où se trouvent les maisons d\'opéra, et Près de moi et le widget affichent les représentations à moins de 50 km. Votre position est utilisée et conservée uniquement sur le téléphone et n\'est jamais envoyée.</string>
     <string name="about_osm">Données cartographiques : © contributeurs d\'OpenStreetMap (ODbL)</string>
     <string name="widget_next">Prochaines représentations</string>
     <string name="widget_saved">Représentations enregistrées</string>
     <string name="widget_none">Aucune représentation à venir</string>
-    <string name="widget_description">Les prochaines représentations dans le pays de votre choix.</string>
+    <string name="widget_description">Les représentations à moins de 50 km de vous, sinon dans le pays de votre choix.</string>
     <string name="widget_country">Pays</string>
+    <string name="widget_near">Représentations près de vous</string>
 </resources>

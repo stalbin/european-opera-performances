@@ -160,9 +160,13 @@ Med en Mac: `cd ios && python3 gen_ios.py && xcodegen generate && open App.xcode
 **Flikar:** Föreställningar, Karta och Sparade, i båda apparna. Kartan har en markör per operahus (MapKit på iPhone,
 MapLibre med kartbilder från OpenFreeMap på Android). *Nära mig* visar föreställningar inom 50 km; positionen frågas
 först när man trycker och lämnar aldrig telefonen. Stjärnan sparar en föreställning i telefonen, med påminnelse som lokal
-notis kvällen före (kl. 18 i husets tidszon) och/eller två timmar före. Widgeten på iPhone visar de närmaste
-föreställningarna i ett valt land (små filer i `data/widget/<land>.json`, som hämtaren skriver varje natt); på Android
-visar den sparade föreställningar, annars de närmaste på de valda husen.
+notis kvällen före (kl. 18 i husets tidszon) och/eller två timmar före. Widgeten följer med: har appen fått tillgång
+till positionen (via Nära mig) visar den föreställningarna inom 50 km från där telefonen är. På iPhone frågar widgeten
+platstjänsten själv (`NSWidgetWantsLocation`) och hämtar `data/widget/_houses.json` (husens land och position) och
+de berörda ländernas `data/widget/<land>.json` (de 80 närmaste föreställningarna per land med husets position), som
+hämtaren skriver varje natt; annars visar den ett valt land. På Android sparar appen den senaste positionen avrundad
+(ca 1 km, utesluten ur säkerhetskopian) när den öppnas, och widgeten använder telefonens senast kända position eller
+den; annars visar den sparade föreställningar, annars de närmaste på de valda husen.
 
 **Husens positioner** ligger i `data/hus-koordinater.json` och läggs in i datafilen av `scraper/run.py` (lat, lon och
 `approx` när bara ortens position är känd). Filen byggs med `python3 scraper/geocode_houses.py` (OpenStreetMap via

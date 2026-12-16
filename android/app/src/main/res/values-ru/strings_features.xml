@@ -30,11 +30,12 @@
     <string name="map_none">Нет спектаклей с местом на карте</string>
     <string name="map_houses">Оперные театры на карте: %1$d</string>
     <string name="map_approx">Место указано приблизительно (город %1$s).</string>
-    <string name="about_features">Сохраняйте спектакли звёздочкой, и перед началом вы получите напоминание. Карта показывает, где находятся оперные театры, а «Рядом со мной» — спектакли в радиусе 50 км. Ваше местоположение используется только на телефоне и не сохраняется.</string>
+    <string name="about_features">Сохраняйте спектакли звёздочкой, и перед началом вы получите напоминание. Карта показывает, где находятся оперные театры, а «Рядом со мной» и виджет – спектакли в радиусе 50 км. Ваше местоположение используется и хранится только в телефоне и никуда не отправляется.</string>
     <string name="about_osm">Картографические данные: © участники OpenStreetMap (ODbL)</string>
     <string name="widget_next">Ближайшие спектакли</string>
     <string name="widget_saved">Сохранённые спектакли</string>
     <string name="widget_none">Нет предстоящих спектаклей</string>
-    <string name="widget_description">Ближайшие спектакли в выбранной стране.</string>
+    <string name="widget_description">Спектакли в радиусе 50 км от вас, иначе – в выбранной стране.</string>
     <string name="widget_country">Страна</string>
+    <string name="widget_near">Спектакли рядом с вами</string>
 </resources>

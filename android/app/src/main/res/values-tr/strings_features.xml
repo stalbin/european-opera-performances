@@ -30,11 +30,12 @@
     <string name="map_none">Haritada konumu olan gösteri yok</string>
     <string name="map_houses">Haritadaki opera binaları: %1$d</string>
     <string name="map_approx">Konum yaklaşıktır (%1$s şehri).</string>
-    <string name="about_features">Gösterileri yıldızla kaydedin, başlamadan önce hatırlatma alın. Harita opera binalarının yerini gösterir, Yakınımda ise 50 km içindeki gösterileri listeler. Konumunuz yalnızca telefonda kullanılır ve saklanmaz.</string>
+    <string name="about_features">Gösterileri yıldızla kaydedin, başlamadan önce hatırlatma alın. Harita opera binalarının yerini gösterir; Yakınımda ve widget 50 km içindeki gösterileri listeler. Konumunuz yalnızca telefonda kullanılır ve saklanır, hiçbir yere gönderilmez.</string>
     <string name="about_osm">Harita verileri: © OpenStreetMap katkıcıları (ODbL)</string>
     <string name="widget_next">Sıradaki gösteriler</string>
     <string name="widget_saved">Kaydedilen gösteriler</string>
     <string name="widget_none">Yaklaşan gösteri yok</string>
-    <string name="widget_description">Seçtiğiniz ülkedeki sıradaki gösteriler.</string>
+    <string name="widget_description">Bulunduğunuz yere 50 km mesafedeki gösteriler, yoksa seçtiğiniz ülkedekiler.</string>
     <string name="widget_country">Ülke</string>
+    <string name="widget_near">Yakınınızdaki gösteriler</string>
 </resources>

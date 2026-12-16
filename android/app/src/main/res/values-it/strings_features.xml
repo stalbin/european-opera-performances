@@ -30,11 +30,12 @@
     <string name="map_none">Nessuno spettacolo con luogo sulla mappa</string>
     <string name="map_houses">Teatri d\'opera sulla mappa: %1$d</string>
     <string name="map_approx">Il luogo è approssimativo (la città di %1$s).</string>
-    <string name="about_features">Salva gli spettacoli con la stella e ricevi un promemoria prima che inizino. La mappa mostra dove si trovano i teatri d\'opera e Vicino a me mostra gli spettacoli entro 50 km. La tua posizione è usata solo sul telefono e non viene salvata.</string>
+    <string name="about_features">Salva gli spettacoli con la stella e ricevi un promemoria prima che inizino. La mappa mostra dove si trovano i teatri d\'opera, e Vicino a me e il widget mostrano gli spettacoli entro 50 km. La tua posizione viene usata e conservata solo sul telefono e non viene mai inviata.</string>
     <string name="about_osm">Dati cartografici: © contributori di OpenStreetMap (ODbL)</string>
     <string name="widget_next">Prossimi spettacoli</string>
     <string name="widget_saved">Spettacoli salvati</string>
     <string name="widget_none">Nessuno spettacolo in arrivo</string>
-    <string name="widget_description">I prossimi spettacoli in un paese a tua scelta.</string>
+    <string name="widget_description">Gli spettacoli entro 50 km da dove sei, altrimenti in un paese a tua scelta.</string>
     <string name="widget_country">Paese</string>
+    <string name="widget_near">Spettacoli vicino a te</string>
 </resources>

@@ -30,11 +30,12 @@
     <string name="map_none">Kartalla ei ole esityksiä, joilla on sijainti</string>
     <string name="map_houses">Oopperataloja kartalla: %1$d</string>
     <string name="map_approx">Sijainti on likimääräinen (kaupunki %1$s).</string>
-    <string name="about_features">Tallenna esityksiä tähdellä, niin saat muistutuksen ennen niiden alkua. Kartta näyttää, missä oopperatalot ovat, ja Lähelläni näyttää esitykset 50 km:n säteellä. Sijaintiasi käytetään vain puhelimessa, eikä sitä tallenneta.</string>
+    <string name="about_features">Tallenna esityksiä tähdellä, niin saat muistutuksen ennen niiden alkua. Kartta näyttää, missä oopperatalot ovat, ja Lähelläni sekä widget näyttävät esitykset 50 km:n säteellä. Sijaintiasi käytetään ja säilytetään vain puhelimessa, eikä sitä lähetetä minnekään.</string>
     <string name="about_osm">Karttatiedot: © OpenStreetMapin tekijät (ODbL)</string>
     <string name="widget_next">Seuraavat esitykset</string>
     <string name="widget_saved">Tallennetut esitykset</string>
     <string name="widget_none">Ei tulevia esityksiä</string>
-    <string name="widget_description">Seuraavat esitykset valitsemassasi maassa.</string>
+    <string name="widget_description">Esitykset 50 km:n säteellä sijainnistasi, muuten valitsemassasi maassa.</string>
     <string name="widget_country">Maa</string>
+    <string name="widget_near">Esitykset lähelläsi</string>
 </resources>
