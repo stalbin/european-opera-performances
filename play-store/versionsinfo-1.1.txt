@@ -6,7 +6,7 @@ New in this version:
 • Map tab with all the opera houses
 • Near me: performances within 50 km (your location stays on the phone)
 • Save performances with the star and get a reminder the evening before or two hours before
-• Home screen widget with your saved performances or the next ones at your chosen opera houses
+• Home screen widget with performances near you (within 50 km), otherwise your saved performances
 </en-GB>
 
 <sv-SE>
@@ -14,5 +14,5 @@ Nytt i den här versionen:
 • Fliken Karta med alla operahus
 • Nära mig: föreställningar inom 50 km (positionen stannar i telefonen)
 • Spara föreställningar med stjärnan och få en påminnelse kvällen före eller två timmar före
-• Widget för hemskärmen med dina sparade föreställningar eller de närmaste på de operahus du valt
+• Widget för hemskärmen med föreställningarna nära dig (inom 50 km), annars dina sparade
 </sv-SE>
